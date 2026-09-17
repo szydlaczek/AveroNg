@@ -3,3 +3,4 @@
  */
 
 export * from './lib/avero-ui';
+export * from './lib/input/input';

@@ -1,5 +1,22 @@
 # AveroUi
 
+## Input
+
+Import `AvInput` from `avero-ui` and add it to your component's `imports`.
+
+```html
+<label for="name">Name</label>
+<input avInput id="name" avSize="md" placeholder="Your name" />
+<input avInput aria-label="Disabled example" disabled />
+```
+
+`avSize` accepts `sm` (32px), `md` (40px, default), and `lg` (48px).
+Styles are included automatically. Native `size`, `disabled`, `[disabled]`,
+and disabled fieldsets retain their browser behavior. Use this component on
+text-like inputs (text, email, password, search, tel, url, number).
+Colors and radius can be customized with the `--av-input-*` CSS variables
+defined in `src/lib/input/input.scss`.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.0.
 
 ## Code scaffolding
