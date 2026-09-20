@@ -4,6 +4,29 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('synchronizes the slider and numeric editor in both directions', async () => {
+    const { fixture, root } = await setup('/slider');
+    const slider = root.querySelector<HTMLInputElement>('#amount-slider')!;
+    const number = root.querySelector<HTMLInputElement>('#amount')!;
+    slider.value = '70';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(number.value).toBe('70');
+    number.value = '30';
+    number.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(slider.value).toBe('30');
+    for (const value of ['53', '27', '80']) {
+      slider.value = value;
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+      expect(number.value).toBe(value);
+    }
+    root.querySelector<HTMLButtonElement>('#forms button')!.click();
+    await fixture.whenStable();
+    expect(slider.value).toBe('25');
+    expect(number.value).toBe('25');
+  });
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -24,7 +47,7 @@ describe('Playground', () => {
     const { root, router } = await setup();
     expect(router.url).toBe('/input');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
-    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(10);
+    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(11);
     expect(
       root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
     ).toContain('Input');

@@ -11,10 +11,12 @@ import { TextareaDemo } from './textarea-demo';
 import { InputNumberDemo } from './input-number-demo';
 import { Installation } from './installation';
 import { RadioDemo } from './radio-demo';
+import { SliderDemo } from './slider-demo';
 
 export const routes: Routes = [
   { path: 'installation', component: Installation },
   { path: 'radio', component: RadioDemo },
+  { path: 'slider', component: SliderDemo },
   { path: '', redirectTo: 'input', pathMatch: 'full' },
   { path: 'input', component: ComponentDemo },
   { path: 'button', component: ButtonDemo },

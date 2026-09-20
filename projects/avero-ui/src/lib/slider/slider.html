@@ -1,0 +1,21 @@
+<div class="heading">
+  <label [for]="inputId()">{{ label() }}</label>
+  @if (showValue()) {
+    <output [attr.for]="inputId()">{{ value() }}</output>
+  }
+</div>
+<input
+  type="range"
+  [id]="inputId()"
+  [min]="lower()"
+  [max]="upper()"
+  [step]="increment()"
+  [value]="value()"
+  [disabled]="locked()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-valuetext]="valueText()"
+  [style.--av-slider-progress]="progress() + '%'"
+  (input)="change($event)"
+  (change)="finish($event)"
+  (blur)="blur()"
+/>

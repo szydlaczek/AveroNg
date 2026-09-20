@@ -1,0 +1,132 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Slider</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Slider</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Choose a numeric value by dragging the handle or using the keyboard.</p>
+      <div class="tags">
+        <span>Native range input</span><span>Angular forms</span><span>Change events</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Use arrow keys to adjust the value, Home for the minimum and End for the maximum.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-slider
+            inputId="volume"
+            label="Volume"
+            [(ngModel)]="volume"
+            (onChange)="changed($event)"
+            (onSlideEnd)="ended($event)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ lastChange() }} {{ lastEnd() }}</p>
+        <div class="code-heading"><span>HTML</span><span>Value and events</span></div>
+        <pre><code>{{ code }}</code></pre>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms and numeric input</h2>
+      <p>Both controls share the same numeric value.</p>
+      <div class="example-card">
+        <div class="preview stacked">
+          <av-slider
+            inputId="amount-slider"
+            label="Amount"
+            [formControl]="amount"
+          /><av-input-number
+            inputId="amount"
+            label="Exact amount"
+            [ngModel]="amountValue()"
+            (ngModelChange)="amount.setValue($event ?? 0)"
+            [disabled]="amount.disabled"
+            [min]="0"
+            [max]="100"
+          />
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="amount.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="amount.disabled ? amount.enable() : amount.disable()"
+          >
+            {{ amount.disabled ? 'Enable controls' : 'Disable controls' }}
+          </button>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Shared form control</span></div>
+        <pre><code>{{ formCode }}</code></pre>
+      </div>
+    </section>
+    <section id="step">
+      <h2>Steps and bounds</h2>
+      <div class="example-card">
+        <div class="preview stacked">
+          <av-slider
+            inputId="temperature"
+            label="Temperature"
+            [min]="-10"
+            [max]="40"
+            [step]="5"
+            [ngModel]="20"
+          /><av-slider
+            inputId="opacity"
+            label="Opacity"
+            [min]="0"
+            [max]="1"
+            [step]="0.1"
+            [ngModel]="0.5"
+          />
+        </div>
+      </div>
+    </section>
+    <section id="disabled">
+      <h2>Disabled</h2>
+      <div class="example-card">
+        <div class="preview">
+          <av-slider inputId="disabled-slider" label="Disabled slider" disabled [ngModel]="60" />
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvSlider from avero-ui with FormsModule or ReactiveFormsModule. Inputs include
+        inputId, label, min (0), max (100), step (1), disabled, showValue, describedBy and
+        valueText.
+      </p>
+      <div class="tip">
+        <strong>Events.</strong> onChange emits &#123; value, originalEvent &#125; while adjusting.
+        onSlideEnd emits on the native change event when the value is committed, including keyboard
+        changes. Programmatic writes and resets do not emit either output.
+      </div>
+      <div class="tip">
+        <strong>Values.</strong> Use a non-nullable numeric form control. Null displays the minimum.
+        Out-of-range or off-step application values are normalized for display without changing the
+        model. Keep application values within the range and aligned to step. Invalid steps fall back
+        to 1; max at or below min disables the slider.
+      </div>
+      <div class="tip">
+        <strong>Scope.</strong> This version selects a single value horizontally. Two-handle ranges
+        and vertical orientation are not included.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-slider-accent, --av-slider-track, --av-slider-thumb,
+        --av-slider-focus and --av-slider-color.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>
