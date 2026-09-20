@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  --av-floating-label-inset: 12px;
+  --av-floating-label-font-size: 14px;
+}
+
+.field {
+  position: relative;
+  display: block;
+  font-family: inherit;
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--av-floating-label-inset) - 4px);
+  max-width: calc(100% - 2 * var(--av-floating-label-inset));
+  box-sizing: border-box;
+  padding-inline: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  color: var(--av-input-placeholder, #64748b);
+  font-size: var(--av-floating-label-font-size);
+  line-height: 1.25;
+  pointer-events: none;
+  transition: top 160ms ease, font-size 160ms ease, color 160ms ease;
+}
+
+.field:has(input[data-av-size='sm']) {
+  --av-floating-label-inset: 10px;
+  --av-floating-label-font-size: 12px;
+}
+
+.field:has(input[data-av-size='lg']) {
+  --av-floating-label-inset: 16px;
+  --av-floating-label-font-size: 16px;
+}
+
+.field:has(input:focus, input:not(:placeholder-shown), input:autofill) .label {
+  top: 0;
+  font-size: 11px;
+  background: var(--av-input-background, #fff);
+}
+
+.field:has(input:focus) .label {
+  color: var(--av-input-focus, #0f766e);
+}
+
+.field:has(input:disabled) .label {
+  color: var(--av-input-disabled-color, #64748b);
+  background: var(--av-input-disabled-background, #f1f5f9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    transition: none;
+  }
+}

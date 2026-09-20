@@ -37,9 +37,9 @@
 }
 
 :host(:focus-visible) {
-  border-color: var(--av-input-focus, #4f46e5);
-  outline: 2px solid var(--av-input-focus, #4f46e5);
-  outline-offset: 2px;
+  border-color: var(--av-input-focus, #0f766e);
+  outline: 2px solid var(--av-input-focus, #0f766e);
+  outline-offset: -2px;
 }
 
 :host(:disabled) {

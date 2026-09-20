@@ -13,5 +13,6 @@ p { color: #64748b; }
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
 section { margin-top: 24px; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
 label { display: block; margin: 20px 0 8px; font-size: 14px; font-weight: 500; }
-button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; font: inherit; cursor: pointer; }
-button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 3px; }
+button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background: #0f766e; color: #fff; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #0f766e; outline-offset: 3px; }
+.floating-examples { display: grid; gap: 28px; margin-top: 24px; }

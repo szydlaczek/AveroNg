@@ -13,6 +13,27 @@
     <label for="large">Large · 48 px</label>
     <input avInput avSize="lg" id="large" placeholder="Large input" />
   </section>
+  <section aria-labelledby="floating-title">
+    <h2 id="floating-title">Floating labels</h2>
+    <p>Focus a field or enter a value to move its label to the border.</p>
+    <div class="floating-examples">
+      <av-float-label label="First name">
+        <input avInput avSize="sm" placeholder=" " autocomplete="given-name" />
+      </av-float-label>
+      <av-float-label label="Email address">
+        <input avInput type="email" placeholder=" " autocomplete="email" />
+      </av-float-label>
+      <av-float-label label="Company">
+        <input avInput avSize="lg" placeholder=" " value="Avero" />
+      </av-float-label>
+      <av-float-label label="Disabled empty field">
+        <input avInput placeholder=" " disabled />
+      </av-float-label>
+      <av-float-label label="Disabled filled field">
+        <input avInput placeholder=" " value="Example value" disabled />
+      </av-float-label>
+    </div>
+  </section>
   <section aria-labelledby="disabled-title">
     <h2 id="disabled-title">Disabled</h2>
     <label for="disabled">Input with a toggleable disabled state</label>

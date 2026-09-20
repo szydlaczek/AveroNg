@@ -3,6 +3,9 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "paths": {
+      "avero-ui": ["../avero-ui/src/public-api.ts"]
+    },
     "types": []
   },
   "include": [

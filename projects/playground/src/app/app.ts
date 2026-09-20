@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { AvInput } from 'avero-ui';
+import { AvFloatLabel, AvInput } from 'avero-ui';
 
 @Component({
-  imports: [AvInput],
+  imports: [AvInput, AvFloatLabel],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

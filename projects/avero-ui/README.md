@@ -2,6 +2,25 @@
 
 ## Input
 
+### Floating label
+
+Add `AvFloatLabel` and `AvInput` to your component's `imports`:
+
+```html
+<av-float-label label="Email address">
+  <input avInput type="email" placeholder=" " autocomplete="email" />
+</av-float-label>
+```
+
+Wrap exactly one text-like input. Keep `placeholder=" "`: the native
+`:placeholder-shown` state detects empty values, including programmatic form
+updates and resets. The label floats on focus or when the field contains a value,
+and returns inside when the empty field loses focus. Do not supply a visible
+placeholder alongside the floating label. Input types without placeholder support
+(such as date, time, and color) are not supported by this wrapper.
+The label is associated with the input through native label nesting.
+Animation respects `prefers-reduced-motion`. Existing `--av-input-*` colors apply.
+
 Import `AvInput` from `avero-ui` and add it to your component's `imports`.
 
 ```html
