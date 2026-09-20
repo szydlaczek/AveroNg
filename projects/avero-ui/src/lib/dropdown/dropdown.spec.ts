@@ -40,6 +40,18 @@ class ModelHost {
 }
 
 describe('AvDropdown', () => {
+  it('does not select anything when every option is disabled', async () => {
+    const { fixture, host, trigger, key } = await setup();
+    host.options.set([{ label: 'Unavailable', value: 'off', disabled: true }]);
+    await fixture.whenStable();
+    await key('Enter');
+    await key('ArrowDown');
+    await key('End');
+    await key('Enter');
+    expect(host.control.value).toBeNull();
+    expect(host.selections).toEqual([]);
+    expect(trigger.getAttribute('aria-activedescendant')).toBeNull();
+  });
   it('emits the full option on click and keyboard selection, including reselection, and null on clear', async () => {
     const { fixture, root, trigger, host, key } = await setup();
     trigger.click();

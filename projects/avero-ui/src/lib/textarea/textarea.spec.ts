@@ -28,6 +28,28 @@ class Host {
   readonly auto = signal(false);
 }
 describe('AvTextarea', () => {
+  it('keeps manual height when auto resize is off', async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const field: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+    field.style.height = '150px';
+    field.value = 'Long text\n'.repeat(30);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(field.style.height).toBe('150px');
+    expect(fixture.componentInstance.control.value).toBe(field.value);
+  });
+
+  it('reflects template-driven updates and preserves multiline content', async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    fixture.componentInstance.message.set('First line\nSecond line');
+    await fixture.whenStable();
+    const field: HTMLTextAreaElement =
+      fixture.nativeElement.querySelector('[aria-label="Message"]');
+    expect(field.value).toBe('First line\nSecond line');
+    expect(field.readOnly).toBe(true);
+  });
   it('preserves native forms, labels, input events and disabled state', async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();

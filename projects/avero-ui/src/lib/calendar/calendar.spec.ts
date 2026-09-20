@@ -22,6 +22,67 @@ class Host {
 }
 
 describe('AvCalendar', () => {
+  it('changes months across the year boundary without selecting a date', async () => {
+    const { fixture, host, trigger, button, root } = await setup();
+    host.control.setValue(new Date(2024, 11, 31));
+    await fixture.whenStable();
+    trigger.click();
+    await fixture.whenStable();
+    button('Next month').click();
+    await fixture.whenStable();
+    expect(root.querySelector('strong')?.textContent).toBe('January 2025');
+    button('Previous month').click();
+    await fixture.whenStable();
+    expect(root.querySelector('strong')?.textContent).toBe('December 2024');
+    expect(host.control.value).toEqual(new Date(2024, 11, 31));
+    expect(host.events).toEqual([]);
+  });
+
+  it('keeps keyboard navigation inside inclusive date limits', async () => {
+    const { fixture, host, trigger, button, root } = await setup();
+    host.minimum.set(new Date(2024, 1, 28));
+    host.maximum.set(new Date(2024, 1, 29));
+    await fixture.whenStable();
+    trigger.click();
+    await fixture.whenStable();
+    button('Wednesday, 28 February 2024').dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }),
+    );
+    await fixture.whenStable();
+    expect(root.ownerDocument.activeElement).toBe(button('Wednesday, 28 February 2024'));
+    button('Wednesday, 28 February 2024').dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
+    );
+    await fixture.whenStable();
+    expect(root.ownerDocument.activeElement).toBe(button('Thursday, 29 February 2024'));
+    expect(host.events).toEqual([]);
+  });
+
+  it('closes on focus leaving the control without committing a date', async () => {
+    const { fixture, host, trigger, root } = await setup();
+    trigger.click();
+    await fixture.whenStable();
+    root
+      .querySelector('av-calendar')!
+      .dispatchEvent(new FocusEvent('focusout', { relatedTarget: document.body, bubbles: true }));
+    await fixture.whenStable();
+    expect(root.querySelector('[role="dialog"]')).toBeNull();
+    expect(host.control.touched).toBe(true);
+    expect(host.events).toEqual([]);
+  });
+
+  it('copies incoming dates and handles invalid dates as an empty display', async () => {
+    const { fixture, host, trigger } = await setup();
+    const original = new Date(2024, 1, 29, 16);
+    host.control.setValue(original);
+    original.setDate(1);
+    await fixture.whenStable();
+    expect(trigger.textContent).toContain('29/02/2024');
+    host.control.setValue(new Date(NaN));
+    await fixture.whenStable();
+    expect(trigger.textContent).toContain('Select a date');
+    expect(host.events).toEqual([]);
+  });
   async function setup() {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();

@@ -23,6 +23,52 @@ class Host {
   readonly events: AvInputNumberChangeEvent[] = [];
 }
 describe('AvInputNumber', () => {
+  it('clamps negative input to the lower limit and disables decrement at zero', async () => {
+    const { fixture, host, field, buttons } = await setup();
+    field.value = '-5';
+    field.dispatchEvent(new Event('input'));
+    field.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(host.control.value).toBe(0);
+    expect(field.value).toBe('0');
+    expect(buttons[0].disabled).toBe(true);
+    const count = host.events.length;
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(host.events.length).toBe(count);
+  });
+
+  it('starts an empty field at zero and emits only once for an unchanged blur', async () => {
+    const { fixture, host, field, buttons } = await setup();
+    host.control.reset();
+    await fixture.whenStable();
+    buttons[1].click();
+    await fixture.whenStable();
+    expect(host.control.value).toBe(0);
+    field.dispatchEvent(new Event('blur'));
+    expect(host.events).toHaveLength(1);
+    expect(host.events[0].originalEvent.type).toBe('click');
+  });
+
+  it('preserves intermediate decimal input and does not round typed values to step', async () => {
+    const { fixture, host, field } = await setup();
+    field.value = '0.125';
+    field.dispatchEvent(new Event('input'));
+    field.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+    expect(host.control.value).toBe(0.125);
+    expect(field.value).toBe('0.125');
+    expect(host.events).toHaveLength(1);
+  });
+
+  it('normalizes non-finite programmatic values without emitting user changes', async () => {
+    const { fixture, host, field } = await setup();
+    for (const value of [NaN, Infinity, -Infinity]) {
+      host.control.setValue(value);
+      await fixture.whenStable();
+      expect(field.value).toBe('');
+    }
+    expect(host.events).toEqual([]);
+  });
   async function setup() {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
