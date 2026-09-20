@@ -1,5 +1,30 @@
 # AveroUi
 
+## Password
+
+Import `AvPassword` plus `FormsModule` or `ReactiveFormsModule` in your application.
+
+```html
+<av-password inputId="account-password" label="Password" [formControl]="password" />
+<av-password inputId="login-password" label="Password" autocomplete="current-password"
+  [(ngModel)]="loginPassword" [feedback]="false" floatingLabel />
+```
+
+Use a unique `inputId` for each instance. Supports `avSize` (`sm`, `md`, `lg`),
+`disabled`, `readonly`, `required`, `name`, `placeholder`, `autocomplete`,
+`invalid`, and `describedBy` (IDs of external hints or errors).
+`toggleMask` and `feedback` default to true; `floatingLabel` defaults to false.
+The eye button works with the keyboard. Leaving the component, resetting its
+value, disabling it, or pressing Escape hides the password again. Escape also
+dismisses feedback until the next edit or focus entry.
+
+Feedback is displayed below the field while it contains focus. The local heuristic
+uses length and character variety; it is not a breach check or form validator.
+Use Angular validators for application rules. Labels can be customized with
+`promptLabel`, `weakLabel`, `mediumLabel`, `strongLabel`, `showLabel`, and `hideLabel`.
+Input CSS variables apply; additional variables include `--av-password-weak`,
+`--av-password-medium`, `--av-password-strong`, and `--av-password-invalid`.
+
 ## Button
 
 Import `AvButton` from `avero-ui` and add it to your component's `imports`.
