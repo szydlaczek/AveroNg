@@ -1,0 +1,114 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Button</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Button</h1>
+        <span class="badge">Stable</span>
+      </div>
+      <p>
+        A clear next step. Native buttons with consistent sizes, purposeful variants and a visible
+        keyboard focus.
+      </p>
+      <div class="tags">
+        <span>Standalone</span><span>Four variants</span><span>Three sizes</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Add avButton to a native button. Click to try it.</p>
+      <div class="example-card">
+        <div class="preview button-preview">
+          <button avButton (click)="save()">Save changes</button>
+          <span class="feedback" role="status">{{
+            clicks() === 0 ? 'Ready when you are.' : 'Saved ' + clicks() + ' time(s).'
+          }}</span>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Basic usage</span></div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+    </section>
+    <section id="variants" aria-labelledby="variants-title">
+      <h2 id="variants-title">Variants</h2>
+      <p>
+        Primary for the main action, secondary for alternatives, ghost for subtle actions and danger
+        for destructive actions.
+      </p>
+      <div class="example-card">
+        <div class="preview button-row">
+          @for (variant of variants; track variant) {
+            <button avButton [variant]="variant">
+              {{
+                variant === 'primary'
+                  ? 'Primary'
+                  : variant === 'secondary'
+                    ? 'Secondary'
+                    : variant === 'ghost'
+                      ? 'Ghost'
+                      : 'Danger'
+              }}
+            </button>
+          }
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Variants</span></div>
+        <pre><code>{{ variantExample }}</code></pre>
+      </div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2>
+      <p>Use avSize to match your input height. Medium is the default.</p>
+      <div class="example-card size-grid">
+        @for (size of sizes; track size) {
+          <div>
+            <div class="size-caption">
+              {{ size }} <span>{{ size === 'sm' ? '32' : size === 'md' ? '40' : '48' }} px</span>
+            </div>
+            <button avButton [avSize]="size">Save changes</button>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="disabled" aria-labelledby="disabled-title">
+      <h2 id="disabled-title">Disabled</h2>
+      <p>Native disabled buttons cannot be activated and are skipped during keyboard navigation.</p>
+      <div class="example-card">
+        <div class="preview button-row">
+          @for (variant of variants; track variant) {
+            <button avButton [variant]="variant" [disabled]="disabled()">{{ variant }}</button>
+          }
+        </div>
+        <div class="toggle-row">
+          <button avButton variant="secondary" (click)="disabled.set(!disabled())">
+            {{ disabled() ? 'Enable buttons' : 'Disable buttons' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage</h2>
+      <p>Add AvButton to your component imports.</p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Component setup</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Explicit form actions.</strong> The default type is <code>button</code>. Use
+        <code>type="submit"</code> to submit a form or <code>type="reset"</code> to reset it.
+      </div>
+      <div class="tip">
+        <strong>Make it your own.</strong> Customize <code>--av-button-primary-background</code>,
+        <code>--av-button-primary-hover</code>, <code>--av-button-radius</code> and
+        <code>--av-button-focus</code>.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

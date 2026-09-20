@@ -1,0 +1,82 @@
+:host {
+  --_background: var(--av-button-primary-background, #0f766e);
+  --_color: var(--av-button-primary-color, #fff);
+  --_border: var(--av-button-primary-border, #0f766e);
+  --_hover: var(--av-button-primary-hover, #115e59);
+  --_active: var(--av-button-primary-active, #134e4a);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--_border);
+  border-radius: var(--av-button-radius, 8px);
+  background: var(--_background);
+  color: var(--_color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+:host([data-av-variant='secondary']) {
+  --_background: var(--av-button-secondary-background, #fff);
+  --_color: var(--av-button-secondary-color, #0f766e);
+  --_border: var(--av-button-secondary-border, #b8d5cd);
+  --_hover: var(--av-button-secondary-hover, #edf6f2);
+  --_active: var(--av-button-secondary-active, #dceee6);
+}
+
+:host([data-av-variant='ghost']) {
+  --_background: var(--av-button-ghost-background, transparent);
+  --_color: var(--av-button-ghost-color, #0f766e);
+  --_border: var(--av-button-ghost-border, transparent);
+  --_hover: var(--av-button-ghost-hover, #edf6f2);
+  --_active: var(--av-button-ghost-active, #dceee6);
+}
+
+:host([data-av-variant='danger']) {
+  --_background: var(--av-button-danger-background, #b91c1c);
+  --_color: var(--av-button-danger-color, #fff);
+  --_border: var(--av-button-danger-border, #b91c1c);
+  --_hover: var(--av-button-danger-hover, #991b1b);
+  --_active: var(--av-button-danger-active, #7f1d1d);
+}
+
+:host([data-av-size='sm']) {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 12px;
+}
+:host([data-av-size='lg']) {
+  height: 48px;
+  padding-inline: 20px;
+  font-size: 16px;
+}
+:host(:hover:not(:disabled)) {
+  background: var(--_hover);
+}
+:host(:active:not(:disabled)) {
+  background: var(--_active);
+}
+:host(:focus-visible) {
+  outline: 2px solid var(--av-button-focus, #0f766e);
+  outline-offset: 3px;
+}
+:host(:disabled) {
+  opacity: var(--av-button-disabled-opacity, 0.45);
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}

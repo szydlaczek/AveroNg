@@ -1,5 +1,27 @@
 # AveroUi
 
+## Button
+
+Import `AvButton` from `avero-ui` and add it to your component's `imports`.
+
+```html
+<button avButton>Save</button>
+<button avButton variant="secondary" avSize="sm">Cancel</button>
+<button avButton variant="ghost" avSize="lg">More options</button>
+<button avButton variant="danger" disabled>Delete</button>
+<button avButton type="submit">Submit form</button>
+```
+
+`variant`: `primary` (default), `secondary`, `ghost`, `danger`.
+`avSize`: `sm` (32px), `md` (40px, default), `lg` (48px).
+The default `type` is `button`; set `submit` or `reset` for native form actions.
+Native `disabled`, `[disabled]`, disabled fieldsets and `(click)` retain their behavior.
+Styles are included automatically. Customize `--av-button-radius`,
+`--av-button-focus`, `--av-button-disabled-opacity`, or variant tokens such as
+`--av-button-primary-background`, `--av-button-primary-color`,
+`--av-button-primary-border`, `--av-button-primary-hover` and
+`--av-button-primary-active`. The same suffixes exist for every variant.
+
 ## Input
 
 ### Floating label

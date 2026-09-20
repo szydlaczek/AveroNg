@@ -20,11 +20,11 @@ describe('Playground', () => {
     return { fixture, router, root };
   }
 
-  it('lists Input as the only component and includes floating labels on its page', async () => {
+  it('opens Input by default and includes floating labels on its page', async () => {
     const { root, router } = await setup();
     expect(router.url).toBe('/input');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
-    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(1);
+    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(2);
     expect(
       root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
     ).toContain('Input');
@@ -35,6 +35,26 @@ describe('Playground', () => {
     const { root, router } = await setup('/float-label');
     expect(router.url).toBe('/input#float-label');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
+  });
+
+  it('opens Button from the sidebar and runs its examples', async () => {
+    const { root, fixture, router } = await setup();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Components"] a[href="/button"]')!
+      .click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/button');
+    expect(root.querySelector('h1')?.textContent).toBe('Button');
+    expect(root.querySelector('a[aria-current="page"]')?.textContent).toContain('Button');
+    root.querySelector<HTMLButtonElement>('#overview button')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Saved 1 time(s).');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('#disabled .preview button');
+    expect(buttons.length).toBe(4);
+    for (const button of buttons) expect(button.disabled).toBe(true);
+    root.querySelector<HTMLButtonElement>('.toggle-row button')!.click();
+    await fixture.whenStable();
+    for (const button of buttons) expect(button.disabled).toBe(false);
   });
 
   it('links to existing sections including floating labels', async () => {

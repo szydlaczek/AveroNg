@@ -1,0 +1,20 @@
+.button-row {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.button-preview {
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+.feedback {
+  color: #62746f;
+  font-size: 12px;
+}
+.toggle-row {
+  border-top: 1px solid #e5ebe8;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}

@@ -5,3 +5,4 @@
 export * from './lib/avero-ui';
 export * from './lib/input/input';
 export * from './lib/input/float-label';
+export * from './lib/button/button';
