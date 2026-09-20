@@ -1,0 +1,109 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Calendar</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Calendar</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A simple date picker with a monthly calendar.</p>
+      <div class="tags">
+        <span>Single date</span><span>Keyboard accessible</span><span>Selection event</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>
+        Choose a date, jump to today or clear the selection. Use arrow keys to move between days and
+        Escape to close.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <av-calendar
+            inputId="appointment"
+            label="Appointment date"
+            [(ngModel)]="date"
+            (onSelect)="selected($event)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ lastEvent() }}</p>
+        <div class="code-heading"><span>HTML</span><span>Value and events</span></div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms and date limits</h2>
+      <p>This example accepts dates in the current and next month. Limits are inclusive.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-calendar
+            inputId="booking"
+            label="Booking date"
+            [formControl]="booking"
+            [minDate]="minimum"
+            [maxDate]="maximum"
+          />
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="booking.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="booking.disabled ? booking.enable() : booking.disable()"
+          >
+            {{ booking.disabled ? 'Enable calendar' : 'Disable calendar' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card examples">
+        <av-calendar inputId="small-date" label="Small" avSize="sm" /><av-calendar
+          inputId="large-date"
+          label="Large"
+          avSize="lg"
+        /><av-calendar inputId="disabled-date" label="Disabled" disabled /><av-calendar
+          inputId="invalid-date"
+          label="Invalid"
+          invalid
+          describedBy="date-error"
+        />
+        <p id="date-error" class="error">Choose a valid date.</p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvCalendar with FormsModule or ReactiveFormsModule. The value is Date | null, using
+        local calendar dates displayed as DD/MM/YYYY.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Forms and events</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> onSelect emits a Date after selection or null after clearing.
+        Programmatic writes and resets do not emit this output.
+      </div>
+      <div class="tip">
+        <strong>Scope.</strong> Single date selection only. Date limits restrict user selection; use
+        form validators to validate programmatic values. Text entry, time and range selection are
+        not included.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-calendar-accent, --av-calendar-border,
+        --av-calendar-background, --av-calendar-color, --av-calendar-radius and --av-calendar-hover.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

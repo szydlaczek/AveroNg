@@ -1,0 +1,52 @@
+:host {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--av-textarea-border, #cbd5e1);
+  border-radius: var(--av-textarea-radius, 8px);
+  background: var(--av-textarea-background, #fff);
+  color: var(--av-textarea-color, #0f172a);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+:host([data-av-size='sm']) {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+:host([data-av-size='lg']) {
+  font-size: 16px;
+  padding: 12px 16px;
+}
+:host([data-auto-resize='true']) {
+  resize: none;
+  overflow-y: auto;
+}
+:host([data-variant='filled']) {
+  background: var(--av-textarea-filled-background, #f1f5f9);
+}
+:host::placeholder {
+  color: var(--av-textarea-placeholder, #64748b);
+  opacity: 1;
+}
+:host(:hover:not(:disabled)) {
+  border-color: var(--av-textarea-hover-border, #94a3b8);
+}
+:host(:focus-visible) {
+  border-color: var(--av-textarea-focus, #0f766e);
+  outline: 2px solid var(--av-textarea-focus, #0f766e);
+  outline-offset: -2px;
+}
+:host([aria-invalid='true']),
+:host(.ng-invalid.ng-touched) {
+  border-color: var(--av-textarea-invalid, #dc2626);
+}
+:host(:disabled) {
+  background: var(--av-textarea-disabled-background, #f1f5f9);
+  color: var(--av-textarea-disabled-color, #64748b);
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+}

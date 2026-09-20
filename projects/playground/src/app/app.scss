@@ -203,6 +203,7 @@ a:focus-visible {
   }
   nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
   main {

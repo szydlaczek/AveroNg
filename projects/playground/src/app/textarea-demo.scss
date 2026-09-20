@@ -1,0 +1,36 @@
+.preview {
+  padding: 32px;
+}
+.field {
+  width: 100%;
+  max-width: 460px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  color: #334155;
+}
+label + textarea,
+label textarea {
+  margin-top: 8px;
+}
+small {
+  display: block;
+  color: #64748b;
+  margin-top: 8px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 0 32px 24px;
+}
+.examples {
+  display: grid;
+  gap: 24px;
+  padding: 32px;
+}
+.error {
+  color: #dc2626;
+  margin: 0;
+  font-size: 13px;
+}

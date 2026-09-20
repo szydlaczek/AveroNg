@@ -1,0 +1,149 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Textarea</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Textarea</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A native multiline field for messages, notes and longer content.</p>
+      <div class="tags">
+        <span>Native forms</span><span>Auto resize</span><span>Floating label</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Native rows, maxlength, readonly and disabled work as usual.</p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="field">
+            <label for="message">Message</label
+            ><textarea
+              avTextarea
+              id="message"
+              rows="4"
+              maxlength="200"
+              placeholder="Write a message..."
+              [(ngModel)]="message"
+              aria-describedby="message-count"
+            ></textarea
+            ><small id="message-count">{{ message().length }} / 200 characters</small>
+          </div>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Basic usage</span></div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="autoresize">
+      <h2>Auto resize</h2>
+      <p>
+        The field grows with its content and shrinks when cleared. Programmatic changes resize it
+        too. Set a CSS max-height to limit growth.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="field">
+            <label for="notes">Notes</label
+            ><textarea
+              avTextarea
+              autoResize
+              id="notes"
+              rows="3"
+              [formControl]="notes"
+              placeholder="Add several lines..."
+              style="max-height: 320px"
+            ></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="fill()">Fill example</button
+          ><button avButton variant="ghost" (click)="notes.reset()">Reset</button>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Reactive forms</span></div>
+        <pre><code>{{ resizeCode }}</code></pre>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Floating label</h2>
+      <div class="example-card">
+        <div class="preview">
+          <div class="field">
+            <av-float-label label="Summary">
+              <textarea avTextarea rows="4" placeholder=" "></textarea>
+            </av-float-label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card examples">
+        @for (size of sizes; track size) {
+          <label
+            >{{ size
+            }}<textarea
+              avTextarea
+              [avSize]="size"
+              rows="2"
+              placeholder="Write something..."
+            ></textarea>
+          </label>
+        }
+        <label
+          >Filled<textarea
+            avTextarea
+            variant="filled"
+            rows="2"
+            placeholder="A filled surface"
+          ></textarea></label
+        ><label
+          >Disabled<textarea
+            avTextarea
+            disabled
+            rows="2"
+            [value]="'This field is disabled.'"
+          ></textarea></label
+        ><label
+          >Read only<textarea
+            avTextarea
+            readonly
+            rows="2"
+            [value]="'You can select and copy this text.'"
+          ></textarea></label
+        ><label
+          >Invalid<textarea
+            avTextarea
+            rows="2"
+            aria-invalid="true"
+            aria-describedby="textarea-error"
+          ></textarea>
+        </label>
+        <p id="textarea-error" class="error">Please enter a description.</p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Imports</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Inputs: avSize (sm, md, lg), autoResize (false by default), variant (outlined or filled).
+        Use native labels and events, ngModel or formControl.
+      </p>
+      <div class="tip">
+        <strong>Theme.</strong> Override --av-textarea-background, --av-textarea-border,
+        --av-textarea-radius, --av-textarea-color and --av-textarea-focus in your own styles.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

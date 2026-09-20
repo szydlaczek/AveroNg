@@ -26,30 +26,34 @@
   font-size: var(--av-floating-label-font-size);
   line-height: 1.25;
   pointer-events: none;
-  transition: top 160ms ease, font-size 160ms ease, color 160ms ease;
+  transition:
+    top 160ms ease,
+    font-size 160ms ease,
+    color 160ms ease;
 }
 
-.field:has(input[data-av-size='sm']) {
+.field:has(:is(input, textarea)[data-av-size='sm']) {
   --av-floating-label-inset: 10px;
   --av-floating-label-font-size: 12px;
 }
 
-.field:has(input[data-av-size='lg']) {
+.field:has(:is(input, textarea)[data-av-size='lg']) {
   --av-floating-label-inset: 16px;
   --av-floating-label-font-size: 16px;
 }
 
-.field:has(input:focus, input:not(:placeholder-shown), input:autofill) .label {
+.field:has(:is(input, textarea):focus, :is(input, textarea):not(:placeholder-shown), input:autofill)
+  .label {
   top: 0;
   font-size: 11px;
   background: var(--av-input-background, #fff);
 }
 
-.field:has(input:focus) .label {
+.field:has(:is(input, textarea):focus) .label {
   color: var(--av-input-focus, #0f766e);
 }
 
-.field:has(input:disabled) .label {
+.field:has(:is(input, textarea):disabled) .label {
   color: var(--av-input-disabled-color, #64748b);
   background: var(--av-input-disabled-background, #f1f5f9);
 }
@@ -58,4 +62,8 @@
   .label {
     transition: none;
   }
+}
+
+.field:has(textarea:placeholder-shown:not(:focus)) .label {
+  top: 20px;
 }

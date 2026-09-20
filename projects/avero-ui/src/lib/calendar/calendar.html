@@ -1,0 +1,95 @@
+<label [for]="inputId()">{{ label() }}</label>
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  [id]="inputId()"
+  [disabled]="isDisabled()"
+  [attr.data-size]="avSize()"
+  [attr.aria-invalid]="invalid()"
+  [attr.aria-describedby]="describedBy()"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="visible()"
+  [attr.aria-controls]="visible() ? inputId() + '-panel' : null"
+  (click)="toggle()"
+>
+  <span [class.placeholder]="!value()">{{ display() }}</span>
+  <svg
+    aria-hidden="true"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+  >
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M16 3v4M8 3v4M3 11h18" />
+  </svg>
+</button>
+@if (visible()) {
+  <div
+    #panel
+    class="panel"
+    role="dialog"
+    [id]="inputId() + '-panel'"
+    [attr.aria-label]="label() + ': choose a date'"
+  >
+    <div class="month-heading">
+      <button
+        type="button"
+        aria-label="Previous month"
+        [disabled]="!canMoveMonth(-1)"
+        (click)="moveMonth(-1)"
+      >
+        ‹
+      </button>
+      <strong aria-live="polite" [id]="inputId() + '-month'">{{ heading() }}</strong>
+      <button
+        type="button"
+        aria-label="Next month"
+        [disabled]="!canMoveMonth(1)"
+        (click)="moveMonth(1)"
+      >
+        ›
+      </button>
+    </div>
+    <table role="grid" [attr.aria-labelledby]="inputId() + '-month'">
+      <thead>
+        <tr>
+          @for (weekday of weekdays; track $index) {
+            <th scope="col" [attr.aria-label]="weekdayNames[$index]">{{ weekday }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (week of weeks(); track $index) {
+          <tr>
+            @for (date of week; track date.getTime()) {
+              <td [attr.aria-selected]="same(value(), date)">
+                <button
+                  type="button"
+                  class="day"
+                  [class.other-month]="date.getMonth() !== month().getMonth()"
+                  [class.selected]="same(value(), date)"
+                  [attr.aria-label]="dateLabel(date)"
+                  [attr.data-active]="same(active(), date)"
+                  [tabIndex]="same(active(), date) ? 0 : -1"
+                  [disabled]="!allowed(date)"
+                  (click)="select(date)"
+                  (keydown)="key($event, date)"
+                >
+                  {{ date.getDate() }}
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="actions">
+      <button type="button" [disabled]="!todayAllowed()" (click)="today()">Today</button
+      ><button type="button" [disabled]="!value()" (click)="select(null)">Clear</button>
+    </div>
+  </div>
+}

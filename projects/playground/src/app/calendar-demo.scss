@@ -1,0 +1,28 @@
+.example-card {
+  overflow: visible;
+}
+.preview,
+.examples {
+  padding: 28px;
+}
+.examples {
+  display: grid;
+  gap: 24px;
+}
+.event-status {
+  margin: 0;
+  padding: 0 28px 24px;
+  color: #0f766e;
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 28px 28px;
+}
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0;
+}

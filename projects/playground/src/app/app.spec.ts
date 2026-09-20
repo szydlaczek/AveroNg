@@ -24,7 +24,7 @@ describe('Playground', () => {
     const { root, router } = await setup();
     expect(router.url).toBe('/input');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
-    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(6);
+    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(8);
     expect(
       root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
     ).toContain('Input');
@@ -35,6 +35,16 @@ describe('Playground', () => {
     const { root, router } = await setup('/float-label');
     expect(router.url).toBe('/input#float-label');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
+  });
+
+  it('shows calendar selection events in the playground', async () => {
+    const { fixture, root } = await setup('/calendar');
+    expect(root.querySelector('h1')?.textContent).toBe('Calendar');
+    root.querySelector<HTMLButtonElement>('#appointment')!.click();
+    await fixture.whenStable();
+    root.querySelector<HTMLButtonElement>('#overview .day:not(:disabled)')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Selected:');
   });
 
   it('shows switch events and synchronizes the reactive form example', async () => {

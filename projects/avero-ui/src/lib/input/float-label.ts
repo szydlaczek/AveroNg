@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** Wrap one text-like avInput with placeholder=" " for native value detection. */
+/** Wrap one text-like avInput or avTextarea with placeholder=" " for native value detection. */
 @Component({
   selector: 'av-float-label',
   standalone: true,
   template: `
     <label class="field">
-      <ng-content select="input[avInput]" />
+      <ng-content select="input[avInput], textarea[avTextarea]" />
       <span class="label">{{ label() }}</span>
     </label>
   `,
