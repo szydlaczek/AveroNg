@@ -1,0 +1,87 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Getting started <span>/</span> <strong>Installation</strong></div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Installation</h1>
+        <span class="badge">v0.0.1</span>
+      </div>
+      <p>Add Avero UI to an Angular application and import only the components you need.</p>
+      <div class="tags">
+        <span>Standalone components</span><span>Angular forms</span><span>Built-in styles</span>
+      </div>
+    </header>
+    <section id="requirements">
+      <h2>Requirements</h2>
+      <p>
+        The current package requires <code>&#64;angular/core</code>,
+        <code>&#64;angular/common</code> and <code>&#64;angular/forms</code> matching
+        <code>^22.1.0</code> (Angular 22.1 or later within version 22). Use an existing Angular
+        application with compatible dependencies.
+      </p>
+    </section>
+    <section id="new">
+      <h2>New Angular project</h2>
+      <p>Create an Angular 22 application, then install Avero UI inside it.</p>
+      <div class="example-card">
+        <div class="code-heading"><span>TERMINAL</span><span>New application</span></div>
+        <pre><code>{{ newProject }}</code></pre>
+      </div>
+    </section>
+    <section id="existing">
+      <h2>Existing Angular project</h2>
+      <p>
+        Run this command in your application's root, next to package.json. Then import the
+        components you want to use.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>TERMINAL</span><span>Existing application</span></div>
+        <pre><code>{{ install }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Public release pending.</strong> The intended npm package is
+        <code>&#64;gszydlo/avero-ui</code>. Installation will be available after its first public
+        release.
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Use a component</h2>
+      <p>
+        Import components from <code>&#64;gszydlo/avero-ui</code> and add them to the consuming
+        component's <code>imports</code>. Use <code>FormsModule</code> for ngModel or
+        <code>ReactiveFormsModule</code> for reactive forms.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Standalone component</span></div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+      <p>
+        Browse <a routerLink="/input">Input</a>, <a routerLink="/button">Button</a> and
+        <a routerLink="/dropdown">Dropdown</a> for more examples and their APIs.
+      </p>
+    </section>
+    <section id="styles">
+      <h2>Customize styles</h2>
+      <p>
+        Component styles are included automatically. No separate CSS import, theme package or entry
+        in angular.json is required. Override the documented CSS variables globally or on individual
+        elements.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>CSS</span><span>Application stylesheet</span></div>
+        <pre><code>{{ theme }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Updating the library.</strong> After a new release, install its version from npm.
+        The library maintainer must build and publish each release before users can install it.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

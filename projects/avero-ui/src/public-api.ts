@@ -13,3 +13,4 @@ export * from './lib/switch/switch';
 export * from './lib/calendar/calendar';
 export * from './lib/textarea/textarea';
 export * from './lib/input-number/input-number';
+export * from './lib/radio/radio';

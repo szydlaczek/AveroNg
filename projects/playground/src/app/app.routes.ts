@@ -9,8 +9,12 @@ import { SwitchDemo } from './switch-demo';
 import { CalendarDemo } from './calendar-demo';
 import { TextareaDemo } from './textarea-demo';
 import { InputNumberDemo } from './input-number-demo';
+import { Installation } from './installation';
+import { RadioDemo } from './radio-demo';
 
 export const routes: Routes = [
+  { path: 'installation', component: Installation },
+  { path: 'radio', component: RadioDemo },
   { path: '', redirectTo: 'input', pathMatch: 'full' },
   { path: 'input', component: ComponentDemo },
   { path: 'button', component: ButtonDemo },

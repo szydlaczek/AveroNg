@@ -1,0 +1,163 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Radio Button</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Radio Button</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Choose one option from a group using native radio buttons.</p>
+      <div class="tags">
+        <span>Native keyboard support</span><span>Angular forms</span><span>Single selection</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>
+        Tab to the group, then use arrow keys to select an option or Space to select the focused
+        option.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <fieldset>
+            <legend>Delivery method</legend>
+            <label
+              ><input
+                avRadio
+                type="radio"
+                name="delivery"
+                value="standard"
+                [(ngModel)]="delivery"
+                (change)="changed($event)"
+              />
+              Standard</label
+            ><label
+              ><input
+                avRadio
+                type="radio"
+                name="delivery"
+                value="express"
+                [(ngModel)]="delivery"
+                (change)="changed($event)"
+              />
+              Express</label
+            ><label
+              ><input
+                avRadio
+                type="radio"
+                name="delivery"
+                value="pickup"
+                [(ngModel)]="delivery"
+                disabled
+              />
+              Pickup (unavailable)</label
+            >
+          </fieldset>
+        </div>
+        <p class="event-status" role="status">{{ lastEvent() }}</p>
+        <div class="code-heading"><span>HTML</span><span>Native change event</span></div>
+        <pre><code>{{ code }}</code></pre>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms</h2>
+      <p>Bind all options to the same form control and give the group a unique name.</p>
+      <div class="example-card">
+        <div class="preview">
+          <fieldset>
+            <legend>Choose a plan</legend>
+            <label
+              ><input
+                avRadio
+                type="radio"
+                name="plan"
+                value="personal"
+                [formControl]="plan"
+                [attr.aria-invalid]="plan.invalid && plan.touched"
+                aria-describedby="plan-status"
+              />
+              Personal</label
+            ><label
+              ><input
+                avRadio
+                type="radio"
+                name="plan"
+                value="team"
+                [formControl]="plan"
+                [attr.aria-invalid]="plan.invalid && plan.touched"
+                aria-describedby="plan-status"
+              />
+              Team</label
+            >
+            <p id="plan-status">
+              {{
+                plan.invalid && plan.touched
+                  ? 'Please choose a plan.'
+                  : 'Selected: ' + (plan.value ?? 'none')
+              }}
+            </p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="plan.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="plan.disabled ? plan.enable() : plan.disable()"
+          >
+            {{ plan.disabled ? 'Enable group' : 'Disable group' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card examples">
+        <fieldset>
+          <legend>Sizes</legend>
+          @for (size of sizes; track size) {
+            <label
+              ><input avRadio type="radio" name="sizes" [value]="size" [avSize]="size" />
+              {{ size }}</label
+            >
+          }
+        </fieldset>
+        <fieldset disabled>
+          <legend>Disabled group</legend>
+          <label><input avRadio type="radio" name="disabled-group" checked /> Selected</label
+          ><label><input avRadio type="radio" name="disabled-group" /> Unselected</label>
+        </fieldset>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvRadio from avero-ui. Apply avRadio to a native input with type="radio". Use
+        FormsModule for ngModel or ReactiveFormsModule for formControl and formControlName.
+      </p>
+      <div class="tip">
+        <strong>Grouping.</strong> Use the same name and form value for every option in a group, and
+        distinct names for independent groups. With formControlName, the name must match the control
+        name. Wrap groups in fieldset with a legend, and associate each option with a label.
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> Use the native change event. It fires for the newly selected
+        option; programmatic writes and resets do not trigger it. Native disabled, required and
+        value attributes retain their behavior.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Set avSize to sm, md or lg. Customize --av-radio-accent,
+        --av-radio-background, --av-radio-border, --av-radio-focus and --av-radio-invalid.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>
