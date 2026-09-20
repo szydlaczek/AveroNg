@@ -10,6 +10,7 @@ import {
   forwardRef,
   inject,
   input,
+  output,
   signal,
   viewChild,
   viewChildren,
@@ -34,6 +35,8 @@ export interface AvDropdownOption<T = unknown> {
   host: { '(document:pointerdown)': 'outside($event)', '(focusout)': 'leave($event)' },
 })
 export class AvDropdown implements ControlValueAccessor {
+  /** Emits on user selection (including reselection); clearing emits null. */
+  readonly onSelectedElement = output<AvDropdownOption | null>();
   readonly inputId = input.required<string>();
   readonly label = input.required<string>();
   readonly options = input<readonly AvDropdownOption[]>([]);
@@ -145,12 +148,14 @@ export class AvDropdown implements ControlValueAccessor {
       this.onChange(option.value);
     }
     this.close(true);
+    this.onSelectedElement.emit(option);
   }
   protected clear(): void {
     if (this.isDisabled()) return;
     this.value.set(null);
     this.onChange(null);
     this.close(true);
+    this.onSelectedElement.emit(null);
   }
   protected searchChanged(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);

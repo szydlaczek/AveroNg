@@ -10,6 +10,10 @@ import { AvButton, AvDropdown, AvDropdownOption } from 'avero-ui';
   styleUrls: ['./component-demo.scss', './dropdown-demo.scss'],
 })
 export class DropdownDemo {
+  protected readonly selectionEvent = signal('No selection event yet.');
+  protected onCitySelected(option: AvDropdownOption | null): void {
+    this.selectionEvent.set(option ? `Selected: ${option.label} (${String(option.value)})` : 'Selection cleared.');
+  }
   protected readonly city = signal<string | null>(null);
   protected readonly destination = signal<string | null>('london');
   protected readonly home = new FormControl<string | null>(null, Validators.required);
@@ -28,7 +32,7 @@ export class DropdownDemo {
   protected readonly basicCode =
     '<av-dropdown inputId="city" label="City"\n  [options]="cities" [(ngModel)]="city" />';
   protected readonly filterCode =
-    '<av-dropdown inputId="destination" label="Destination"\n  [options]="cities" [(ngModel)]="destination" filter showClear />';
+    '<av-dropdown inputId="destination" label="Destination"\n  [options]="cities" [(ngModel)]="destination" filter showClear\n  (onSelectedElement)="onCitySelected($event)" />';
   protected readonly usage =
     "import { AvDropdown, AvDropdownOption } from 'avero-ui';\n\nconst cities: AvDropdownOption<string>[] = [\n  { label: 'Warsaw', value: 'warsaw' },\n  { label: 'London', value: 'london' },\n];";
 }

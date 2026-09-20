@@ -45,7 +45,9 @@
               filter
               showClear
               [(ngModel)]="destination"
+              (onSelectedElement)="onCitySelected($event)"
             />
+            <p role="status">{{ selectionEvent() }}</p>
           </div>
         </div>
         <div class="code-heading"><span>HTML</span><span>Searchable selection</span></div>

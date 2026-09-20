@@ -12,9 +12,11 @@ import { AvDropdown, AvDropdownOption } from './dropdown';
       [formControl]="control"
       [filter]="filter()"
       showClear
+      (onSelectedElement)="selections.push($event)"
     /><button id="outside">Outside</button>`,
 })
 class TestHost {
+  readonly selections: (AvDropdownOption | null)[] = [];
   readonly control = new FormControl<string | null>(null);
   readonly filter = signal(false);
   readonly options = signal<AvDropdownOption<string>[]>([
@@ -38,6 +40,37 @@ class ModelHost {
 }
 
 describe('AvDropdown', () => {
+  it('emits the full option on click and keyboard selection, including reselection, and null on clear', async () => {
+    const { fixture, root, trigger, host, key } = await setup();
+    trigger.click();
+    await fixture.whenStable();
+    root.querySelector<HTMLElement>('#city-option-2')!.click();
+    await fixture.whenStable();
+    expect(host.selections).toEqual([host.options()[2]]);
+    expect(host.control.value).toBe('lon');
+    await key('Enter');
+    await key('Enter');
+    expect(host.selections).toEqual([host.options()[2], host.options()[2]]);
+    root.querySelector<HTMLButtonElement>('.clear')!.click();
+    await fixture.whenStable();
+    expect(host.selections).toEqual([host.options()[2], host.options()[2], null]);
+  });
+
+  it('does not emit selection events for form updates, reset, disabled options or cancellation', async () => {
+    const { fixture, root, host, key } = await setup();
+    host.control.setValue('waw');
+    await fixture.whenStable();
+    host.control.reset();
+    await fixture.whenStable();
+    await key('Enter');
+    root.querySelector<HTMLElement>('#city-option-1')!.click();
+    await key('ArrowDown');
+    await key('Escape');
+    host.control.disable();
+    await fixture.whenStable();
+    await key('Enter');
+    expect(host.selections).toEqual([]);
+  });
   async function setup() {
     const fixture = TestBed.createComponent(TestHost);
     await fixture.whenStable();

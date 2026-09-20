@@ -2,6 +2,19 @@
 
 ## Dropdown
 
+### Selection event
+
+```html
+<av-dropdown inputId="city" label="City" [options]="cities"
+  [(ngModel)]="city" showClear (onSelectedElement)="onCitySelected($event)" />
+```
+
+`onSelectedElement` emits `AvDropdownOption | null`: the full option on user
+selection (mouse or keyboard, including selecting the current option again), or
+`null` when the user clears the field. Disabled options, navigation, filtering,
+`setValue` and `reset` do not emit this event. Use a form control's `valueChanges`
+when you need to observe programmatic value changes as well.
+
 Import `AvDropdown` with `FormsModule` or `ReactiveFormsModule`.
 
 ```ts
