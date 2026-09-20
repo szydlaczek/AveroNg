@@ -9,3 +9,4 @@ export * from './lib/button/button';
 export * from './lib/password/password';
 export * from './lib/checkbox/checkbox';
 export * from './lib/dropdown/dropdown';
+export * from './lib/switch/switch';

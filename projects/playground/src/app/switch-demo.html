@@ -1,0 +1,101 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Switch</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Switch</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Turn a setting on or off with a smooth, accessible toggle.</p>
+      <div class="tags">
+        <span>Boolean value</span><span>Keyboard accessible</span><span>Change event</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Click the label or switch, or focus it and press Space.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-switch
+            label="Email notifications"
+            [(ngModel)]="notifications"
+            (onChange)="changed($event)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ lastEvent() }}</p>
+        <div class="code-heading"><span>HTML</span><span>Value and events</span></div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2>
+      <div class="example-card size-grid">
+        @for (size of sizes; track size) {
+          <av-switch [label]="size" [avSize]="size" [ngModel]="true" />
+        }
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Reactive forms</h2>
+      <p>Programmatic changes, reset and disabled state follow the form control.</p>
+      <div class="example-card">
+        <div class="preview"><av-switch label="Automatic updates" [formControl]="updates" /></div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="updates.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="updates.disabled ? updates.enable() : updates.disable()"
+          >
+            {{ updates.disabled ? 'Enable switch' : 'Disable switch' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="states" aria-labelledby="states-title">
+      <h2 id="states-title">States</h2>
+      <div class="example-card examples">
+        <av-switch label="Disabled off" disabled /><av-switch
+          label="Disabled on"
+          disabled
+          [ngModel]="true"
+        /><av-switch label="Read only" readonly [ngModel]="true" /><av-switch
+          label="Required setting"
+          [formControl]="requiredSetting"
+          [invalid]="requiredSetting.invalid && requiredSetting.touched"
+          [describedBy]="requiredSetting.invalid && requiredSetting.touched ? 'switch-error' : null"
+        />
+        @if (requiredSetting.invalid && requiredSetting.touched) {
+          <p class="error" id="switch-error">This setting must be enabled.</p>
+        }
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <p>Import AvSwitch with FormsModule or ReactiveFormsModule.</p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Change handler</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> <code>onChange</code> emits
+        <code>&#123; checked, originalEvent &#125;</code> for user changes. Programmatic writes and
+        resets do not emit this output.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize <code>--av-switch-accent</code>,
+        <code>--av-switch-background</code>, <code>--av-switch-thumb</code> and
+        <code>--av-switch-focus</code>.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

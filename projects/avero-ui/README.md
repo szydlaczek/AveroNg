@@ -1,5 +1,26 @@
 # AveroUi
 
+## Switch
+
+Import `AvSwitch` with `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-switch label="Notifications" [(ngModel)]="enabled" (onChange)="changed($event)" />
+<av-switch label="Updates" [formControl]="updates" />
+```
+
+The value is boolean. `label` is required and is associated with the native
+checkbox using `role="switch"`. Supports `inputId`, `name`, `avSize` (`sm`, `md`,
+`lg`), `disabled`, `readonly`, `required`, `invalid`, and `describedBy`.
+Use `Validators.requiredTrue` when the form requires an enabled setting.
+Tab focuses and Space toggles. Read-only switches remain focusable but cannot
+be changed by the user. Animation respects reduced-motion preferences.
+
+`onChange` emits `AvSwitchChangeEvent` with `{ checked: boolean, originalEvent: Event }`
+only for user changes. Form writes and resets do not emit it. Customize
+`--av-switch-accent`, `--av-switch-background`, `--av-switch-thumb`,
+`--av-switch-border`, `--av-switch-focus`, and `--av-switch-disabled-opacity`.
+
 ## Dropdown
 
 ### Selection event

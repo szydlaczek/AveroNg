@@ -1,0 +1,21 @@
+<label class="switch" [attr.data-size]="avSize()">
+  <span class="control">
+    <input
+      type="checkbox"
+      role="switch"
+      [id]="inputId()"
+      [attr.name]="name()"
+      [checked]="checked()"
+      [disabled]="isDisabled()"
+      [required]="required()"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (click)="preventReadonly($event)"
+      (change)="change($event)"
+      (blur)="onTouched()"
+    />
+    <span class="thumb" aria-hidden="true"></span>
+  </span>
+  <span>{{ label() }}</span>
+</label>

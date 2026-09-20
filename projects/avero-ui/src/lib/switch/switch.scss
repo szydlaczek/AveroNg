@@ -1,0 +1,115 @@
+:host {
+  display: inline-block;
+  font-family: inherit;
+}
+.switch {
+  --_width: 44px;
+  --_height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--av-switch-color, #172b29);
+  cursor: pointer;
+}
+.switch[data-size='sm'] {
+  --_width: 36px;
+  --_height: 20px;
+  font-size: 12px;
+}
+.switch[data-size='lg'] {
+  --_width: 52px;
+  --_height: 28px;
+  font-size: 16px;
+}
+.control {
+  position: relative;
+  display: inline-flex;
+  width: var(--_width);
+  height: var(--_height);
+  flex: 0 0 var(--_width);
+}
+input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--av-switch-border, #94a3b8);
+  border-radius: 999px;
+  background: var(--av-switch-background, #94a3b8);
+  cursor: inherit;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+input:checked {
+  background: var(--av-switch-accent, #0f766e);
+  border-color: var(--av-switch-accent, #0f766e);
+}
+.switch:hover input:not(:disabled):not([aria-readonly='true']) {
+  border-color: var(--av-switch-hover, #475569);
+}
+.switch:hover input:checked:not(:disabled):not([aria-readonly='true']) {
+  background: var(--av-switch-active-hover, #115e59);
+  border-color: var(--av-switch-active-hover, #115e59);
+}
+input:focus-visible {
+  outline: 2px solid var(--av-switch-focus, #0f766e);
+  outline-offset: 3px;
+}
+input[aria-invalid='true'] {
+  outline: 1px solid var(--av-switch-invalid, #b91c1c);
+  outline-offset: 2px;
+}
+input[aria-invalid='true']:focus-visible {
+  outline-width: 2px;
+}
+.thumb {
+  position: absolute;
+  pointer-events: none;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: calc(var(--_height) - 6px);
+  height: calc(var(--_height) - 6px);
+  border-radius: 50%;
+  background: var(--av-switch-thumb, #fff);
+  box-shadow: 0 1px 3px #0f172a26;
+  transition: inset-inline-start 160ms ease;
+}
+input:checked + .thumb {
+  inset-inline-start: calc(var(--_width) - var(--_height) + 3px);
+}
+.switch:has(input:disabled) {
+  opacity: var(--av-switch-disabled-opacity, 0.45);
+  cursor: not-allowed;
+}
+.switch:has(input[aria-readonly='true']) {
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  input,
+  .thumb {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+  .thumb {
+    background: ButtonText;
+  }
+  input:checked {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+  input:checked + .thumb {
+    background: HighlightText;
+    forced-color-adjust: none;
+  }
+}
