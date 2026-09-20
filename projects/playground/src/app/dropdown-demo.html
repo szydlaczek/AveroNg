@@ -1,0 +1,143 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Dropdown</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Dropdown</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Choose one option with a searchable list, clear selection and keyboard navigation.</p>
+      <div class="tags">
+        <span>Single selection</span><span>Filterable</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Select a city. Disabled options remain visible but cannot be selected.</p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="example-field">
+            <av-dropdown
+              inputId="city"
+              label="City"
+              placeholder="Select a city"
+              [options]="cities"
+              [(ngModel)]="city"
+            />
+          </div>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Basic usage</span></div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="filter" aria-labelledby="filter-title">
+      <h2 id="filter-title">Filter and clear</h2>
+      <p>Search by label, select a result or clear the current choice.</p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="example-field">
+            <av-dropdown
+              inputId="search-city"
+              label="Destination"
+              [options]="cities"
+              filter
+              showClear
+              [(ngModel)]="destination"
+            />
+          </div>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Searchable selection</span></div>
+        <pre><code>{{ filterCode }}</code></pre>
+      </div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2>
+      <div class="example-card size-grid">
+        @for (size of sizes; track size) {
+          <av-dropdown
+            [inputId]="'city-' + size"
+            [label]="size"
+            [avSize]="size"
+            [options]="cities"
+          />
+        }
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Reactive forms</h2>
+      <p>
+        Use Angular validators to require a selection. Reset and disabled state follow the form
+        control.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="example-field">
+            <av-dropdown
+              inputId="form-city"
+              label="Home city"
+              [options]="cities"
+              [formControl]="home"
+              showClear
+              [required]="true"
+              [invalid]="home.invalid && home.touched"
+              [describedBy]="home.invalid && home.touched ? 'city-error' : null"
+            />
+            @if (home.invalid && home.touched) {
+              <p class="error" id="city-error">Select a home city.</p>
+            }
+          </div>
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="home.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="home.disabled ? home.enable() : home.disable()"
+          >
+            {{ home.disabled ? 'Enable dropdown' : 'Disable dropdown' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="disabled" aria-labelledby="disabled-title">
+      <h2 id="disabled-title">Disabled and empty</h2>
+      <div class="example-card size-grid">
+        <av-dropdown
+          inputId="disabled-city"
+          label="Disabled"
+          [options]="cities"
+          disabled
+          [ngModel]="'warsaw'"
+        /><av-dropdown inputId="empty-city" label="Empty list" [options]="[]" />
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage</h2>
+      <p>
+        Import AvDropdown with FormsModule or ReactiveFormsModule. Give each field a unique inputId.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Options</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Keyboard.</strong> Use arrows to navigate, Enter to select, Escape to cancel and Tab
+        to leave. Home and End jump to the first and last enabled option.
+      </div>
+      <div class="tip">
+        <strong>Customize.</strong> Input CSS variables apply. Use
+        <code>--av-dropdown-option-selected</code> and <code>--av-dropdown-option-hover</code> for
+        the list.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

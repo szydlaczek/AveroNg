@@ -1,5 +1,40 @@
 # AveroUi
 
+## Dropdown
+
+Import `AvDropdown` with `FormsModule` or `ReactiveFormsModule`.
+
+```ts
+const cities: AvDropdownOption<string>[] = [
+  { label: 'Warsaw', value: 'waw' },
+  { label: 'London', value: 'lon' },
+  { label: 'Unavailable', value: 'off', disabled: true },
+];
+```
+
+```html
+<av-dropdown inputId="city" label="City" [options]="cities"
+  [(ngModel)]="city" filter showClear />
+```
+
+`inputId` must be unique and `label` is required. `options` is a flat array of
+`AvDropdownOption<T>` objects. Values use `Object.is`; use primitive IDs or stable
+object references. Reserve `null` and `undefined` for no selection. Clearing emits
+`null`. Options can arrive asynchronously without changing the form value.
+
+Supports `avSize` (`sm`, `md`, `lg`), `disabled`, `required` (ARIA only; use Angular
+validators), `invalid`, `describedBy`, `placeholder`, `filter`, `showClear`,
+`filterPlaceholder`, `emptyMessage`, and `clearLabel`. Filtering matches labels
+without case sensitivity. Arrows navigate enabled options, Enter/Space selects,
+Escape cancels, and Tab leaves. Home/End navigate the list (inside the search box
+they retain normal text editing behavior). Typing on the trigger jumps by initial.
+
+The panel is positioned within the component and opens above when space below is
+limited. Ancestors must allow visible overflow; body portals, option groups,
+editable values and virtual scrolling are not included. Input CSS tokens apply,
+plus `--av-dropdown-option-hover`, `--av-dropdown-option-selected`, and
+`--av-dropdown-accent`.
+
 ## Checkbox
 
 Import `AvCheckbox` and `FormsModule` or `ReactiveFormsModule`.

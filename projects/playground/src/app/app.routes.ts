@@ -4,6 +4,7 @@ import { ComponentDemo } from './component-demo';
 import { ButtonDemo } from './button-demo';
 import { PasswordDemo } from './password-demo';
 import { CheckboxDemo } from './checkbox-demo';
+import { DropdownDemo } from './dropdown-demo';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'input', pathMatch: 'full' },
@@ -11,6 +12,7 @@ export const routes: Routes = [
   { path: 'button', component: ButtonDemo },
   { path: 'password', component: PasswordDemo },
   { path: 'checkbox', component: CheckboxDemo },
+  { path: 'dropdown', component: DropdownDemo },
   {
     path: 'float-label',
     redirectTo: () => inject(Router).createUrlTree(['/input'], { fragment: 'float-label' }),

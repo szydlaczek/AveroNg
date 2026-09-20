@@ -1,0 +1,17 @@
+.example-card {
+  overflow: visible;
+}
+.example-card pre {
+  border-radius: 0 0 10px 10px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  padding: 0 20px 24px;
+}
+.error {
+  color: #b91c1c;
+  font-size: 12px;
+}

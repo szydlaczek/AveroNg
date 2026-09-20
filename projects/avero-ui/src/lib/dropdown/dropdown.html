@@ -1,0 +1,97 @@
+<label [id]="inputId() + '-label'" [for]="inputId()">{{ label() }}</label>
+<div class="dropdown" [class.is-open]="open()" [attr.data-size]="avSize()">
+  <button
+    #trigger
+    type="button"
+    class="trigger"
+    role="combobox"
+    [id]="inputId()"
+    [disabled]="isDisabled()"
+    [attr.aria-labelledby]="inputId() + '-label ' + inputId() + '-value'"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? inputId() + '-list' : null"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.aria-invalid]="invalid() ? 'true' : null"
+    [attr.aria-required]="required()"
+    [attr.aria-describedby]="describedBy()"
+    [class.clearable]="showClear() && hasValue()"
+    (click)="toggle()"
+    (keydown)="key($event)"
+  >
+    <span class="value" [class.placeholder]="!selected()" [id]="inputId() + '-value'">{{
+      selected()?.label ?? placeholder()
+    }}</span>
+    <svg
+      class="chevron"
+      width="16"
+      height="16"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      aria-hidden="true"
+    >
+      <path d="m5 7 5 5 5-5" />
+    </svg>
+  </button>
+  @if (showClear() && hasValue()) {
+    <button
+      class="clear"
+      type="button"
+      [disabled]="isDisabled()"
+      [attr.aria-label]="clearLabel()"
+      (click)="clear()"
+    >
+      ×
+    </button>
+  }
+  @if (open()) {
+    <div class="panel" [class.above]="above()" [style.max-height.px]="panelHeight()">
+      @if (filter()) {
+        <div class="search">
+          <input
+            #search
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            [attr.aria-label]="filterPlaceholder()"
+            [attr.aria-controls]="inputId() + '-list'"
+            [attr.aria-activedescendant]="activeId()"
+            [placeholder]="filterPlaceholder()"
+            [value]="query()"
+            (input)="searchChanged($event)"
+            (keydown)="key($event, true)"
+          />
+        </div>
+      }
+      <div
+        class="options"
+        role="listbox"
+        [id]="inputId() + '-list'"
+        [attr.aria-labelledby]="inputId() + '-label'"
+      >
+        @for (option of visible(); track $index) {
+          <div
+            #optionElement
+            class="option"
+            role="option"
+            [id]="inputId() + '-option-' + $index"
+            [class.active]="active() === $index"
+            [attr.aria-selected]="selectedOption(option)"
+            [attr.aria-disabled]="!!option.disabled"
+            (pointerdown)="$event.preventDefault()"
+            (click)="choose(option)"
+          >
+            <span>{{ option.label }}</span
+            ><span aria-hidden="true">{{ selectedOption(option) ? '✓' : '' }}</span>
+          </div>
+        }
+      </div>
+      @if (!visible().length) {
+        <p class="empty" role="status">{{ emptyMessage() }}</p>
+      }
+    </div>
+  }
+</div>
