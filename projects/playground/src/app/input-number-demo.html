@@ -1,0 +1,132 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Input Number</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Input Number</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A numeric field with optional step buttons and native keyboard editing.</p>
+      <div class="tags">
+        <span>Number or null</span><span>Min / max</span><span>Reactive forms</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Use the buttons or Up and Down arrows to change the quantity. The limits are 0 and 10.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-input-number
+            inputId="quantity"
+            label="Quantity"
+            [(ngModel)]="quantity"
+            [min]="0"
+            [max]="10"
+            showButtons
+            (onChange)="changed($event)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ lastEvent() }}</p>
+        <div class="code-heading"><span>HTML</span><span>Value and events</span></div>
+        <pre><code>{{ code }}</code></pre>
+      </div>
+    </section>
+    <section id="decimals">
+      <h2>Decimals and reactive forms</h2>
+      <p>Step by 0.25. Prefixes and suffixes are visual units; the form value stays numeric.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-input-number
+            inputId="amount"
+            label="Amount"
+            [formControl]="amount"
+            [step]="0.25"
+            [min]="0"
+            prefix="$"
+            showButtons
+          />
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="amount.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="amount.disabled ? amount.enable() : amount.disable()"
+          >
+            {{ amount.disabled ? 'Enable field' : 'Disable field' }}
+          </button>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Decimal step</span></div>
+        <pre><code>{{ decimalCode }}</code></pre>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card examples">
+        <av-input-number
+          inputId="small-number"
+          label="Small"
+          avSize="sm"
+          [ngModel]="5"
+        /><av-input-number
+          inputId="large-number"
+          label="Large"
+          avSize="lg"
+          suffix="kg"
+          [ngModel]="25"
+        /><av-input-number
+          inputId="disabled-number"
+          label="Disabled"
+          disabled
+          showButtons
+          [ngModel]="10"
+        /><av-input-number
+          inputId="readonly-number"
+          label="Read only"
+          readonly
+          showButtons
+          [ngModel]="42"
+        /><av-input-number
+          inputId="invalid-number"
+          label="Invalid"
+          invalid
+          describedBy="number-error"
+        />
+        <p id="number-error" class="error">Enter a valid number.</p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvInputNumber with FormsModule or ReactiveFormsModule. Bind a number | null value;
+        clearing the field produces null.
+      </p>
+      <div class="tip">
+        <strong>Events.</strong> onChange emits &#123; value, originalEvent &#125; for user changes.
+        Programmatic writes and resets do not emit it.
+      </div>
+      <div class="tip">
+        <strong>Limits.</strong> Buttons respect min and max immediately. Typed values are clamped
+        on blur so intermediate numbers can be edited. Add Angular validators when validating values
+        supplied by application code. The step controls increments, not decimal rounding.
+      </div>
+      <div class="tip">
+        <strong>Formatting.</strong> This version uses a native number input. Prefix and suffix add
+        units; locale-specific grouping and currency formatting are not included.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Use --av-input-* for the field and --av-input-number-accent,
+        --av-input-number-border and --av-input-number-background for the buttons.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

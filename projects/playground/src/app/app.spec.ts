@@ -24,7 +24,7 @@ describe('Playground', () => {
     const { root, router } = await setup();
     expect(router.url).toBe('/input');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
-    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(8);
+    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(9);
     expect(
       root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
     ).toContain('Input');

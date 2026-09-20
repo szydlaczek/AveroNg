@@ -1,0 +1,49 @@
+<label [for]="inputId()">{{ label() }}</label>
+<div class="field">
+  @if (showButtons()) {
+    <button
+      type="button"
+      [attr.aria-label]="'Decrease ' + label()"
+      [disabled]="blocked(-1)"
+      (click)="spin(-1, $event)"
+    >
+      −
+    </button>
+  }
+  @if (prefix()) {
+    <span class="affix">{{ prefix() }}</span>
+  }
+  <input
+    avInput
+    type="number"
+    inputmode="decimal"
+    [id]="inputId()"
+    [avSize]="avSize()"
+    [value]="value() ?? ''"
+    [attr.min]="min()"
+    [attr.max]="max()"
+    [step]="safeStep()"
+    [disabled]="isDisabled()"
+    [readOnly]="readonly()"
+    [required]="required()"
+    [placeholder]="placeholder()"
+    [attr.aria-invalid]="invalid()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="edit($event)"
+    (blur)="finish($event)"
+    (keydown)="key($event)"
+  />
+  @if (suffix()) {
+    <span class="affix">{{ suffix() }}</span>
+  }
+  @if (showButtons()) {
+    <button
+      type="button"
+      [attr.aria-label]="'Increase ' + label()"
+      [disabled]="blocked(1)"
+      (click)="spin(1, $event)"
+    >
+      +
+    </button>
+  }
+</div>

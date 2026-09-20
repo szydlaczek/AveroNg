@@ -1,0 +1,56 @@
+:host {
+  display: inline-block;
+  width: 100%;
+  max-width: 340px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--av-input-number-color, #334155);
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+button {
+  flex: 0 0 34px;
+  height: 34px;
+  border: 1px solid var(--av-input-number-border, #cbd5e1);
+  border-radius: 8px;
+  color: var(--av-input-number-accent, #0f766e);
+  background: var(--av-input-number-background, #fff);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #f0fdfa;
+}
+button:focus-visible {
+  outline: 2px solid var(--av-input-number-accent, #0f766e);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.affix {
+  color: var(--av-input-number-color, #64748b);
+  font-size: 14px;
+  white-space: nowrap;
+}

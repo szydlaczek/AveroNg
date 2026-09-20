@@ -8,6 +8,7 @@ import { DropdownDemo } from './dropdown-demo';
 import { SwitchDemo } from './switch-demo';
 import { CalendarDemo } from './calendar-demo';
 import { TextareaDemo } from './textarea-demo';
+import { InputNumberDemo } from './input-number-demo';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'input', pathMatch: 'full' },
@@ -19,6 +20,7 @@ export const routes: Routes = [
   { path: 'switch', component: SwitchDemo },
   { path: 'calendar', component: CalendarDemo },
   { path: 'textarea', component: TextareaDemo },
+  { path: 'input-number', component: InputNumberDemo },
   {
     path: 'float-label',
     redirectTo: () => inject(Router).createUrlTree(['/input'], { fragment: 'float-label' }),
