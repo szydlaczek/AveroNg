@@ -1,0 +1,36 @@
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+}
+fieldset.choices {
+  border: 0;
+  margin: 12px 0 0;
+}
+legend {
+  font-size: 13px;
+  color: #52675e;
+  padding-top: 16px;
+}
+.children {
+  display: grid;
+  gap: 8px;
+  padding-left: 30px;
+}
+.selection {
+  margin: 0;
+  padding: 0 28px 20px;
+  font-size: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 12px;
+}

@@ -1,0 +1,100 @@
+:host {
+  display: inline-block;
+  font-family: inherit;
+}
+.checkbox {
+  --_size: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--av-checkbox-color, #172b29);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.checkbox[data-size='sm'] {
+  --_size: 16px;
+  font-size: 12px;
+}
+.checkbox[data-size='lg'] {
+  --_size: 24px;
+  font-size: 16px;
+}
+.control {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 var(--_size);
+  width: var(--_size);
+  height: var(--_size);
+}
+input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--av-checkbox-border, #94a3b8);
+  border-radius: var(--av-checkbox-radius, 5px);
+  background: var(--av-checkbox-background, #fff);
+  cursor: inherit;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+input:checked,
+input:indeterminate {
+  background: var(--av-checkbox-accent, #0f766e);
+  border-color: var(--av-checkbox-accent, #0f766e);
+}
+.checkbox:hover input:not(:disabled) {
+  border-color: var(--av-checkbox-hover, #115e59);
+}
+input:focus-visible {
+  outline: 2px solid var(--av-checkbox-focus, #0f766e);
+  outline-offset: 3px;
+}
+input[aria-invalid='true'] {
+  border-color: var(--av-checkbox-invalid, #b91c1c);
+}
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--av-checkbox-check, #fff);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  visibility: hidden;
+}
+input:checked + svg,
+input:indeterminate + svg {
+  visibility: visible;
+}
+.checkbox:has(input:disabled) {
+  opacity: var(--av-checkbox-disabled-opacity, 0.45);
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  input {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input {
+    border-color: ButtonText;
+  }
+  input:checked,
+  input:indeterminate {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+  svg {
+    stroke: HighlightText;
+    forced-color-adjust: none;
+  }
+}

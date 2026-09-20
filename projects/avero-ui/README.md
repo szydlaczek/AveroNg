@@ -1,5 +1,28 @@
 # AveroUi
 
+## Checkbox
+
+Import `AvCheckbox` and `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-checkbox label="Remember me" [(ngModel)]="remember" />
+<av-checkbox label="Accept terms" [formControl]="accepted" />
+<av-checkbox label="Email" [binary]="false" value="email" [(ngModel)]="channels" />
+```
+
+Boolean mode is the default. Set `[binary]="false"` for an array of selected
+values. Values use `Object.is` comparison; use stable primitive IDs or the same
+object references. Group updates create a new array. Use `Validators.requiredTrue`
+for a mandatory boolean control.
+
+`label` is required and is associated through native label nesting. Optional inputs:
+`inputId`, `name`, `avSize` (`sm`, `md`, `lg`), `disabled`, `required`, `invalid`,
+and `describedBy`. `[(indeterminate)]` supports a mixed state and clears on user
+activation; compute it from child selections for a select-all checkbox.
+Tab and Space retain native keyboard behavior. Customize `--av-checkbox-accent`,
+`--av-checkbox-check`, `--av-checkbox-border`, `--av-checkbox-background`,
+`--av-checkbox-radius`, `--av-checkbox-focus`, and `--av-checkbox-disabled-opacity`.
+
 ## Password
 
 Import `AvPassword` plus `FormsModule` or `ReactiveFormsModule` in your application.

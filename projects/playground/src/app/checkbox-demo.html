@@ -1,0 +1,137 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Checkbox</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Checkbox</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A simple choice. Native checkbox behavior with accessible labels and Angular forms support.
+      </p>
+      <div class="tags">
+        <span>Boolean or group</span><span>Keyboard accessible</span><span>Three sizes</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Click the box or its label. Use Tab to focus and Space to toggle.</p>
+      <div class="example-card">
+        <div class="preview"><av-checkbox label="Remember me" [(ngModel)]="remember" /></div>
+        <div class="code-heading"><span>HTML</span><span>Basic usage</span></div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="group" aria-labelledby="group-title">
+      <h2 id="group-title">Group</h2>
+      <p>Set binary to false to collect selected values in an array.</p>
+      <div class="example-card">
+        <fieldset class="choices">
+          <legend>Notifications</legend>
+          @for (option of options; track option) {
+            <av-checkbox
+              [label]="option"
+              [binary]="false"
+              [value]="option"
+              [(ngModel)]="selected"
+            />
+          }
+        </fieldset>
+        <p class="selection" role="status">Selected: {{ selected().join(', ') || 'None' }}</p>
+        <div class="code-heading"><span>HTML</span><span>Multiple selection</span></div>
+        <pre><code>{{ groupCode }}</code></pre>
+      </div>
+    </section>
+    <section id="indeterminate" aria-labelledby="indeterminate-title">
+      <h2 id="indeterminate-title">Indeterminate</h2>
+      <p>A partially selected group shows a dash. Select all or change individual items.</p>
+      <div class="example-card">
+        <div class="choices">
+          <av-checkbox
+            label="Select all channels"
+            [ngModel]="allSelected()"
+            [indeterminate]="partiallySelected()"
+            (ngModelChange)="selectAll($event)"
+          />
+          <div class="children">
+            @for (option of options; track option) {
+              <av-checkbox
+                [label]="option + ' channel'"
+                [binary]="false"
+                [value]="option"
+                [(ngModel)]="selected"
+              />
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2>
+      <div class="example-card size-grid">
+        @for (size of sizes; track size) {
+          <av-checkbox [label]="size" [avSize]="size" [ngModel]="true" />
+        }
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Reactive forms and validation</h2>
+      <p>Use Validators.requiredTrue when the checkbox must be selected.</p>
+      <div class="example-card">
+        <div class="choices">
+          <av-checkbox
+            label="Accept the terms"
+            [formControl]="accepted"
+            [invalid]="accepted.invalid && accepted.touched"
+            [describedBy]="accepted.invalid && accepted.touched ? 'terms-error' : null"
+          />
+          @if (accepted.invalid && accepted.touched) {
+            <p class="error" id="terms-error">Please accept the terms.</p>
+          }
+          <div class="actions">
+            <button avButton variant="secondary" (click)="accepted.reset()">Reset</button
+            ><button
+              avButton
+              variant="ghost"
+              (click)="accepted.disabled ? accepted.enable() : accepted.disable()"
+            >
+              {{ accepted.disabled ? 'Enable checkbox' : 'Disable checkbox' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="disabled" aria-labelledby="disabled-title">
+      <h2 id="disabled-title">Disabled</h2>
+      <div class="example-card choices">
+        <av-checkbox label="Unchecked" disabled /><av-checkbox
+          label="Checked"
+          disabled
+          [ngModel]="true"
+        /><av-checkbox label="Partially selected" disabled [indeterminate]="true" />
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage</h2>
+      <p>Import AvCheckbox and FormsModule or ReactiveFormsModule.</p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Component setup</span></div>
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Make it your own.</strong> Customize <code>--av-checkbox-accent</code>,
+        <code>--av-checkbox-border</code>, <code>--av-checkbox-radius</code> and
+        <code>--av-checkbox-focus</code>.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

@@ -1,0 +1,25 @@
+<label class="checkbox" [attr.data-size]="avSize()">
+  <span class="control">
+    <input
+      type="checkbox"
+      [id]="inputId()"
+      [attr.name]="name()"
+      [checked]="checked()"
+      [indeterminate]="indeterminate()"
+      [disabled]="isDisabled()"
+      [required]="required()"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (change)="change($event)"
+      (blur)="onTouched()"
+    />
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      @if (indeterminate()) {
+        <path d="M5 10h10" />
+      } @else {
+        <path d="m4 10 4 4 8-8" />
+      }
+    </svg>
+  </span>
+  <span class="label">{{ label() }}</span>
+</label>

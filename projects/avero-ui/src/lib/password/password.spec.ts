@@ -126,7 +126,7 @@ describe('AvPassword', () => {
     input.value = 'abc';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     await fixture.whenStable();
-    expect(root.querySelector('[role="status"]')?.textContent).toBe('Weak');
+    expect(root.querySelector('[role="status"]')?.textContent?.trim()).toBe('Weak');
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     await fixture.whenStable();
     expect(root.querySelector('[role="status"]')).toBeNull();
