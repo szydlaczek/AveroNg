@@ -1,0 +1,27 @@
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AvFloatLabel, AvInput } from 'avero-ui';
+
+@Component({
+  selector: 'app-component-demo',
+  imports: [AvInput, AvFloatLabel, RouterLink],
+  templateUrl: './component-demo.html',
+  styleUrl: './component-demo.scss',
+})
+export class ComponentDemo {
+  protected readonly disabled = signal(true);
+  protected readonly sections = [
+    { label: 'Overview', id: 'overview' },
+    { label: 'Sizes', id: 'sizes' },
+    { label: 'Float Label', id: 'float-label' },
+    { label: 'Disabled', id: 'disabled' },
+    { label: 'Usage', id: 'usage' },
+  ];
+  protected readonly sizes = ['sm', 'md', 'lg'] as const;
+  protected readonly example =
+    '<label for="email">Email address</label>\n<input avInput id="email" type="email"\n  placeholder="you@example.com" />';
+  protected readonly floatingExample =
+    '<av-float-label label="Email address">\n  <input avInput type="email" placeholder=" " />\n</av-float-label>';
+  protected readonly importExample =
+    "import { AvFloatLabel, AvInput } from 'avero-ui';\n\n@Component({\n  imports: [AvInput, AvFloatLabel],\n})";
+}

@@ -1,0 +1,133 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Input</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Input</h1>
+        <span class="badge">Stable</span>
+      </div>
+      <p>A familiar input, thoughtfully styled. Native behavior with a consistent look and feel.</p>
+      <div class="tags">
+        <span>Standalone</span><span>Accessible labels</span><span>Three sizes</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>
+        Use avInput on a native input element. Standard attributes and Angular forms work as
+        expected.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <div class="example-field">
+            <label for="email">Email address</label>
+            <input
+              avInput
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Basic usage</span></div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2>
+      <p>Choose the right size for your layout with <code>avSize</code>. Medium is the default.</p>
+      <div class="example-card size-grid">
+        @for (size of sizes; track size) {
+          <div class="size-example">
+            <div class="size-caption">
+              {{ size === 'sm' ? 'Small' : size === 'md' ? 'Medium' : 'Large' }}
+              <span>{{ size === 'sm' ? '32' : size === 'md' ? '40' : '48' }} px</span>
+            </div>
+            <input
+              avInput
+              [avSize]="size"
+              [attr.aria-label]="size + ' example'"
+              placeholder="Your name"
+            />
+          </div>
+        }
+      </div>
+    </section>
+    <section id="float-label" aria-labelledby="float-label-title">
+      <h2 id="float-label-title">Float Label</h2>
+      <p>
+        Optionally wrap your input with a floating label. It moves to the border on focus and stays
+        there while the field has a value.
+      </p>
+      <div class="example-card">
+        <div class="size-grid">
+          @for (size of sizes; track size) {
+            <div class="size-example">
+              <div class="size-caption">
+                {{ size === 'sm' ? 'Small' : size === 'md' ? 'Medium' : 'Large' }}
+                <span>{{ size === 'sm' ? '32' : size === 'md' ? '40' : '48' }} px</span>
+              </div>
+              <av-float-label label="Email address"
+                ><input avInput type="email" [avSize]="size" placeholder=" "
+              /></av-float-label>
+            </div>
+          }
+        </div>
+        <div class="code-heading"><span>HTML</span><span>Floating label</span></div>
+        <pre><code>{{ floatingExample }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Keep the empty placeholder.</strong> Use <code>placeholder=" "</code> so the label
+        can detect an empty field. Wrap one text-like input per label.
+      </div>
+    </section>
+    <section id="disabled" aria-labelledby="disabled-title">
+      <h2 id="disabled-title">Disabled</h2>
+      <p>
+        The native disabled state works with both label styles and excludes the value from form
+        submission.
+      </p>
+      <div class="example-card disabled-preview">
+        <div class="example-field">
+          <label for="disabled-input">Company</label>
+          <input avInput id="disabled-input" value="Avero" [disabled]="disabled()" />
+        </div>
+        <div class="example-field">
+          <av-float-label label="Company"
+            ><input
+              avInput
+              id="disabled-floating-input"
+              placeholder=" "
+              value="Avero"
+              [disabled]="disabled()"
+          /></av-float-label>
+        </div>
+        <button type="button" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable inputs' : 'Disable inputs' }}
+        </button>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage</h2>
+      <p>Add AvInput to your component imports. Include AvFloatLabel when using floating labels.</p>
+      <div class="example-card">
+        <div class="code-heading"><span>TYPESCRIPT</span><span>Component setup</span></div>
+        <pre><code>{{ importExample }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Make it your own.</strong> Override <code>--av-input-focus</code>,
+        <code>--av-input-border</code> or <code>--av-input-radius</code> to match your theme.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section.id) {
+      <a [routerLink]="[]" [fragment]="section.id">{{ section.label }}</a>
+    }
+  </nav>
+</div>

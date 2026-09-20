@@ -1,45 +1,28 @@
-<main>
-  <header>
-    <p class="eyebrow">AVERO UI / COMPONENTS</p>
-    <h1>Input</h1>
-    <p>A native text input in three sizes.</p>
-  </header>
-  <section aria-labelledby="sizes-title">
-    <h2 id="sizes-title">Sizes</h2>
-    <label for="small">Small · 32 px</label>
-    <input avInput avSize="sm" id="small" placeholder="Small input" />
-    <label for="medium">Medium · 40 px</label>
-    <input avInput id="medium" placeholder="Default size" />
-    <label for="large">Large · 48 px</label>
-    <input avInput avSize="lg" id="large" placeholder="Large input" />
-  </section>
-  <section aria-labelledby="floating-title">
-    <h2 id="floating-title">Floating labels</h2>
-    <p>Focus a field or enter a value to move its label to the border.</p>
-    <div class="floating-examples">
-      <av-float-label label="First name">
-        <input avInput avSize="sm" placeholder=" " autocomplete="given-name" />
-      </av-float-label>
-      <av-float-label label="Email address">
-        <input avInput type="email" placeholder=" " autocomplete="email" />
-      </av-float-label>
-      <av-float-label label="Company">
-        <input avInput avSize="lg" placeholder=" " value="Avero" />
-      </av-float-label>
-      <av-float-label label="Disabled empty field">
-        <input avInput placeholder=" " disabled />
-      </av-float-label>
-      <av-float-label label="Disabled filled field">
-        <input avInput placeholder=" " value="Example value" disabled />
-      </av-float-label>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" routerLink="/input" aria-label="Avero UI home">
+    <span class="brand-mark" aria-hidden="true">a</span>
+    <span>avero<span class="brand-ui">ui</span></span>
+  </a>
+  <span class="header-divider"></span>
+  <span class="header-label">Component playground</span>
+  <span class="version">v0.0.1</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-heading">EXPLORE</p>
+    <p class="nav-title">Components <span>01</span></p>
+    <p class="nav-group">Form</p>
+    <nav aria-label="Components">
+      <a routerLink="/input" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="nav-icon" aria-hidden="true">I</span> Input
+      </a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="status-dot"></span> Built with Angular<br /><span class="note-detail"
+        >Small pieces. Better interfaces.</span
+      >
     </div>
-  </section>
-  <section aria-labelledby="disabled-title">
-    <h2 id="disabled-title">Disabled</h2>
-    <label for="disabled">Input with a toggleable disabled state</label>
-    <input avInput id="disabled" value="Example value" [disabled]="disabled()" />
-    <button type="button" (click)="disabled.set(!disabled())">
-      {{ disabled() ? 'Enable input' : 'Disable input' }}
-    </button>
-  </section>
-</main>
+  </aside>
+  <main id="main-content" tabindex="-1"><router-outlet /></main>
+</div>

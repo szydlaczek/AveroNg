@@ -1,18 +1,211 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #f8fafc;
-  color: #0f172a;
-  font-family: system-ui, sans-serif;
+  color: #172b29;
+  background: #f8fafb;
+  font-family: Inter, system-ui, sans-serif;
 }
-main { max-width: 520px; margin: 0 auto; padding: 48px 24px; }
-header { margin-bottom: 32px; }
-h1 { margin: 8px 0; font-size: 36px; }
-h2 { margin: 0 0 24px; font-size: 18px; }
-p { color: #64748b; }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
-section { margin-top: 24px; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
-label { display: block; margin: 20px 0 8px; font-size: 14px; font-weight: 500; }
-button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background: #0f766e; color: #fff; font: inherit; cursor: pointer; }
-button:focus-visible { outline: 2px solid #0f766e; outline-offset: 3px; }
-.floating-examples { display: grid; gap: 28px; margin-top: 24px; }
+* {
+  box-sizing: border-box;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 36px;
+  border-bottom: 1px solid #e3e9e8;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 36px;
+  border-radius: 10px;
+  background: #0f766e;
+  color: white;
+  font-size: 29px;
+  line-height: 1;
+}
+.brand-ui {
+  color: #0f766e;
+  font-weight: 400;
+  margin-left: 3px;
+}
+.header-divider {
+  height: 22px;
+  width: 1px;
+  background: #e3e9e8;
+}
+.header-label {
+  color: #647773;
+  font-size: 13px;
+}
+.version {
+  margin-left: auto;
+  padding: 5px 10px;
+  background: #f1f5f4;
+  border: 1px solid #e3e9e8;
+  border-radius: 6px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #52635f;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.sidebar {
+  height: calc(100dvh - 76px);
+  position: sticky;
+  top: 76px;
+  padding: 36px 22px;
+  border-right: 1px solid #e3e9e8;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar-heading {
+  margin: 0 12px 30px;
+  color: #758580;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+.nav-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 12px 25px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.nav-title span {
+  color: #82908c;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.nav-group {
+  margin: 0 12px 10px;
+  color: #758580;
+  font-size: 12px;
+}
+nav {
+  display: grid;
+  gap: 5px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #566863;
+}
+nav a:hover {
+  background: #eef3f1;
+}
+nav a.active {
+  background: #e4f2ed;
+  color: #0f766e;
+  font-weight: 650;
+}
+.nav-icon {
+  width: 20px;
+  font:
+    12px ui-monospace,
+    monospace;
+  text-align: center;
+}
+.sidebar-note {
+  margin-top: auto;
+  padding: 40px 12px 0;
+  font-size: 11px;
+  color: #52635f;
+  line-height: 2;
+}
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0f766e;
+  margin-right: 6px;
+}
+.note-detail {
+  color: #788882;
+  font-size: 10px;
+}
+main {
+  min-width: 0;
+  padding: 44px 40px 80px;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 20;
+  background: #fff;
+  padding: 12px;
+}
+.skip-link:focus {
+  top: 10px;
+}
+a:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .topbar {
+    padding-inline: 20px;
+    height: 64px;
+    gap: 16px;
+  }
+  .header-label,
+  .header-divider {
+    display: none;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 14px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #e3e9e8;
+  }
+  .sidebar-heading,
+  .nav-title,
+  .nav-group,
+  .sidebar-note {
+    display: none;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+  }
+  main {
+    padding: 28px 20px 48px;
+  }
+}

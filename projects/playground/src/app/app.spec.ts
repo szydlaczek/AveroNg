@@ -1,52 +1,78 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
-describe('App', () => {
+describe('Playground', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes)],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
+  async function setup(url = '/') {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Input');
-  });
-
-  it('toggles the native disabled state without losing the entered value', async () => {
-    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(url);
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
-    const input = root.querySelector<HTMLInputElement>('#disabled')!;
-    const button = root.querySelector<HTMLButtonElement>('button')!;
+    return { fixture, router, root };
+  }
 
-    expect(input.disabled).toBe(true);
-    expect(button.textContent).toContain('Enable input');
+  it('lists Input as the only component and includes floating labels on its page', async () => {
+    const { root, router } = await setup();
+    expect(router.url).toBe('/input');
+    expect(root.querySelector('h1')?.textContent).toBe('Input');
+    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(1);
+    expect(
+      root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
+    ).toContain('Input');
+    expect(root.querySelector('#float-label av-float-label input')).not.toBeNull();
+  });
+
+  it('redirects the old floating label URL to its section on Input', async () => {
+    const { root, router } = await setup('/float-label');
+    expect(router.url).toBe('/input#float-label');
+    expect(root.querySelector('h1')?.textContent).toBe('Input');
+  });
+
+  it('links to existing sections including floating labels', async () => {
+    const { root, router, fixture } = await setup('/input');
+    const links = root.querySelectorAll<HTMLAnchorElement>('nav[aria-label="On this page"] a');
+    expect(links.length).toBe(5);
+    for (const link of links) {
+      expect(root.querySelector(link.hash)).not.toBeNull();
+      expect(link.getAttribute('href')).toContain('/input#');
+    }
+    root.querySelector<HTMLAnchorElement>('a[href="/input#float-label"]')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/input#float-label');
+  });
+
+  it('toggles both label variants without losing their values', async () => {
+    const { fixture, root } = await setup();
+    const inputs = root.querySelectorAll<HTMLInputElement>('section#disabled input');
+    const button = root.querySelector<HTMLButtonElement>('section#disabled button')!;
+    expect(inputs.length).toBe(2);
+    for (const input of inputs) expect(input.disabled).toBe(true);
     button.click();
     await fixture.whenStable();
-    expect(input.disabled).toBe(false);
-    expect(button.textContent).toContain('Disable input');
-
-    input.value = 'User value';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    for (const input of inputs) {
+      expect(input.disabled).toBe(false);
+      input.value = 'User value';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    expect(button.textContent).toContain('Disable inputs');
     button.click();
     await fixture.whenStable();
-    expect(input.disabled).toBe(true);
-    expect(button.textContent).toContain('Enable input');
-    expect(input.value).toBe('User value');
-
+    for (const input of inputs) expect(input.disabled).toBe(true);
+    expect(button.textContent).toContain('Enable inputs');
     button.click();
     await fixture.whenStable();
-    expect(input.disabled).toBe(false);
-    expect(input.value).toBe('User value');
+    for (const input of inputs) {
+      expect(input.disabled).toBe(false);
+      expect(input.value).toBe('User value');
+    }
   });
 });
