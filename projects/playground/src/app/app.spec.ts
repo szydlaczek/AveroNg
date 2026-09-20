@@ -4,6 +4,21 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens DataView from the Data group and filters its collection', async () => {
+    const { fixture, root, router } = await setup();
+    root.querySelector<HTMLAnchorElement>('nav[aria-label="Data components"] a')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/data-view');
+    expect(root.querySelector('h1')?.textContent).toBe('DataView');
+    const search = root.querySelector<HTMLInputElement>(
+      '[placeholder="Search by name or category"]',
+    )!;
+    search.value = 'headphones';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(root.querySelectorAll('av-data-view li')).toHaveLength(1);
+    expect(root.querySelector('av-data-view h3')?.textContent).toBe('Studio headphones');
+  });
   it('synchronizes the slider and numeric editor in both directions', async () => {
     const { fixture, root } = await setup('/slider');
     const slider = root.querySelector<HTMLInputElement>('#amount-slider')!;

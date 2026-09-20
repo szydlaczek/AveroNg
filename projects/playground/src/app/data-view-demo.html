@@ -1,0 +1,122 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>DataView</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>DataView</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Your data, presented as a list or a responsive grid.</p>
+      <div class="tags">
+        <span>Custom templates</span><span>Pagination</span><span>List and grid</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Browse the collection, switch layouts or filter and sort the products.</p>
+      <div class="demo-controls">
+        <label
+          >Search products<input
+            avInput
+            placeholder="Search by name or category"
+            [(ngModel)]="search" /></label
+        ><label
+          >Sort by<select [(ngModel)]="sort">
+            <option value="name">Name</option>
+            <option value="price">Price: low to high</option>
+          </select></label
+        >
+      </div>
+      <div class="state-controls">
+        <button avButton variant="ghost" (click)="loading.set(!loading())">
+          {{ loading() ? 'Stop loading' : 'Show loading' }}</button
+        ><button avButton variant="ghost" (click)="empty.set(!empty())">
+          {{ empty() ? 'Restore items' : 'Show empty state' }}
+        </button>
+      </div>
+      <av-data-view
+        label="Product catalog"
+        [value]="visible()"
+        [trackBy]="trackProduct"
+        paginator
+        [rows]="6"
+        [(layout)]="layout"
+        [loading]="loading()"
+        (layoutChange)="event.set('Layout: ' + $event)"
+        (onPage)="pageChanged($event)"
+      >
+        <ng-template [avDataViewItem]="products" let-product let-layout="layout">
+          <article class="product" [class.card]="layout === 'grid'">
+            <div class="product-art" [style.background]="product.color" aria-hidden="true">
+              {{ product.symbol }}
+            </div>
+            <div class="product-info">
+              <span class="category">{{ product.category }}</span>
+              <h3>{{ product.name }}</h3>
+              <span class="stock" [class.unavailable]="!product.stock">{{
+                product.stock ? 'In stock' : 'Out of stock'
+              }}</span>
+            </div>
+            <div class="product-actions">
+              <strong>{{ product.price | currency: 'USD' }}</strong
+              ><button
+                avButton
+                variant="secondary"
+                avSize="sm"
+                [disabled]="!product.stock"
+                (click)="selected.set('Selected: ' + product.name)"
+              >
+                View product
+              </button>
+            </div>
+          </article>
+        </ng-template>
+      </av-data-view>
+      <p class="event-status" role="status">{{ event() }} {{ selected() }}</p>
+    </section>
+    <section id="templates">
+      <h2>Item templates</h2>
+      <p>
+        Import AvDataView and AvDataViewItem from avero-ui. Bind the collection to avDataViewItem to
+        infer the item type. Each template receives the item, its absolute index and the current
+        layout.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>HTML</span><span>Typed item template</span></div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Use value for your collection, layout for list or grid, paginator to enable paging, and rows
+        for page size. The default layout is list and paging is off. Optional inputs include label,
+        loading, emptyMessage, showLayoutOptions and trackBy.
+      </p>
+      <div class="tip">
+        <strong>Events.</strong> layoutChange emits the selected layout. onPage emits &#123; page,
+        rows, first &#125; with zero-based indexes after user navigation. New data or a changed page
+        size resets pagination to the first page without emitting a user event.
+      </div>
+      <div class="tip">
+        <strong>Data ownership.</strong> Filtering and sorting happen in the application, as shown
+        above. Pass a new array when data changes. This version paginates data already loaded in
+        memory; server-side loading and virtual scrolling are not included.
+      </div>
+      <div class="tip">
+        <strong>Customization.</strong> Add content marked avDataViewHeader for a custom header.
+        Style your item template freely and adjust --av-data-view-background, --av-data-view-header,
+        --av-data-view-border, --av-data-view-radius, --av-data-view-accent and --av-data-view-gap.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

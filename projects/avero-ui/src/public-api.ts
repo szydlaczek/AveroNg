@@ -15,3 +15,4 @@ export * from './lib/textarea/textarea';
 export * from './lib/input-number/input-number';
 export * from './lib/radio/radio';
 export * from './lib/slider/slider';
+export * from './lib/data-view/data-view';

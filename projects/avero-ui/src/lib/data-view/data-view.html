@@ -1,0 +1,86 @@
+<section class="view" [attr.aria-label]="label()" [attr.aria-busy]="loading()">
+  <header>
+    <span class="summary">{{ value().length }} items</span>
+    <div class="custom-header"><ng-content select="[avDataViewHeader]" /></div>
+    @if (showLayoutOptions()) {
+      <div class="layouts" role="group" aria-label="Display layout">
+        <button
+          type="button"
+          [attr.aria-pressed]="layout() === 'list'"
+          [disabled]="loading()"
+          (click)="changeLayout('list')"
+        >
+          List</button
+        ><button
+          type="button"
+          [attr.aria-pressed]="layout() === 'grid'"
+          [disabled]="loading()"
+          (click)="changeLayout('grid')"
+        >
+          Grid
+        </button>
+      </div>
+    }
+  </header>
+  @if (loading()) {
+    <p class="message" role="status">Loading items…</p>
+  } @else if (!value().length) {
+    <p class="message" role="status">{{ emptyMessage() }}</p>
+  } @else {
+    <ul class="items" [class.grid]="layout() === 'grid'">
+      @for (entry of visible(); track trackBy()(first() + $index, entry)) {
+        <li>
+          @if (item(); as renderer) {
+            <ng-container
+              [ngTemplateOutlet]="renderer.template"
+              [ngTemplateOutletContext]="{
+                $implicit: entry,
+                index: first() + $index,
+                layout: layout(),
+              }"
+            />
+          } @else {
+            {{ entry }}
+          }
+        </li>
+      }
+    </ul>
+  }
+  @if (paginator() && value().length) {
+    <nav class="pagination" aria-label="Pagination">
+      <span role="status">{{ first() + 1 }}–{{ last() }} of {{ value().length }}</span>
+      <div class="pages">
+        <button
+          type="button"
+          aria-label="First page"
+          [disabled]="loading() || page() === 0"
+          (click)="go(0)"
+        >
+          «</button
+        ><button
+          type="button"
+          aria-label="Previous page"
+          [disabled]="loading() || page() === 0"
+          (click)="go(page() - 1)"
+        >
+          ‹</button
+        ><span>Page {{ page() + 1 }} / {{ pageCount() }}</span
+        ><button
+          type="button"
+          aria-label="Next page"
+          [disabled]="loading() || page() === pageCount() - 1"
+          (click)="go(page() + 1)"
+        >
+          ›</button
+        ><button
+          type="button"
+          aria-label="Last page"
+          [disabled]="loading() || page() === pageCount() - 1"
+          (click)="go(pageCount() - 1)"
+        >
+          »
+        </button>
+      </div>
+    </nav>
+  }
+</section>
