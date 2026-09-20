@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+.order-list {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--av-order-list-color, #334155);
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--av-order-list-border, #dfe7e4);
+  border-radius: 8px;
+  color: var(--av-order-list-accent, #0f766e);
+  background: var(--av-order-list-background, white);
+  font-size: 22px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #edf6f2;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.panel {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--av-order-list-border, #dfe7e4);
+  border-radius: var(--av-order-list-radius, 10px);
+  background: var(--av-order-list-background, white);
+  overflow: hidden;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #f8faf9;
+  font-size: 14px;
+  font-weight: 600;
+}
+header span {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+ul {
+  padding: 4px;
+  margin: 0;
+  list-style: none;
+  max-height: var(--av-order-list-height, 360px);
+  overflow: auto;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+li:hover {
+  background: #f4f8f6;
+}
+li[aria-selected='true'] {
+  background: var(--av-order-list-selection, #e7f3ee);
+  border-color: var(--av-order-list-accent, #0f766e);
+}
+.position {
+  color: #64748b;
+  font-size: 12px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.content {
+  min-width: 0;
+  flex: 1;
+}
+ul:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--av-order-list-accent, #0f766e);
+  outline-offset: -2px;
+}
+ul[aria-disabled='true'] {
+  opacity: 0.5;
+}
+ul[aria-disabled='true'] li {
+  cursor: not-allowed;
+}
+.empty {
+  text-align: center;
+  padding: 32px;
+  font-size: 14px;
+}
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .order-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .controls {
+    flex-direction: row;
+  }
+}

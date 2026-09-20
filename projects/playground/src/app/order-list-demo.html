@@ -1,0 +1,95 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>OrderList</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>OrderList</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Arrange a collection in the order that matters to your application.</p>
+      <div class="tags">
+        <span>Custom templates</span><span>Keyboard support</span><span>Immutable updates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Select a task, then move it up, down, to the start or to the end.</p>
+      <av-order-list
+        inputId="tasks"
+        label="Task priority"
+        [(value)]="tasks"
+        [(selection)]="selection"
+        [disabled]="disabled()"
+        (onReorder)="reordered($event)"
+      >
+        <ng-template [avOrderListItem]="tasks()" let-task
+          ><div class="task">
+            <span class="task-symbol" aria-hidden="true">{{ task.id }}</span>
+            <div>
+              <strong>{{ task.name }}</strong
+              ><span>{{ task.category }}</span>
+            </div>
+          </div></ng-template
+        >
+      </av-order-list>
+      <p class="event-status" role="status">{{ event() }}</p>
+      <div class="actions">
+        <button avButton variant="secondary" (click)="reset()">Reset order</button
+        ><button avButton variant="ghost" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable list' : 'Disable list' }}</button
+        ><button avButton variant="ghost" (click)="tasks.set([]); selection.set(null)">
+          Clear list
+        </button>
+      </div>
+      <p class="order-preview"><strong>Current order:</strong> {{ order() || 'Empty' }}</p>
+    </section>
+    <section id="keyboard">
+      <h2>Keyboard</h2>
+      <p>
+        Tab into the list. Up and Down select an item; Home and End select the first and last item.
+        Hold Alt with those keys to move the selected item. The move buttons are also keyboard
+        accessible.
+      </p>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvOrderList and AvOrderListItem from avero-ui. Bind value to a collection and
+        selection to the selected item. Each move creates a new array; the original array is not
+        mutated.
+      </p>
+      <div class="example-card">
+        <div class="code-heading"><span>HTML</span><span>Typed item template</span></div>
+        <pre><code>{{ code }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> valueChange emits the new array, selectionChange emits the selected
+        item, and onReorder emits &#123; value, item, from, to &#125; with zero-based indexes.
+        Programmatic updates do not emit user events.
+      </div>
+      <div class="tip">
+        <strong>Selection.</strong> Items are matched by identity. Use unique items, and clear or
+        update selection when replacing objects. Item templates receive the item, index and selected
+        state; use non-interactive content inside listbox options.
+      </div>
+      <div class="tip">
+        <strong>Scope.</strong> This version supports single selection and button or keyboard
+        reordering. Drag and drop, multiple selection and filtering are not included.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-order-list-accent, --av-order-list-selection,
+        --av-order-list-background, --av-order-list-border, --av-order-list-radius and
+        --av-order-list-height.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

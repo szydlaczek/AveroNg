@@ -1,0 +1,78 @@
+<div class="order-list">
+  <div class="controls" role="group" aria-label="Reorder selected item">
+    <button
+      type="button"
+      aria-label="Move to first"
+      [disabled]="!canMove('first')"
+      (click)="move('first')"
+    >
+      ⇈
+    </button>
+    <button type="button" aria-label="Move up" [disabled]="!canMove('up')" (click)="move('up')">
+      ↑
+    </button>
+    <button
+      type="button"
+      aria-label="Move down"
+      [disabled]="!canMove('down')"
+      (click)="move('down')"
+    >
+      ↓
+    </button>
+    <button
+      type="button"
+      aria-label="Move to last"
+      [disabled]="!canMove('last')"
+      (click)="move('last')"
+    >
+      ⇊
+    </button>
+  </div>
+  <div class="panel">
+    <header [id]="inputId() + '-label'">
+      {{ label() }}<span>{{ value().length }} items</span>
+    </header>
+    <ul
+      #list
+      role="listbox"
+      [id]="inputId()"
+      [attr.aria-labelledby]="inputId() + '-label'"
+      [attr.aria-disabled]="disabled()"
+      [tabIndex]="disabled() ? -1 : 0"
+      [attr.aria-activedescendant]="
+        selectedIndex() >= 0 ? inputId() + '-option-' + selectedIndex() : null
+      "
+      (keydown)="key($event)"
+    >
+      @for (entry of value(); track $index) {
+        <li
+          role="option"
+          [id]="inputId() + '-option-' + $index"
+          [attr.data-index]="$index"
+          [attr.aria-selected]="selectedIndex() === $index"
+          (click)="select($index)"
+        >
+          <span class="position" aria-hidden="true">{{ $index + 1 }}</span>
+          <div class="content">
+            @if (template(); as renderer) {
+              <ng-container
+                [ngTemplateOutlet]="renderer.template"
+                [ngTemplateOutletContext]="{
+                  $implicit: entry,
+                  index: $index,
+                  selected: selectedIndex() === $index,
+                }"
+              />
+            } @else {
+              {{ entry }}
+            }
+          </div>
+        </li>
+      }
+    </ul>
+    @if (!value().length) {
+      <p class="empty">{{ emptyMessage() }}</p>
+    }
+  </div>
+</div>
+<p class="announcement" role="status">{{ message() }}</p>

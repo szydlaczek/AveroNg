@@ -14,6 +14,10 @@ import { SliderDemo } from './slider-demo';
 
 export const routes: Routes = [
   {
+    path: 'order-list',
+    loadComponent: () => import('./order-list-demo').then((module) => module.OrderListDemo),
+  },
+  {
     path: 'installation',
     loadComponent: () => import('./installation').then((module) => module.Installation),
   },

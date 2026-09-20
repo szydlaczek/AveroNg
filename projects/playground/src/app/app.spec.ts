@@ -6,7 +6,9 @@ import { routes } from './app.routes';
 describe('Playground', () => {
   it('opens DataView from the Data group and filters its collection', async () => {
     const { fixture, root, router } = await setup();
-    root.querySelector<HTMLAnchorElement>('nav[aria-label="Data components"] a')!.click();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Data components"] a[href="/data-view"]')!
+      .click();
     await fixture.whenStable();
     expect(router.url).toBe('/data-view');
     expect(root.querySelector('h1')?.textContent).toBe('DataView');
