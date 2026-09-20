@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.shell {
+  background: var(--av-table-background, white);
+  border: 1px solid var(--av-table-border, #dfe7e4);
+  border-radius: var(--av-table-radius, 10px);
+  overflow: hidden;
+  color: var(--av-table-color, #334155);
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: var(--av-table-min-width, 560px);
+  border-collapse: collapse;
+  font-size: 14px;
+}
+caption {
+  padding: 20px;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 600;
+}
+th,
+td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--av-table-border, #dfe7e4);
+}
+th {
+  background: var(--av-table-header, #f4f7f5);
+  font-weight: 600;
+  white-space: nowrap;
+}
+th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: inherit;
+  padding: 4px 0;
+}
+th span {
+  color: var(--av-table-accent, #0f766e);
+}
+button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 5px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button:focus-visible,
+.scroll:focus-visible {
+  outline: 2px solid var(--av-table-accent, #0f766e);
+  outline-offset: -2px;
+}
+.striped tbody tr:nth-child(even) {
+  background: var(--av-table-stripe, #f8faf9);
+}
+tbody tr:hover {
+  background: var(--av-table-hover, #eef6f2);
+}
+.gridlines th,
+.gridlines td {
+  border-inline-end: 1px solid var(--av-table-border, #dfe7e4);
+}
+table[data-size='sm'] th,
+table[data-size='sm'] td {
+  padding: 10px 16px;
+  font-size: 12px;
+}
+table[data-size='lg'] th,
+table[data-size='lg'] td {
+  padding: 22px 24px;
+  font-size: 16px;
+}
+.message {
+  text-align: center !important;
+  padding: 48px 20px;
+  color: #64748b;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  font-size: 12px;
+}
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pages button {
+  min-width: 32px;
+  min-height: 36px;
+  font-size: 18px;
+}
+.pages button:hover:not(:disabled) {
+  background: #e7f3ed;
+}

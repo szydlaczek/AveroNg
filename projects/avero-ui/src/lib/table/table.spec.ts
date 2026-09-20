@@ -1,0 +1,140 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { AvTable, AvTableCell, AvTableColumn, AvTablePageEvent, AvTableSortEvent } from './table';
+interface Item {
+  name: string;
+  amount: number | null;
+}
+@Component({
+  imports: [AvTable, AvTableCell],
+  template: `<av-table
+    label="Inventory"
+    [value]="items()"
+    [columns]="columns"
+    [paginator]="paginate()"
+    [rows]="rows()"
+    [loading]="loading()"
+    (onSort)="sorts.push($event)"
+    (onPage)="pages.push($event)"
+  >
+    @if (custom()) {
+      <ng-template
+        [avTableCell]="items()"
+        let-item
+        let-column="column"
+        let-value="value"
+        let-index="index"
+        ><button (click)="selected = item.name">
+          {{ index }}:{{ column.field }}:{{ value }}
+        </button></ng-template
+      >
+    }
+  </av-table>`,
+})
+class Host {
+  readonly items = signal<Item[]>([
+    { name: 'Beta', amount: 20 },
+    { name: 'Alpha', amount: 3 },
+    { name: 'Gamma', amount: 100 },
+    { name: 'Delta', amount: null },
+  ]);
+  readonly columns: AvTableColumn<Item>[] = [
+    { field: 'name', header: 'Name', sortable: true },
+    { field: 'amount', header: 'Amount', sortable: true },
+  ];
+  readonly rows = signal(2);
+  readonly paginate = signal(true);
+  readonly loading = signal(false);
+  readonly custom = signal(false);
+  readonly sorts: AvTableSortEvent<Item>[] = [];
+  readonly pages: AvTablePageEvent[] = [];
+  selected = '';
+}
+describe('AvTable', () => {
+  async function setup() {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const click = async (selector: string) => {
+      root.querySelector<HTMLButtonElement>(selector)!.click();
+      await fixture.whenStable();
+    };
+    const names = () =>
+      [...root.querySelectorAll('tbody tr')].map((row) =>
+        row.querySelector('td')!.textContent!.trim(),
+      );
+    return { fixture, root, host: fixture.componentInstance, click, names };
+  }
+  it('renders native table semantics and paginates with zero-based events', async () => {
+    const { root, host, click, names } = await setup();
+    expect(root.querySelector('caption')?.textContent?.trim()).toBe('Inventory');
+    expect(root.querySelectorAll('th[scope="col"]')).toHaveLength(2);
+    expect(names()).toEqual(['Beta', 'Alpha']);
+    await click('[aria-label="Next page"]');
+    expect(names()).toEqual(['Gamma', 'Delta']);
+    expect(host.pages).toEqual([{ page: 1, rows: 2, first: 2 }]);
+    expect(root.querySelector<HTMLButtonElement>('[aria-label="Next page"]')!.disabled).toBe(true);
+    await click('[aria-label="First page"]');
+    expect(names()).toEqual(['Beta', 'Alpha']);
+  });
+  it('sorts the entire collection numerically before pagination without mutating input', async () => {
+    const { root, host, click, names } = await setup();
+    const original = host.items().slice();
+    await click('[aria-label="Next page"]');
+    await click('th:nth-child(2) button');
+    expect(names()).toEqual(['Delta', 'Alpha']);
+    expect(root.querySelectorAll('th')[1].getAttribute('aria-sort')).toBe('ascending');
+    await click('th:nth-child(2) button');
+    expect(names()).toEqual(['Gamma', 'Beta']);
+    expect(host.items()).toEqual(original);
+    expect(host.sorts).toEqual([
+      { field: 'amount', order: 1 },
+      { field: 'amount', order: -1 },
+    ]);
+    expect(host.pages).toHaveLength(1);
+    await click('th:first-child button');
+    expect(names()).toEqual(['Alpha', 'Beta']);
+    expect(root.querySelectorAll('th')[1].getAttribute('aria-sort')).toBe('none');
+  });
+  it('resets pages on new data and page size, and supports unpaginated data', async () => {
+    const { fixture, host, click, names, root } = await setup();
+    await click('[aria-label="Last page"]');
+    host.rows.set(1);
+    await fixture.whenStable();
+    expect(names()).toEqual(['Beta']);
+    await click('[aria-label="Last page"]');
+    host.items.set([{ name: 'Replacement', amount: 7 }]);
+    await fixture.whenStable();
+    expect(names()).toEqual(['Replacement']);
+    expect(host.pages).toHaveLength(2);
+    host.paginate.set(false);
+    await fixture.whenStable();
+    expect(root.querySelector('nav')).toBeNull();
+  });
+  it('provides typed cell context and preserves row actions after paging', async () => {
+    const { fixture, host, root, click } = await setup();
+    host.custom.set(true);
+    await fixture.whenStable();
+    await click('[aria-label="Next page"]');
+    expect(root.querySelector('tbody button')?.textContent?.trim()).toBe('2:name:Gamma');
+    await click('tbody button');
+    expect(host.selected).toBe('Gamma');
+  });
+  it('blocks sort and navigation while loading and renders an empty state', async () => {
+    const { fixture, host, root, click } = await setup();
+    host.loading.set(true);
+    await fixture.whenStable();
+    expect(root.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(root.querySelector('tbody')?.textContent).toContain('Loading records');
+    await click('th button');
+    await click('[aria-label="Next page"]');
+    expect(host.sorts).toHaveLength(0);
+    expect(host.pages).toHaveLength(0);
+    host.loading.set(false);
+    host.items.set([]);
+    await fixture.whenStable();
+    expect(root.querySelector('td')?.getAttribute('colspan')).toBe('2');
+    expect(root.querySelector('tbody')?.textContent).toContain('No records found');
+    expect(root.querySelector('nav')).toBeNull();
+  });
+});

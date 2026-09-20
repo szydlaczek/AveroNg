@@ -124,6 +124,26 @@ describe('Playground', () => {
     expect(root.querySelector('[role="status"]')?.textContent).toContain('SMS');
   });
 
+  it('opens Table and filters, sorts and runs custom cell actions', async () => {
+    const { root, fixture, router } = await setup();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Data components"] a[href="/table"]')!
+      .click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/table');
+    root.querySelector<HTMLButtonElement>('th:nth-child(3) button')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('tbody tr')?.textContent).toContain('Pocket notebook');
+    const input = root.querySelector<HTMLInputElement>('#overview input')!;
+    input.value = 'audio';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(root.querySelectorAll('tbody tr')).toHaveLength(2);
+    root.querySelector<HTMLButtonElement>('tbody button')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('.event-status')?.textContent).toContain('Wireless speaker');
+  });
+
   it('opens Button from the sidebar and runs its examples', async () => {
     const { root, fixture, router } = await setup();
     root

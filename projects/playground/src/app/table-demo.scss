@@ -1,0 +1,48 @@
+.toolbar,
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.toolbar label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.toolbar input {
+  width: min(320px, 100%);
+}
+select {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+}
+.stock {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #e5f4ed;
+  color: #276349;
+  font-size: 12px;
+  font-weight: 600;
+}
+.stock.unavailable {
+  background: #fff0de;
+  color: #8a591e;
+}
+.price {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.event-status {
+  color: #0f766e;
+  font-size: 13px;
+}
+article {
+  min-width: 0;
+}

@@ -1,0 +1,117 @@
+<div class="shell" [attr.aria-busy]="loading()">
+  <div class="scroll" tabindex="0" role="region" [attr.aria-label]="label() + ' scroll area'">
+    <table [class.striped]="striped()" [class.gridlines]="gridlines()" [attr.data-size]="avSize()">
+      <caption>
+        {{
+          label()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @for (column of columns(); track column.field) {
+            <th
+              scope="col"
+              [style.text-align]="column.align || 'left'"
+              [attr.aria-sort]="
+                column.sortable
+                  ? sorting()?.field === column.field
+                    ? sorting()?.order === 1
+                      ? 'ascending'
+                      : 'descending'
+                    : 'none'
+                  : null
+              "
+            >
+              @if (column.sortable) {
+                <button type="button" [disabled]="loading()" (click)="sort(column)">
+                  {{ column.header }}
+                  <span aria-hidden="true">{{
+                    sorting()?.field === column.field ? (sorting()?.order === 1 ? '↑' : '↓') : '↕'
+                  }}</span>
+                </button>
+              } @else {
+                {{ column.header }}
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td class="message" [attr.colspan]="colspan()">
+              <span role="status">Loading records…</span>
+            </td>
+          </tr>
+        } @else if (!value().length) {
+          <tr>
+            <td class="message" [attr.colspan]="colspan()">
+              <span role="status">{{ emptyMessage() }}</span>
+            </td>
+          </tr>
+        } @else {
+          @for (row of visible(); track trackBy()(first() + $index, row); let index = $index) {
+            <tr>
+              @for (column of columns(); track column.field) {
+                <td [style.text-align]="column.align || 'left'">
+                  @if (cell(); as renderer) {
+                    <ng-container
+                      [ngTemplateOutlet]="renderer.template"
+                      [ngTemplateOutletContext]="{
+                        $implicit: row,
+                        column: column,
+                        value: row[column.field],
+                        index: first() + index,
+                      }"
+                    />
+                  } @else {
+                    {{ row[column.field] }}
+                  }
+                </td>
+              }
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (paginator() && value().length) {
+    <nav aria-label="Table pagination">
+      <span role="status"
+        >{{ first() + 1 }}–{{ first() + visible().length }} of {{ value().length }}</span
+      >
+      <div class="pages">
+        <button
+          type="button"
+          aria-label="First page"
+          [disabled]="loading() || page() === 0"
+          (click)="go(0)"
+        >
+          «</button
+        ><button
+          type="button"
+          aria-label="Previous page"
+          [disabled]="loading() || page() === 0"
+          (click)="go(page() - 1)"
+        >
+          ‹</button
+        ><span>Page {{ page() + 1 }} / {{ pageCount() }}</span
+        ><button
+          type="button"
+          aria-label="Next page"
+          [disabled]="loading() || page() === pageCount() - 1"
+          (click)="go(page() + 1)"
+        >
+          ›</button
+        ><button
+          type="button"
+          aria-label="Last page"
+          [disabled]="loading() || page() === pageCount() - 1"
+          (click)="go(pageCount() - 1)"
+        >
+          »
+        </button>
+      </div>
+    </nav>
+  }
+</div>

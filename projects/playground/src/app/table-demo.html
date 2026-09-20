@@ -1,0 +1,151 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>Table</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Table</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A clear view of your data, with sortable columns and custom cells.</p>
+      <div class="tags">
+        <span>Sorting</span><span>Pagination</span><span>Typed templates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Click a column heading to sort. Search filters the entire collection.</p>
+      <div class="toolbar">
+        <label
+          >Search products<input
+            avInput
+            placeholder="Search by name or category"
+            [(ngModel)]="search" /></label
+        ><label
+          >Size<select [(ngModel)]="size">
+            <option value="sm">Small</option>
+            <option value="md">Medium</option>
+            <option value="lg">Large</option>
+          </select></label
+        >
+      </div>
+      <div class="controls">
+        <button
+          avButton
+          variant="secondary"
+          [attr.aria-pressed]="striped()"
+          (click)="striped.set(!striped())"
+        >
+          Striped rows
+        </button>
+        <button
+          avButton
+          variant="secondary"
+          [attr.aria-pressed]="gridlines()"
+          (click)="gridlines.set(!gridlines())"
+        >
+          Gridlines
+        </button>
+        <button avButton variant="ghost" (click)="loading.set(!loading())">
+          {{ loading() ? 'Stop loading' : 'Show loading' }}
+        </button>
+        <button avButton variant="ghost" (click)="empty.set(!empty())">
+          {{ empty() ? 'Restore records' : 'Show empty state' }}
+        </button>
+      </div>
+      <av-table
+        label="Product inventory"
+        [value]="visible()"
+        [columns]="columns"
+        [trackBy]="trackProduct"
+        paginator
+        [rows]="5"
+        [striped]="striped()"
+        [gridlines]="gridlines()"
+        [avSize]="size()"
+        [loading]="loading()"
+        (onSort)="
+          event.set(
+            'Sorted by ' + $event.field + ($event.order === 1 ? ' ascending.' : ' descending.')
+          )
+        "
+        (onPage)="event.set('Page ' + ($event.page + 1) + ', first record index: ' + $event.first)"
+      >
+        <ng-template [avTableCell]="products" let-product let-column="column" let-value="value">
+          @switch (column.field) {
+            @case ('price') {
+              <strong class="price">{{ product.price | currency: 'USD' }}</strong>
+            }
+            @case ('stock') {
+              <span class="stock" [class.unavailable]="!product.stock">{{
+                product.stock ? 'In stock' : 'Out of stock'
+              }}</span>
+            }
+            @case ('id') {
+              <button
+                avButton
+                variant="ghost"
+                avSize="sm"
+                [attr.aria-label]="'View ' + product.name"
+                (click)="event.set('Selected: ' + product.name)"
+              >
+                View
+              </button>
+            }
+            @default {
+              {{ value }}
+            }
+          }
+        </ng-template>
+      </av-table>
+      <p role="status" class="event-status">{{ event() }}</p>
+    </section>
+    <section id="templates">
+      <h2>Cell templates</h2>
+      <p>
+        Define columns with a field and header. Set sortable to enable sorting. Without a template,
+        cells display the field value. Import AvTable and AvTableCell in your component.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ example }}</code></pre>
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ template }}</code></pre>
+      </div>
+      <p>
+        The template receives the row, column, value and absolute index within the sorted
+        collection. Bind avTableCell to your collection for type inference.
+      </p>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Required: columns. Data: value, trackBy. Appearance: label, avSize, striped, gridlines.
+        States: loading, emptyMessage. Pagination: paginator (off by default), rows (10 by default).
+      </p>
+      <div class="tip">
+        <strong>Events.</strong> onSort emits &#123; field, order &#125;, where order is 1 or -1.
+        onPage emits &#123; page, rows, first &#125; with zero-based indexes. Replacing the data
+        array, changing rows or sorting resets the page without emitting onPage.
+      </div>
+      <div class="tip">
+        <strong>Data ownership.</strong> Sorting uses a copy of your data. This version supports
+        in-memory pagination and single-column sorting. Filtering belongs to the application.
+        Server-side pagination, row selection and editing are not included.
+      </div>
+      <div class="tip">
+        <strong>Customization.</strong> Style your cell templates and override
+        --av-table-background, --av-table-border, --av-table-radius, --av-table-accent,
+        --av-table-header, --av-table-stripe, --av-table-hover or --av-table-min-width.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Overview</a
+    ><a [routerLink]="[]" fragment="templates">Cell templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

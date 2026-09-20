@@ -13,6 +13,7 @@ import { RadioDemo } from './radio-demo';
 import { SliderDemo } from './slider-demo';
 
 export const routes: Routes = [
+  { path: 'table', loadComponent: () => import('./table-demo').then((module) => module.TableDemo) },
   {
     path: 'order-list',
     loadComponent: () => import('./order-list-demo').then((module) => module.OrderListDemo),
