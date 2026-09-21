@@ -1,0 +1,62 @@
+@if (value().length) {
+  <div
+    class="viewport"
+    [class.horizontal]="layout() === 'horizontal'"
+    [attr.tabindex]="layout() === 'horizontal' ? 0 : null"
+    [attr.role]="layout() === 'horizontal' ? 'region' : null"
+    [attr.aria-label]="layout() === 'horizontal' ? label() + ' scroll area' : null"
+  >
+    <ol
+      [attr.aria-label]="label()"
+      [class.horizontal]="layout() === 'horizontal'"
+      [style.--event-count]="value().length"
+    >
+      @for (
+        item of value();
+        track trackBy()($index, item);
+        let index = $index;
+        let first = $first;
+        let last = $last
+      ) {
+        @let context = { $implicit: item, index: index, first: first, last: last };
+        <li [class.flipped]="flipped(index)">
+          <div class="opposite">
+            @if (opposite(); as renderer) {
+              <ng-container
+                [ngTemplateOutlet]="renderer.template"
+                [ngTemplateOutletContext]="context"
+              />
+            }
+          </div>
+          <div class="separator" aria-hidden="true">
+            <span class="marker">
+              @if (marker(); as renderer) {
+                <ng-container
+                  [ngTemplateOutlet]="renderer.template"
+                  [ngTemplateOutletContext]="context"
+                />
+              } @else {
+                <span class="dot"></span>
+              }
+            </span>
+            @if (!last) {
+              <span class="connector"></span>
+            }
+          </div>
+          <div class="content">
+            @if (content(); as renderer) {
+              <ng-container
+                [ngTemplateOutlet]="renderer.template"
+                [ngTemplateOutletContext]="context"
+              />
+            } @else {
+              {{ item }}
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+} @else {
+  <p class="empty" role="status">{{ emptyMessage() }}</p>
+}

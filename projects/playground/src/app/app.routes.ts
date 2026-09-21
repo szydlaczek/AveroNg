@@ -10,9 +10,12 @@ import { CalendarDemo } from './calendar-demo';
 import { TextareaDemo } from './textarea-demo';
 import { InputNumberDemo } from './input-number-demo';
 import { RadioDemo } from './radio-demo';
-import { SliderDemo } from './slider-demo';
 
 export const routes: Routes = [
+  {
+    path: 'timeline',
+    loadComponent: () => import('./timeline-demo').then((module) => module.TimelineDemo),
+  },
   { path: 'table', loadComponent: () => import('./table-demo').then((module) => module.TableDemo) },
   {
     path: 'order-list',
@@ -23,7 +26,7 @@ export const routes: Routes = [
     loadComponent: () => import('./installation').then((module) => module.Installation),
   },
   { path: 'radio', component: RadioDemo },
-  { path: 'slider', component: SliderDemo },
+  { path: 'slider', loadComponent: () => import('./slider-demo').then((module) => module.SliderDemo) },
   {
     path: 'data-view',
     loadComponent: () => import('./data-view-demo').then((module) => module.DataViewDemo),

@@ -4,6 +4,18 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Timeline and runs its event actions', async () => {
+    const { fixture, root, router } = await setup();
+    root.querySelector<HTMLAnchorElement>('a[href="/timeline"]')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/timeline');
+    expect(root.querySelectorAll('#overview av-timeline li')).toHaveLength(4);
+    root.querySelector<HTMLButtonElement>('#overview av-timeline button')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('.event-status')?.textContent).toContain(
+      'Ordered: Your order has been confirmed.',
+    );
+  });
   it('loads remote table pages and clears the loading state after each response', async () => {
     const { fixture, root } = await setup('/table');
     const section = root.querySelector('#server-pagination')!;

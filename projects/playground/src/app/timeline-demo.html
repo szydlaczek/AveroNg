@@ -1,0 +1,133 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>Timeline</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Timeline</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Tell the story of an order, a project or a series of milestones.</p>
+      <div class="tags">
+        <span>Vertical and horizontal</span><span>Custom templates</span><span>Responsive</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Order history</h2>
+      <p>
+        Choose an orientation and content position. On small screens, vertical events stack on one
+        side.
+      </p>
+      <div class="controls">
+        <label
+          >Layout<select [(ngModel)]="layout" (ngModelChange)="align.set('alternate')">
+            <option value="vertical">Vertical</option>
+            <option value="horizontal">Horizontal</option>
+          </select></label
+        ><label
+          >Alignment<select [(ngModel)]="align">
+            <option value="alternate">Alternate</option>
+            @if (layout() === 'vertical') {
+              <option value="left">Line left</option>
+              <option value="right">Line right</option>
+            } @else {
+              <option value="bottom">Content below</option>
+              <option value="top">Content above</option>
+            }
+          </select></label
+        ><button avButton variant="secondary" (click)="empty.set(!empty())">
+          {{ empty() ? 'Restore events' : 'Show empty state' }}
+        </button>
+      </div>
+      <div class="timeline-preview">
+        <av-timeline
+          [value]="empty() ? [] : events"
+          [trackBy]="trackEvent"
+          [layout]="layout()"
+          [align]="align()"
+          label="Order history"
+        >
+          <ng-template [avTimelineContent]="events" let-event
+            ><div class="event-card">
+              <h3>{{ event.status }}</h3>
+              <p>{{ event.description }}</p>
+              <button
+                avButton
+                avSize="sm"
+                variant="ghost"
+                (click)="selected.set(event.status + ': ' + event.description)"
+              >
+                View details
+              </button>
+            </div></ng-template
+          >
+          <ng-template [avTimelineOpposite]="events" let-event
+            ><span class="date">{{ event.date }}</span></ng-template
+          >
+          <ng-template [avTimelineMarker]="events" let-event
+            ><span class="custom-marker" [style.background]="event.color">{{
+              event.symbol
+            }}</span></ng-template
+          >
+        </av-timeline>
+      </div>
+      <p class="event-status" role="status">{{ selected() }}</p>
+    </section>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Primitive values work without templates. Objects use a content template to choose what to
+        display.
+      </p>
+      <div class="timeline-preview">
+        <av-timeline
+          [value]="['Plan', 'Build', 'Review', 'Release']"
+          layout="horizontal"
+          label="Project milestones"
+        />
+      </div>
+    </section>
+    <section id="templates">
+      <h2>Templates</h2>
+      <p>
+        Import AvTimeline, AvTimelineContent, AvTimelineOpposite and AvTimelineMarker from avero-ui.
+        Each template receives the event, index, first and last. Bind the event collection to each
+        directive for type inference.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Inputs: value, label, layout, align, trackBy and emptyMessage. The default layout is
+        vertical. Use left or right for vertical alignment, top or bottom for horizontal alignment,
+        or alternate for either orientation. Left places the content to the right of the line; right
+        reverses it. In horizontal mode, left and right fall back to bottom.
+      </p>
+      <div class="tip">
+        <strong>Data and actions.</strong> Events stay in the supplied order. Pass a new array when
+        the collection changes. Timeline has no built-in selection; place buttons or links in the
+        content template and handle their actions in your application. Markers are decorative and
+        should not contain interactive controls.
+      </div>
+      <div class="tip">
+        <strong>Customization.</strong> Style your templates and override --av-timeline-accent,
+        --av-timeline-color, --av-timeline-muted, --av-timeline-marker-size,
+        --av-timeline-marker-background, --av-timeline-line-color, --av-timeline-line-width,
+        --av-timeline-event-height and --av-timeline-event-width.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Order history</a
+    ><a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="templates">Templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
