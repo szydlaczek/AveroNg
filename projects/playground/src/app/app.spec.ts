@@ -4,6 +4,28 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens OrganizationChart, selects nodes and collapses a branch', async () => {
+    const { fixture, root, router } = await setup();
+    root.querySelector<HTMLAnchorElement>('a[href="/organization-chart"]')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/organization-chart');
+    expect(root.querySelector('h1')?.textContent).toBe('OrganizationChart');
+    root.querySelector<HTMLElement>('#team-chart [aria-label="Jamie Chen"] .node-card')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('.event-status')?.textContent).toContain('Selected: Jamie Chen');
+    const mode = root.querySelector<HTMLSelectElement>('#chart-selection')!;
+    mode.value = 'multiple';
+    mode.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    root.querySelector<HTMLElement>('#team-chart [aria-label="Design"] .node-card')!.click();
+    root.querySelector<HTMLElement>('#team-chart [aria-label="Platform"] .node-card')!.click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('#team-chart [aria-selected="true"]')).toHaveLength(2);
+    root.querySelector<HTMLButtonElement>('[aria-label="Collapse Jamie Chen"]')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('#team-chart [aria-label="Design"]')).toBeNull();
+    expect(root.querySelector('#team-chart [aria-label="Platform"]')).not.toBeNull();
+  });
   it('opens VirtualScroller and jumps through a bounded collection', async () => {
     const dimensions = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(320);
     try {

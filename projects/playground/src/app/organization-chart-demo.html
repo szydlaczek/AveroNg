@@ -1,0 +1,168 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>OrganizationChart</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>OrganizationChart</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Make reporting lines, teams and hierarchical relationships easy to explore.</p>
+      <div class="tags">
+        <span>Custom nodes</span><span>Multiple selection</span><span>Keyboard navigation</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Meet the team</h2>
+      <p>
+        Choose a person or department. Use the round controls to collapse a branch, and scroll
+        horizontally to explore a wider chart.
+      </p>
+      <div class="controls">
+        <label for="chart-selection">Selection</label>
+        <select
+          id="chart-selection"
+          [value]="selectionMode()"
+          (change)="modeChanged($any($event.target).value)"
+        >
+          <option value="single">Single</option>
+          <option value="multiple">Multiple</option>
+          <option value="none">None</option>
+        </select>
+        <button
+          avButton
+          variant="secondary"
+          [disabled]="disabled() || loading()"
+          (click)="expanded.set(null)"
+        >
+          Expand all
+        </button>
+        <button
+          avButton
+          variant="secondary"
+          [disabled]="disabled() || loading()"
+          (click)="expanded.set([])"
+        >
+          Collapse all
+        </button>
+      </div>
+      <av-organization-chart
+        inputId="team-chart"
+        label="Avero team"
+        [value]="empty() ? [] : nodes"
+        [selectionMode]="selectionMode()"
+        [(selection)]="selection"
+        [(expandedKeys)]="expanded"
+        [disabled]="disabled()"
+        [loading]="loading()"
+        (onNodeSelect)="event.set('Selected: ' + $event.node.label)"
+        (onNodeUnselect)="event.set('Unselected: ' + $event.node.label)"
+        (onNodeExpand)="event.set('Expanded: ' + $event.node.label)"
+        (onNodeCollapse)="event.set('Collapsed: ' + $event.node.label)"
+      >
+        <ng-template [avOrganizationChartNode]="nodes" type="person" let-node>
+          <div class="person">
+            <span class="avatar" aria-hidden="true">{{ node.data?.initials }}</span
+            ><strong>{{ node.label }}</strong
+            ><small>{{ node.data?.title }}</small>
+          </div>
+        </ng-template>
+        <ng-template [avOrganizationChartNode]="nodes" let-node>
+          <div class="department">
+            <span aria-hidden="true">◈</span><strong>{{ node.label }}</strong
+            ><small>TEAM</small>
+          </div>
+        </ng-template>
+      </av-organization-chart>
+      <p class="event-status" role="status">{{ event() }}</p>
+      <p class="selection">Selected keys: {{ selection() || 'none' }}</p>
+      <div class="controls">
+        <button avButton variant="ghost" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable chart' : 'Disable chart' }}
+        </button>
+        <button avButton variant="ghost" (click)="loading.set(!loading())">
+          {{ loading() ? 'Stop loading' : 'Show loading' }}
+        </button>
+        <button avButton variant="ghost" (click)="empty.set(!empty())">
+          {{ empty() ? 'Restore nodes' : 'Show empty state' }}
+        </button>
+      </div>
+    </section>
+    <section id="basic">
+      <h2>Simple hierarchy</h2>
+      <p>Labels work without templates. Set collapsible to false to keep all branches visible.</p>
+      <av-organization-chart
+        inputId="simple-chart"
+        label="Studio departments"
+        [value]="basic"
+        [collapsible]="false"
+      />
+    </section>
+    <section id="templates">
+      <h2>Node templates</h2>
+      <p>
+        Import AvOrganizationChart and AvOrganizationChartNodeTemplate from avero-ui. Match a
+        template's type to node.type; omitted type is the default fallback. Each template receives
+        the node, level, expanded and selected.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        value accepts AvOrganizationChartNode&lt;T&gt;[]. Each node requires a globally unique key
+        and label. Optional fields: data, children, type, expanded, leaf, disabled, selectable,
+        styleClass and style. Existing AvTreeNode arrays also work. inputId must be unique on the
+        page.
+      </p>
+      <div class="tip">
+        <strong>Selection.</strong> selectionMode defaults to none. In single mode, selection is a
+        key or null; in multiple mode it is an array of keys. Click or press Enter/Space to toggle a
+        node independently, without modifier keys. Reset selection when changing modes. selectable:
+        false prevents selection; disabled also prevents expansion. Selecting a parent does not
+        select its children.
+      </div>
+      <div class="tip">
+        <strong>Expansion.</strong> collapsible defaults to true. expandedKeys supports two-way
+        binding: null follows node.expanded (true by default), while an array explicitly lists open
+        branches. The first toggle materializes this list without mutating your data. Collapse keeps
+        descendant expansion and selection. Set leaf: false for a branch awaiting children, then
+        load them in onNodeExpand.
+      </div>
+      <div class="tip">
+        <strong>Events and state.</strong> onNodeSelect, onNodeUnselect, onNodeExpand and
+        onNodeCollapse emit node and originalEvent. Programmatic input changes do not emit
+        interaction events. loading and disabled block chart selection and expansion. Templates may
+        contain independent actions; their clicks do not select the node. Manage those actions'
+        disabled state in your template.
+      </div>
+      <div class="tip">
+        <strong>Keyboard.</strong> Tab focuses the chart. Up/Down follow visible nodes in tree
+        order; Right expands or enters a branch; Left collapses or returns to the parent. Home/End
+        jump to the first/last node. Enter/Space toggle selection. Nested lists expose tree roles,
+        levels, positions and selection state.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-organization-chart-accent,
+        --av-organization-chart-background, --av-organization-chart-node-background,
+        --av-organization-chart-color, --av-organization-chart-border,
+        --av-organization-chart-line-color, --av-organization-chart-radius,
+        --av-organization-chart-node-width, --av-organization-chart-node-height,
+        --av-organization-chart-max-height and --av-organization-chart-selection-background.
+        Per-node style can override these tokens; styleClass targets global application styles.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Meet the team</a
+    ><a [routerLink]="[]" fragment="basic">Simple hierarchy</a>
+    <a [routerLink]="[]" fragment="templates">Node templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

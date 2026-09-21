@@ -22,3 +22,4 @@ export * from './lib/timeline/timeline';
 export * from './lib/tree/tree';
 export * from './lib/paginator/paginator';
 export * from './lib/virtual-scroller/virtual-scroller';
+export * from './lib/organization-chart/organization-chart';

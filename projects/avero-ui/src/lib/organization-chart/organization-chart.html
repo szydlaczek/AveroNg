@@ -1,0 +1,96 @@
+<div class="shell" [class.disabled]="disabled()" [attr.aria-busy]="loading()">
+  <div
+    #chart
+    class="viewport"
+    role="tree"
+    [id]="inputId()"
+    [attr.aria-label]="label()"
+    [attr.tabindex]="disabled() ? -1 : 0"
+    [attr.aria-disabled]="disabled() || null"
+    [attr.aria-multiselectable]="selectionMode() === 'multiple' ? true : null"
+    [attr.aria-activedescendant]="activeIndex() >= 0 ? inputId() + '-node-' + activeIndex() : null"
+    (keydown)="keydown($event)"
+  >
+    <ul class="roots" role="group">
+      <ng-container
+        [ngTemplateOutlet]="nodes"
+        [ngTemplateOutletContext]="{ $implicit: value(), level: 1 }"
+      />
+    </ul>
+  </div>
+  @if (loading()) {
+    <p class="message" role="status">Loading organization…</p>
+  } @else if (!value().length) {
+    <p class="message" role="status">{{ emptyMessage() }}</p>
+  }
+</div>
+
+<ng-template #nodes let-items let-level="level">
+  @for (node of items; track node.key; let position = $index) {
+    <li
+      role="treeitem"
+      [id]="nodeId(node)"
+      [attr.aria-label]="node.label"
+      [attr.aria-level]="level"
+      [attr.aria-posinset]="position + 1"
+      [attr.aria-setsize]="items.length"
+      [attr.aria-expanded]="branch(node) ? expanded(node) : null"
+      [attr.aria-selected]="
+        selectionMode() !== 'none' && node.selectable !== false ? selected(node) : null
+      "
+      [attr.aria-disabled]="blocked(node) || null"
+      [class.active]="active(node)"
+    >
+      <div
+        class="node-card"
+        [class.selected]="selected(node)"
+        [class.node-disabled]="blocked(node)"
+        [class.selectable]="
+          selectionMode() !== 'none' && node.selectable !== false && !blocked(node)
+        "
+        [ngClass]="node.styleClass"
+        [ngStyle]="node.style"
+        (click)="select(node, $event)"
+      >
+        <div class="node-content">
+          @if (renderer(node); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{
+                $implicit: node,
+                level: level,
+                expanded: expanded(node),
+                selected: selected(node),
+              }"
+            />
+          } @else {
+            {{ node.label }}
+          }
+        </div>
+        @if (collapsible() && branch(node)) {
+          <button
+            class="toggler"
+            type="button"
+            tabindex="-1"
+            [disabled]="blocked(node)"
+            [attr.aria-label]="(expanded(node) ? 'Collapse ' : 'Expand ') + node.label"
+            [attr.aria-expanded]="expanded(node)"
+            (click)="toggle(node, $event)"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true" [class.open]="expanded(node)">
+              <path d="m5 3 5 5-5 5" />
+            </svg>
+          </button>
+        }
+      </div>
+      @if (expanded(node) && node.children?.length) {
+        <ul class="children" role="group">
+          <ng-container
+            [ngTemplateOutlet]="nodes"
+            [ngTemplateOutletContext]="{ $implicit: node.children, level: level + 1 }"
+          />
+        </ul>
+      }
+    </li>
+  }
+</ng-template>
