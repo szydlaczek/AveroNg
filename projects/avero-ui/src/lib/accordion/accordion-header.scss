@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: start;
+  border: 0;
+  padding: 20px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+button:hover:not(:disabled) {
+  background: var(--av-accordion-hover, #f4f8f6);
+}
+button[aria-expanded='true'] {
+  color: var(--av-accordion-accent, #0f766e);
+}
+button:focus-visible {
+  outline: 2px solid var(--av-accordion-accent, #0f766e);
+  outline-offset: -3px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: transform 150ms;
+}
+svg.open {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  svg {
+    transition: none;
+  }
+}

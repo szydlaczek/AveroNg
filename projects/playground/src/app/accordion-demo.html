@@ -1,0 +1,186 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Accordion</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Accordion</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Organize related content into sections that open when you need them.</p>
+      <div class="tags">
+        <span>Single or multiple</span><span>Custom headers</span><span>Lazy content</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Getting started</h2>
+      <p>
+        Open one section at a time. Use the buttons below to control the active section from outside
+        the accordion.
+      </p>
+      <div class="controls">
+        <button avButton variant="secondary" (click)="active.set('customization')">
+          Open customization
+        </button>
+        <button avButton variant="secondary" (click)="active.set(null)">Close all</button>
+        <button avButton variant="ghost" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable accordion' : 'Disable accordion' }}
+        </button>
+      </div>
+      <av-accordion
+        inputId="guide"
+        [(value)]="active"
+        [disabled]="disabled()"
+        (onOpen)="event.set('Opened: ' + $event.value)"
+        (onClose)="event.set('Closed: ' + $event.value)"
+      >
+        <av-accordion-panel value="getting-started">
+          <av-accordion-header>How do I get started?</av-accordion-header>
+          <av-accordion-content
+            ><p>
+              Install Avero UI, import the standalone components you need and add them to your
+              template. Each component works with Angular's reactive state.
+            </p>
+            <a routerLink="/installation">Read the installation guide →</a></av-accordion-content
+          >
+        </av-accordion-panel>
+        <av-accordion-panel value="customization">
+          <av-accordion-header>Can I customize the appearance?</av-accordion-header>
+          <av-accordion-content
+            ><p>
+              Use CSS custom properties to adjust colors, borders and spacing. You can style a
+              single instance or apply shared tokens across your application.
+            </p></av-accordion-content
+          >
+        </av-accordion-panel>
+        <av-accordion-panel value="accessibility">
+          <av-accordion-header>How does keyboard navigation work?</av-accordion-header>
+          <av-accordion-content
+            ><p>
+              Tab moves through enabled headers and open content. Enter or Space toggles a panel.
+              Up/Down move between headers, while Home/End jump to the first or last enabled header.
+            </p></av-accordion-content
+          >
+        </av-accordion-panel>
+        <av-accordion-panel value="upcoming" disabled>
+          <av-accordion-header
+            >Upcoming features <span class="status-badge">Unavailable</span></av-accordion-header
+          >
+          <av-accordion-content>This panel is disabled.</av-accordion-content>
+        </av-accordion-panel>
+      </av-accordion>
+      <p class="event-status" role="status">{{ event() }}</p>
+    </section>
+    <section id="multiple">
+      <h2>Multiple &amp; dynamic panels</h2>
+      <p>
+        Keep several sections open. These panels are generated with an Angular for block and use
+        custom header content.
+      </p>
+      <div class="controls">
+        <button avButton variant="secondary" (click)="extra.set(!extra())">
+          {{ extra() ? 'Remove support panel' : 'Add support panel' }}
+        </button>
+      </div>
+      <av-accordion inputId="workflow" [multiple]="true" [(value)]="multiple">
+        @for (section of sections; track section.key) {
+          <av-accordion-panel [value]="section.key">
+            <av-accordion-header
+              ><span class="custom-header"
+                ><span class="step">{{ section.count }}</span
+                ><span>{{ section.title }}</span
+                ><span class="header-note">WORKSTREAM</span></span
+              ></av-accordion-header
+            >
+            <av-accordion-content
+              ><p>{{ section.text }}</p></av-accordion-content
+            >
+          </av-accordion-panel>
+        }
+        @if (extra()) {
+          <av-accordion-panel value="support"
+            ><av-accordion-header>Support</av-accordion-header
+            ><av-accordion-content
+              ><p>
+                Keep your application healthy with maintenance and ongoing improvements.
+              </p></av-accordion-content
+            ></av-accordion-panel
+          >
+        }
+      </av-accordion>
+    </section>
+    <section id="lazy">
+      <h2>Lazy content</h2>
+      <p>
+        The editor is created only when you first open the panel. Type a note, close the panel and
+        reopen it: your draft stays in place.
+      </p>
+      <av-accordion inputId="lazy-editor">
+        <av-accordion-panel value="notes">
+          <av-accordion-header>Project notes</av-accordion-header>
+          <av-accordion-content
+            ><ng-template avAccordionLazy
+              ><label class="field-label" for="project-note">Your draft</label
+              ><input
+                avInput
+                id="project-note"
+                placeholder="Write a note for your team" /></ng-template
+          ></av-accordion-content>
+        </av-accordion-panel>
+      </av-accordion>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvAccordion, AvAccordionPanel, AvAccordionHeader and AvAccordionContent from
+        avero-ui. Place one header and one content component inside each panel. Add AvAccordionLazy
+        when you use a lazy template.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>State.</strong> Accordion inputId must be unique on the page. Panel value is a
+        stable string or number, unique within its accordion; 0 and '0' are distinct keys. Bind
+        [(value)] to a key or null in single mode, or an array in multiple mode. multiple defaults
+        to false. When switching modes, a scalar is treated as one key; single mode uses only the
+        first array entry.
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> onOpen and onClose emit value and originalEvent for user changes.
+        Opening another panel in single mode also emits onClose for the previous panel. Programmatic
+        changes do not emit these interaction events. Removing a dynamic panel preserves its key in
+        your model; remove that key yourself if the panel should stay closed when added again.
+      </div>
+      <div class="tip">
+        <strong>Content lifecycle.</strong> Normal projected content is created immediately and
+        hidden when closed. An ng-template avAccordionLazy inside AvAccordionContent delays creation
+        until first open, then keeps the view alive. Closed content is hidden from keyboard
+        navigation and assistive technology. Removing a panel destroys its content.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Headers are native buttons with aria-expanded and
+        aria-controls. Content regions reference the matching header. headingLevel defaults to 3 and
+        accepts levels 1–6. Arrow navigation wraps and skips disabled headers. Custom header content
+        must be presentational: put links, buttons and inputs inside the content region.
+      </div>
+      <div class="tip">
+        <strong>Disabled and theme.</strong> disabled on the accordion or an individual panel
+        prevents user toggles; external value updates still work. Controls inside open content
+        manage their own disabled state. Override --av-accordion-accent, --av-accordion-background,
+        --av-accordion-color, --av-accordion-content-color, --av-accordion-border,
+        --av-accordion-radius and --av-accordion-hover.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Getting started</a
+    ><a [routerLink]="[]" fragment="multiple">Multiple &amp; dynamic</a
+    ><a [routerLink]="[]" fragment="lazy">Lazy content</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

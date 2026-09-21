@@ -4,6 +4,28 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Accordion from the Panel group and controls single, multiple and lazy panels', async () => {
+    const { fixture, root, router } = await setup();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Panel components"] a[href="/accordion"]')!
+      .click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/accordion');
+    expect(root.querySelector('h1')?.textContent).toBe('Accordion');
+    root.querySelector<HTMLButtonElement>('#overview .controls button')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('#guide-s-customization-header')?.getAttribute('aria-expanded')).toBe(
+      'true',
+    );
+    expect(
+      root.querySelector('#guide-s-getting-started-header')?.getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(root.querySelectorAll('#multiple [aria-expanded="true"]')).toHaveLength(2);
+    expect(root.querySelector('#project-note')).toBeNull();
+    root.querySelector<HTMLButtonElement>('#lazy-editor-s-notes-header')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('#project-note')).not.toBeNull();
+  });
   it('opens OrganizationChart, selects nodes and collapses a branch', async () => {
     const { fixture, root, router } = await setup();
     root.querySelector<HTMLAnchorElement>('a[href="/organization-chart"]')!.click();

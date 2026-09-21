@@ -1,0 +1,61 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+av-accordion-content p {
+  margin: 0;
+}
+av-accordion-content a {
+  color: #0f766e;
+  display: inline-block;
+  margin-top: 12px;
+}
+.event-status {
+  color: #0f766e;
+  font-size: 13px;
+}
+.status-badge {
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: 10px;
+  padding: 4px 8px;
+  background: #eef2f0;
+  border-radius: 4px;
+}
+.custom-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #e7f4ef;
+  color: #0f766e;
+  font-size: 11px;
+}
+.header-note {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+}
+input {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .header-note {
+    display: none;
+  }
+}
