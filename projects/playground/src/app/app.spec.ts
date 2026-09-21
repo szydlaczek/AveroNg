@@ -4,6 +4,20 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Tree and selects a nested file', async () => {
+    const { fixture, root, router } = await setup();
+    root.querySelector<HTMLAnchorElement>('a[href="/tree"]')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/tree');
+    root.querySelector<HTMLButtonElement>('button[aria-label="Expand Work"]')!.click();
+    await fixture.whenStable();
+    root.querySelector<HTMLElement>('[role="treeitem"][aria-label="Project brief.pdf"]')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('.event-status')?.textContent).toContain(
+      'Selected: Project brief.pdf',
+    );
+    expect(root.querySelector('.selection')?.textContent).toContain('brief');
+  });
   it('opens Timeline and runs its event actions', async () => {
     const { fixture, root, router } = await setup();
     root.querySelector<HTMLAnchorElement>('a[href="/timeline"]')!.click();

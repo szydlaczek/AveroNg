@@ -27,7 +27,10 @@ export const routes: Routes = [
     loadComponent: () => import('./installation').then((module) => module.Installation),
   },
   { path: 'radio', component: RadioDemo },
-  { path: 'slider', loadComponent: () => import('./slider-demo').then((module) => module.SliderDemo) },
+  {
+    path: 'slider',
+    loadComponent: () => import('./slider-demo').then((module) => module.SliderDemo),
+  },
   {
     path: 'data-view',
     loadComponent: () => import('./data-view-demo').then((module) => module.DataViewDemo),

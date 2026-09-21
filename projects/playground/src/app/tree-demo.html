@@ -1,0 +1,119 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>Tree</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Tree</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Explore nested files, categories and other hierarchical data.</p>
+      <div class="tags">
+        <span>Keyboard navigation</span><span>Single selection</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Project files</h2>
+      <p>
+        Expand folders with the chevron. Click a row to select it; click again to clear selection.
+      </p>
+      <div class="controls">
+        <button
+          avButton
+          variant="secondary"
+          [disabled]="disabled() || loading()"
+          (click)="expanded.set(['docs', 'work', 'images'])"
+        >
+          Expand all</button
+        ><button
+          avButton
+          variant="secondary"
+          [disabled]="disabled() || loading()"
+          (click)="expanded.set([])"
+        >
+          Collapse all</button
+        ><button avButton variant="ghost" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable tree' : 'Disable tree' }}</button
+        ><button avButton variant="ghost" (click)="loading.set(!loading())">
+          {{ loading() ? 'Stop loading' : 'Show loading' }}</button
+        ><button avButton variant="ghost" (click)="empty.set(!empty())">
+          {{ empty() ? 'Restore nodes' : 'Show empty state' }}
+        </button>
+      </div>
+      <av-tree
+        inputId="project-files"
+        label="Project files"
+        [value]="empty() ? [] : nodes"
+        selectionMode="single"
+        [(selection)]="selection"
+        [(expandedKeys)]="expanded"
+        [disabled]="disabled()"
+        [loading]="loading()"
+        (onNodeSelect)="event.set('Selected: ' + $event.node.label)"
+        (onNodeUnselect)="event.set('Unselected: ' + $event.node.label)"
+        (onNodeExpand)="event.set('Expanded: ' + $event.node.label)"
+        (onNodeCollapse)="event.set('Collapsed: ' + $event.node.label)"
+      >
+        <ng-template [avTreeNode]="nodes" let-node let-expanded="expanded"
+          ><span class="file-icon" aria-hidden="true">{{
+            node.children ? (expanded ? '▾' : '▸') : '▤'
+          }}</span
+          ><span>{{ node.label }}</span
+          ><small>{{ node.data?.size || node.data?.kind }}</small></ng-template
+        >
+      </av-tree>
+      <p class="event-status" role="status">{{ event() }}</p>
+      <p class="selection">Selected key: {{ selection() || 'none' }}</p>
+    </section>
+    <section id="templates">
+      <h2>Templates</h2>
+      <p>
+        Import AvTree and AvTreeNodeTemplate from avero-ui. Type your data as
+        AvTreeNode&lt;FileInfo&gt;[]. The node template receives node, level, expanded and selected.
+        Keep templates presentational; selection and navigation are handled by the tree.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Each node needs a globally unique, stable key and a label. Optional fields: data, children,
+        leaf, disabled and selectable. Required inputId must be unique on the page. Other inputs:
+        value, label, selectionMode (none or single), disabled, loading and emptyMessage.
+      </p>
+      <div class="tip">
+        <strong>Controlled state.</strong> selection is a key or null; expandedKeys is an array of
+        keys. Both support two-way binding. User events contain node and originalEvent. Programmatic
+        updates do not emit interaction events, and input nodes are never mutated.
+      </div>
+      <div class="tip">
+        <strong>Loading children.</strong> Set leaf: false for a branch whose children have not
+        loaded yet. Fetch its children in onNodeExpand, set loading during the request, and replace
+        the value array with updated nodes. Expanded keys survive the response. Handle errors and
+        retry in your application.
+      </div>
+      <div class="tip">
+        <strong>Keyboard.</strong> Tab enters the tree. Up/Down move between visible nodes; Right
+        expands or enters a branch; Left collapses or returns to the parent. Home/End jump to the
+        first/last node. Enter/Space select. Typing a letter finds the next matching label.
+      </div>
+      <div class="tip">
+        <strong>Scope and styling.</strong> This version supports single selection. Checkbox
+        selection, multiple selection, filtering, drag and drop, and virtual scrolling are not
+        included. Customize --av-tree-accent, --av-tree-background, --av-tree-border,
+        --av-tree-radius, --av-tree-hover, --av-tree-selection-background and --av-tree-max-height.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Project files</a
+    ><a [routerLink]="[]" fragment="templates">Templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
