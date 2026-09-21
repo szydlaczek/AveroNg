@@ -1,8 +1,10 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, DestroyRef, inject } from '@angular/core';
+import { timer } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvTable, AvTableCell, AvTableColumn, AvButton, AvInput } from 'avero-ui';
+import { AvTable, AvTableCell, AvTableColumn, AvTablePageEvent, AvButton, AvInput } from 'avero-ui';
 interface Product {
   id: number;
   name: string;
@@ -17,6 +19,53 @@ interface Product {
   styleUrls: ['./component-demo.scss', './table-demo.scss'],
 })
 export class TableDemo {
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly apiRecords = signal<Product[]>([]);
+  protected readonly apiLoading = signal(false);
+  protected readonly apiStatus = signal('');
+  protected readonly apiColumns: AvTableColumn<Product>[] = [
+    { field: 'name', header: 'Product' },
+    { field: 'category', header: 'Category' },
+    { field: 'price', header: 'Price', align: 'right' },
+  ];
+  constructor() {
+    this.loadPage({ page: 0, rows: 3, first: 0 });
+  }
+  protected loadPage(event: AvTablePageEvent): void {
+    this.apiLoading.set(true);
+    this.apiStatus.set(`Loading page ${event.page + 1}…`);
+    // Simulate an API response; the table receives only the requested page.
+    timer(800)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.apiRecords.set(this.products.slice(event.first, event.first + event.rows));
+        this.apiLoading.set(false);
+        this.apiStatus.set(
+          `Loaded page ${event.page + 1}. Total: ${this.products.length} records.`,
+        );
+      });
+  }
+  protected readonly apiTemplate = `<av-table [value]="records()" [columns]="columns" lazy paginator
+  [rows]="3" [totalRecords]="totalRecords()" [loading]="isLoading()"
+  (onPageChange)="loadPage($event)" />`;
+  protected readonly apiExample = `async loadPage(event: AvTablePageEvent): Promise<void> {
+  this.isLoading.set(true);
+  this.error.set('');
+  try {
+    const response = await fetch(
+      '/api/products?offset=' + event.first + '&limit=' + event.rows
+    );
+    if (!response.ok) throw new Error('Request failed');
+    const result = await response.json();
+    this.records.set(result.items);
+    this.totalRecords.set(result.total);
+  } catch {
+    this.records.set([]);
+    this.error.set('Could not load products. Please retry.');
+  } finally {
+    this.isLoading.set(false);
+  }
+}`;
   protected readonly products: Product[] = [
     { id: 1, name: 'Studio headphones', category: 'Audio', price: 129, stock: true },
     { id: 2, name: 'Everyday backpack', category: 'Travel', price: 89, stock: true },

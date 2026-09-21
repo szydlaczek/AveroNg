@@ -28,6 +28,15 @@ export interface AvTablePageEvent {
   rows: number;
   first: number;
 }
+interface TablePageSource<T> {
+  data: readonly T[] | null;
+  size: number;
+  paginator: boolean;
+  sort: AvTableSortEvent<T> | null;
+  lazy: boolean;
+  index: number;
+  count: number;
+}
 export interface AvTableCellContext<T> {
   $implicit: T;
   column: AvTableColumn<T>;
@@ -59,6 +68,9 @@ export class AvTable<T> {
   readonly label = input('Data table');
   readonly paginator = input(false, { transform: booleanAttribute });
   readonly rows = input(10);
+  readonly lazy = input(false, { transform: booleanAttribute });
+  readonly totalRecords = input(0);
+  readonly pageIndex = input(0);
   readonly loading = input(false, { transform: booleanAttribute });
   readonly striped = input(false, { transform: booleanAttribute });
   readonly gridlines = input(false, { transform: booleanAttribute });
@@ -67,6 +79,7 @@ export class AvTable<T> {
   readonly trackBy = input<(index: number, row: T) => unknown>((_index, row) => row);
   readonly onSort = output<AvTableSortEvent<T>>();
   readonly onPage = output<AvTablePageEvent>();
+  readonly onPageChange = output<AvTablePageEvent>();
   protected readonly cell = contentChild<AvTableCell<T>>(AvTableCell);
   private readonly requestedSort = signal<AvTableSortEvent<T> | null>(null);
   protected readonly sorting = computed(() => {
@@ -77,7 +90,7 @@ export class AvTable<T> {
   });
   protected readonly sorted = computed(() => {
     const sort = this.sorting();
-    if (!sort) return this.value();
+    if (!sort || this.lazy()) return this.value();
     return [...this.value()].sort(
       (a, b) => this.compare(a[sort.field], b[sort.field]) * sort.order,
     );
@@ -85,16 +98,45 @@ export class AvTable<T> {
   protected readonly pageSize = computed(() =>
     Number.isFinite(this.rows()) ? Math.max(1, Math.floor(this.rows())) : 10,
   );
-  protected readonly pageCount = computed(() =>
-    Math.max(1, Math.ceil(this.value().length / this.pageSize())),
+  protected readonly total = computed(() =>
+    this.lazy()
+      ? Number.isFinite(this.totalRecords())
+        ? Math.max(0, Math.floor(this.totalRecords()))
+        : 0
+      : this.value().length,
   );
-  protected readonly page = linkedSignal({
-    source: () => [this.value(), this.pageSize(), this.paginator(), this.sorting()],
-    computation: () => 0,
+  protected readonly pageCount = computed(() =>
+    Math.max(1, Math.ceil(this.total() / this.pageSize())),
+  );
+  protected readonly page = linkedSignal<TablePageSource<T>, number>({
+    source: () => ({
+      data: this.lazy() ? null : this.value(),
+      size: this.pageSize(),
+      paginator: this.paginator(),
+      sort: this.sorting(),
+      lazy: this.lazy(),
+      index: this.pageIndex(),
+      count: this.pageCount(),
+    }),
+    computation: (source, previous) => {
+      const requested = Number.isFinite(source.index) ? Math.max(0, Math.floor(source.index)) : 0;
+      if (!previous || source.index !== previous.source.index)
+        return Math.min(requested, source.count - 1);
+      const old = previous.source;
+      if (
+        source.data !== old.data ||
+        source.size !== old.size ||
+        source.paginator !== old.paginator ||
+        source.sort !== old.sort ||
+        source.lazy !== old.lazy
+      )
+        return 0;
+      return Math.min(previous.value, source.count - 1);
+    },
   });
   protected readonly first = computed(() => (this.paginator() ? this.page() * this.pageSize() : 0));
   protected readonly visible = computed(() =>
-    this.paginator()
+    this.paginator() && !this.lazy()
       ? this.sorted().slice(this.first(), this.first() + this.pageSize())
       : this.sorted(),
   );
@@ -121,6 +163,8 @@ export class AvTable<T> {
   protected go(page: number): void {
     if (this.loading() || page < 0 || page >= this.pageCount() || page === this.page()) return;
     this.page.set(page);
-    this.onPage.emit({ page, rows: this.pageSize(), first: this.first() });
+    const event = { page, rows: this.pageSize(), first: this.first() };
+    this.onPageChange.emit({ ...event });
+    this.onPage.emit({ ...event });
   }
 }

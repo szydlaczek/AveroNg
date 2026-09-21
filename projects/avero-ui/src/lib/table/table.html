@@ -75,11 +75,17 @@
       </tbody>
     </table>
   </div>
-  @if (paginator() && value().length) {
+  @if (paginator() && total()) {
     <nav aria-label="Table pagination">
-      <span role="status"
-        >{{ first() + 1 }}–{{ first() + visible().length }} of {{ value().length }}</span
-      >
+      <span role="status">
+        @if (loading()) {
+          Loading page {{ page() + 1 }}…
+        } @else if (!visible().length) {
+          0 of {{ total() }}
+        } @else {
+          {{ first() + 1 }}–{{ first() + visible().length }} of {{ total() }}
+        }
+      </span>
       <div class="pages">
         <button
           type="button"

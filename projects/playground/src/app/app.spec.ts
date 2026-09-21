@@ -4,6 +4,26 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('loads remote table pages and clears the loading state after each response', async () => {
+    const { fixture, root } = await setup('/table');
+    const section = root.querySelector('#server-pagination')!;
+    expect(section.querySelector('[aria-busy="true"]')).not.toBeNull();
+    await new Promise((resolve) => setTimeout(resolve, 850));
+    await fixture.whenStable();
+    expect(section.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(section.querySelector('tbody')?.textContent).toContain('Studio headphones');
+    const next = section.querySelector<HTMLButtonElement>('[aria-label="Next page"]')!;
+    next.click();
+    await fixture.whenStable();
+    expect(next.disabled).toBe(true);
+    expect(section.querySelector('tbody')?.textContent).toContain('Loading records');
+    await new Promise((resolve) => setTimeout(resolve, 850));
+    await fixture.whenStable();
+    expect(section.querySelector('[aria-busy="true"]')).toBeNull();
+    expect(section.querySelector('tbody')?.textContent).toContain('Ceramic mug');
+    expect(section.querySelector('nav')?.textContent).toContain('4–6 of 8');
+    expect(next.disabled).toBe(false);
+  });
   it('opens DataView from the Data group and filters its collection', async () => {
     const { fixture, root, router } = await setup();
     root
@@ -138,7 +158,7 @@ describe('Playground', () => {
     input.value = 'audio';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     await fixture.whenStable();
-    expect(root.querySelectorAll('tbody tr')).toHaveLength(2);
+    expect(root.querySelectorAll('#overview tbody tr')).toHaveLength(2);
     root.querySelector<HTMLButtonElement>('tbody button')!.click();
     await fixture.whenStable();
     expect(root.querySelector('.event-status')?.textContent).toContain('Wireless speaker');

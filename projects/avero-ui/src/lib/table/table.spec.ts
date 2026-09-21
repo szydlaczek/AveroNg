@@ -14,6 +14,10 @@ interface Item {
     [paginator]="paginate()"
     [rows]="rows()"
     [loading]="loading()"
+    [lazy]="lazy()"
+    [totalRecords]="total()"
+    [pageIndex]="index()"
+    (onPageChange)="changes.push($event)"
     (onSort)="sorts.push($event)"
     (onPage)="pages.push($event)"
   >
@@ -43,6 +47,10 @@ class Host {
     { field: 'amount', header: 'Amount', sortable: true },
   ];
   readonly rows = signal(2);
+  readonly lazy = signal(false);
+  readonly total = signal(0);
+  readonly index = signal(0);
+  readonly changes: AvTablePageEvent[] = [];
   readonly paginate = signal(true);
   readonly loading = signal(false);
   readonly custom = signal(false);
@@ -51,6 +59,52 @@ class Host {
   selected = '';
 }
 describe('AvTable', () => {
+  it('requests API pages, preserves the page after responses and does not slice or sort server data', async () => {
+    const { fixture, host, root, click, names } = await setup();
+    host.lazy.set(true);
+    host.total.set(7);
+    host.items.set([
+      { name: 'Beta', amount: 20 },
+      { name: 'Alpha', amount: 3 },
+    ]);
+    await fixture.whenStable();
+    await click('[aria-label="Next page"]');
+    expect(host.changes).toEqual([{ page: 1, rows: 2, first: 2 }]);
+    expect(host.pages).toEqual(host.changes);
+    host.loading.set(true);
+    host.items.set([]);
+    await fixture.whenStable();
+    expect(root.querySelector('nav')?.textContent).toContain('Loading page 2');
+    await click('[aria-label="Next page"]');
+    expect(host.changes).toHaveLength(1);
+    host.items.set([
+      { name: 'Zeta', amount: 4 },
+      { name: 'Delta', amount: 8 },
+    ]);
+    host.loading.set(false);
+    await fixture.whenStable();
+    expect(names()).toEqual(['Zeta', 'Delta']);
+    expect(root.querySelector('nav')?.textContent).toContain('3–4 of 7');
+    await click('th:first-child button');
+    expect(names()).toEqual(['Zeta', 'Delta']);
+    expect(root.querySelector('nav')?.textContent).toContain('Page 1 / 4');
+    expect(host.changes).toHaveLength(1);
+  });
+  it('accepts external page changes and clamps the page when the server total shrinks', async () => {
+    const { fixture, host, root } = await setup();
+    host.lazy.set(true);
+    host.total.set(9);
+    host.index.set(3);
+    await fixture.whenStable();
+    expect(root.querySelector('nav')?.textContent).toContain('Page 4 / 5');
+    host.total.set(3);
+    await fixture.whenStable();
+    expect(root.querySelector('nav')?.textContent).toContain('Page 2 / 2');
+    host.index.set(0);
+    await fixture.whenStable();
+    expect(root.querySelector('nav')?.textContent).toContain('Page 1 / 2');
+    expect(host.changes).toHaveLength(0);
+  });
   async function setup() {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();

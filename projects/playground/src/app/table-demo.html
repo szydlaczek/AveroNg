@@ -101,6 +101,43 @@
       </av-table>
       <p role="status" class="event-status">{{ event() }}</p>
     </section>
+    <section id="server-pagination">
+      <h2>Server pagination</h2>
+      <p>
+        This example simulates an API with an 800 ms delay. Each response contains only three
+        records. Change the page to see the loading state.
+      </p>
+      <av-table
+        label="Remote product inventory"
+        [value]="apiRecords()"
+        [columns]="apiColumns"
+        lazy
+        paginator
+        [rows]="3"
+        [totalRecords]="products.length"
+        [loading]="apiLoading()"
+        (onPageChange)="loadPage($event)"
+      />
+      <p class="event-status" role="status">{{ apiStatus() }}</p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ apiTemplate }}</code></pre>
+        <div class="code-heading">TypeScript · API handler</div>
+        <pre><code>{{ apiExample }}</code></pre>
+      </div>
+      <p>
+        Call loadPage once when the parent initializes. onPageChange fires on user navigation and
+        includes zero-based page, rows and first. Pass the API total in totalRecords and only the
+        current page in value. Set loading before the request and clear it on success or error.
+        Render your error message with a retry action in the parent.
+      </p>
+      <p>
+        In lazy mode the table does not slice or sort returned records. Handle onSort on the server
+        and request the first page when sorting changes. Use pageIndex to reset the page after an
+        external filter change. Changing rows resets the page; the parent must load that page.
+        Replacing value preserves the current page.
+      </p>
+    </section>
     <section id="templates">
       <h2>Cell templates</h2>
       <p>
@@ -126,13 +163,16 @@
       </p>
       <div class="tip">
         <strong>Events.</strong> onSort emits &#123; field, order &#125;, where order is 1 or -1.
-        onPage emits &#123; page, rows, first &#125; with zero-based indexes. Replacing the data
-        array, changing rows or sorting resets the page without emitting onPage.
+        onPageChange emits &#123; page, rows, first &#125; with zero-based indexes. onPage remains
+        available for compatibility and emits the same event; bind only one of them. In local mode,
+        replacing the data array resets the page. Changing rows or sorting also resets the page.
+        Automatic resets do not emit page events.
       </div>
       <div class="tip">
         <strong>Data ownership.</strong> Sorting uses a copy of your data. This version supports
-        in-memory pagination and single-column sorting. Filtering belongs to the application.
-        Server-side pagination, row selection and editing are not included.
+        in-memory pagination and single-column sorting, or server pagination with lazy and
+        totalRecords. Filtering belongs to the application. Row selection and editing are not
+        included.
       </div>
       <div class="tip">
         <strong>Customization.</strong> Style your cell templates and override
@@ -145,6 +185,7 @@
   <nav class="toc" aria-label="On this page">
     <p>ON THIS PAGE</p>
     <a [routerLink]="[]" fragment="overview">Overview</a
+    ><a [routerLink]="[]" fragment="server-pagination">Server pagination</a
     ><a [routerLink]="[]" fragment="templates">Cell templates</a
     ><a [routerLink]="[]" fragment="usage">Usage and API</a>
   </nav>
