@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--av-paginator-border, #dfe7e4);
+  border-radius: var(--av-paginator-radius, 10px);
+  background: var(--av-paginator-background, white);
+  color: var(--av-paginator-color, #475569);
+  font-size: 13px;
+}
+.report {
+  font-variant-numeric: tabular-nums;
+}
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--av-paginator-hover, #f0f6f3);
+}
+button[aria-current='page'] {
+  color: var(--av-paginator-accent, #0f766e);
+  background: var(--av-paginator-selected-background, #e2f2eb);
+  font-weight: 600;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--av-paginator-accent, #0f766e);
+  outline-offset: -2px;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+select {
+  color: inherit;
+  background: var(--av-paginator-background, white);
+  border: 1px solid var(--av-paginator-border, #dfe7e4);
+  border-radius: 7px;
+  padding: 8px;
+  font: inherit;
+}

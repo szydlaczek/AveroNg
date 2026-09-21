@@ -20,3 +20,4 @@ export * from './lib/order-list/order-list';
 export * from './lib/table/table';
 export * from './lib/timeline/timeline';
 export * from './lib/tree/tree';
+export * from './lib/paginator/paginator';

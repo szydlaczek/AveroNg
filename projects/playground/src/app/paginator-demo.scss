@@ -1,0 +1,33 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.records {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  border: 1px solid #dfe7e4;
+  border-radius: 10px;
+  background: white;
+  overflow: hidden;
+}
+.records li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid #edf1ef;
+}
+.records li:last-child {
+  border: 0;
+}
+.records span {
+  color: #64748b;
+}
+.event-status {
+  font-size: 12px;
+  color: #0f766e;
+}

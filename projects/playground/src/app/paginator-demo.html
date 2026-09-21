@@ -1,0 +1,116 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>Paginator</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Paginator</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Navigate a collection one page at a time.</p>
+      <div class="tags"><span>Page links</span><span>Page size</span><span>API events</span></div>
+    </header>
+    <section id="overview">
+      <h2>Project collection</h2>
+      <p>
+        The list and paginator share first and rows. Change the page to see another set of records.
+      </p>
+      <div class="controls">
+        <button
+          avButton
+          variant="secondary"
+          (click)="first.set(0)"
+          [disabled]="loading() || disabled()"
+        >
+          Reset</button
+        ><button avButton variant="ghost" (click)="loading.set(!loading())">
+          {{ loading() ? 'Stop loading' : 'Show loading' }}</button
+        ><button avButton variant="ghost" (click)="disabled.set(!disabled())">
+          {{ disabled() ? 'Enable paginator' : 'Disable paginator' }}</button
+        ><button avButton variant="ghost" (click)="toggleEmpty()">
+          {{ empty() ? 'Restore records' : 'Show empty state' }}
+        </button>
+      </div>
+      <ul class="records">
+        @if (loading()) {
+          <li role="status">Loading projects…</li>
+        } @else {
+          @for (record of visible(); track record.id) {
+            <li>
+              <strong>{{ record.name }}</strong
+              ><span>{{ record.status }}</span>
+            </li>
+          } @empty {
+            <li>No projects found.</li>
+          }
+        }
+      </ul>
+      <av-paginator
+        label="Project pagination"
+        [(first)]="first"
+        [(rows)]="rows"
+        [totalRecords]="total()"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        [loading]="loading()"
+        [disabled]="disabled()"
+        (onPageChange)="changed($event)"
+      />
+      <p role="status" class="event-status">{{ event() }}</p>
+    </section>
+    <section id="compact">
+      <h2>Compact</h2>
+      <p>Hide page links and first/last controls, and customize the report.</p>
+      <av-paginator
+        label="Compact pagination"
+        [(first)]="compactFirst"
+        [rows]="10"
+        [totalRecords]="120"
+        [showPageLinks]="false"
+        [showFirstLastIcon]="false"
+        currentPageReportTemplate="Page {currentPage} of {totalPages}"
+      />
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvPaginator and AvPaginatorPageEvent from avero-ui. Bind first (zero-based offset),
+        rows (default 10) and totalRecords. Use onPageChange to load data or slice a local array.
+        The paginator does not fetch or render records itself.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML / TypeScript</div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> onPageChange emits page, first, rows and pageCount. Page and first
+        are zero-based. Changing page size returns to the first page and emits one event. first and
+        rows support two-way binding. Loading and disabled block all controls.
+      </div>
+      <div class="tip">
+        <strong>Controlled data.</strong> Call your API once on initialization. External input
+        changes do not emit page events. When filtering or replacing data, reset first to 0 in the
+        parent and load that page. Out-of-range values are clamped for display without rewriting
+        your model.
+      </div>
+      <div class="tip">
+        <strong>Appearance.</strong> Configure pageLinkSize (default 5), rowsPerPageOptions,
+        showPageLinks, showFirstLastIcon and showCurrentPageReport. Report placeholders:
+        &#123;first&#125;, &#123;last&#125;, &#123;rows&#125;, &#123;currentPage&#125;,
+        &#123;totalPages&#125; and &#123;totalRecords&#125;. Empty collections report 0–0 of 0.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Override --av-paginator-accent, --av-paginator-background,
+        --av-paginator-border, --av-paginator-radius, --av-paginator-color, --av-paginator-hover and
+        --av-paginator-selected-background.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Project collection</a
+    ><a [routerLink]="[]" fragment="compact">Compact</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

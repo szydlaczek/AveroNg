@@ -4,6 +4,22 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Paginator and updates its record collection', async () => {
+    const { fixture, root, router } = await setup();
+    root.querySelector<HTMLAnchorElement>('a[href="/paginator"]')!.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/paginator');
+    expect(root.querySelectorAll('.records li')).toHaveLength(5);
+    root.querySelector<HTMLButtonElement>('#overview [aria-label="Next page"]')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('.records li')?.textContent).toContain('Project 06');
+    const select = root.querySelector<HTMLSelectElement>('#overview select')!;
+    select.value = '10';
+    select.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.records li')).toHaveLength(10);
+    expect(root.querySelector('.records li')?.textContent).toContain('Project 01');
+  });
   it('opens Tree and selects a nested file', async () => {
     const { fixture, root, router } = await setup();
     root.querySelector<HTMLAnchorElement>('a[href="/tree"]')!.click();

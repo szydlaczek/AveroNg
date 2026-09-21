@@ -1,0 +1,69 @@
+<nav
+  [attr.aria-label]="label()"
+  [attr.aria-busy]="loading()"
+  [attr.aria-disabled]="disabled() || null"
+>
+  @if (showCurrentPageReport()) {
+    <span class="report" role="status">{{ loading() ? 'Loading…' : report() }}</span>
+  }
+  <div class="pages">
+    @if (showFirstLastIcon()) {
+      <button
+        type="button"
+        aria-label="First page"
+        [disabled]="blocked() || page() === 0"
+        (click)="go(0)"
+      >
+        «
+      </button>
+    }
+    <button
+      type="button"
+      aria-label="Previous page"
+      [disabled]="blocked() || page() === 0"
+      (click)="go(page() - 1)"
+    >
+      ‹
+    </button>
+    @if (showPageLinks()) {
+      @for (number of pages(); track number) {
+        <button
+          type="button"
+          [attr.aria-label]="'Page ' + (number + 1)"
+          [attr.aria-current]="number === page() ? 'page' : null"
+          [disabled]="blocked()"
+          (click)="go(number)"
+        >
+          {{ number + 1 }}
+        </button>
+      }
+    }
+    <button
+      type="button"
+      aria-label="Next page"
+      [disabled]="blocked() || page() >= count() - 1"
+      (click)="go(page() + 1)"
+    >
+      ›
+    </button>
+    @if (showFirstLastIcon()) {
+      <button
+        type="button"
+        aria-label="Last page"
+        [disabled]="blocked() || page() >= count() - 1"
+        (click)="go(count() - 1)"
+      >
+        »
+      </button>
+    }
+  </div>
+  @if (rowsPerPageOptions().length) {
+    <label
+      >Rows per page<select [value]="size()" [disabled]="blocked()" (change)="resize($event)">
+        @for (option of options(); track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select></label
+    >
+  }
+</nav>
