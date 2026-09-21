@@ -1,0 +1,11 @@
+<div class="shell" [attr.aria-busy]="loading()" [class.disabled]="disabled()">
+  <div #tree role="tree" [id]="inputId()" [attr.aria-label]="label()" [attr.aria-disabled]="disabled() || null" [attr.tabindex]="disabled() ? -1 : 0" [attr.aria-activedescendant]="activeIndex() >= 0 ? inputId() + '-node-' + activeIndex() : null" (keydown)="keydown($event)">
+    @for (row of rows(); track row.node.key; let index = $index) {
+      <div role="treeitem" [id]="inputId() + '-node-' + index" [attr.aria-label]="row.node.label" [attr.aria-level]="row.level" [attr.aria-posinset]="row.position" [attr.aria-setsize]="row.size" [attr.aria-expanded]="branch(row.node) ? expanded(row.node) : null" [attr.aria-selected]="selectionMode() === 'single' && row.node.selectable !== false ? selection() === row.node.key : null" [attr.aria-disabled]="blocked(row.node) || null" [class.selected]="selectionMode() === 'single' && selection() === row.node.key" [class.active]="activeIndex() === index" [class.node-disabled]="row.node.disabled" [style.padding-inline-start.px]="8 + (row.level - 1) * 24" (click)="select(row.node,$event)">
+        @if (branch(row.node)) { <button type="button" tabindex="-1" [attr.aria-label]="(expanded(row.node) ? 'Collapse ' : 'Expand ') + row.node.label" [disabled]="blocked(row.node)" (click)="toggle(row.node,$event)"><svg viewBox="0 0 16 16" aria-hidden="true" [class.open]="expanded(row.node)"><path d="m6 3 5 5-5 5" /></svg></button> } @else { <span class="spacer" aria-hidden="true"></span> }
+        <span class="node-content">@if (renderer(); as template) { <ng-container [ngTemplateOutlet]="template.template" [ngTemplateOutletContext]="{$implicit:row.node,level:row.level,expanded:expanded(row.node),selected:selection() === row.node.key}" /> } @else { {{ row.node.label }} }</span>
+      </div>
+    }
+  </div>
+  @if (loading()) { <p role="status">Loading nodes…</p> } @else if (!rows().length) { <p role="status">{{ emptyMessage() }}</p> }
+</div>

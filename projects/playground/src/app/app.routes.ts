@@ -12,6 +12,7 @@ import { InputNumberDemo } from './input-number-demo';
 import { RadioDemo } from './radio-demo';
 
 export const routes: Routes = [
+  { path: 'tree', loadComponent: () => import('./tree-demo').then((module) => module.TreeDemo) },
   {
     path: 'timeline',
     loadComponent: () => import('./timeline-demo').then((module) => module.TimelineDemo),

@@ -19,3 +19,4 @@ export * from './lib/data-view/data-view';
 export * from './lib/order-list/order-list';
 export * from './lib/table/table';
 export * from './lib/timeline/timeline';
+export * from './lib/tree/tree';
