@@ -4,6 +4,24 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens VirtualScroller and jumps through a bounded collection', async () => {
+    const dimensions = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(320);
+    try {
+      const { fixture, root, router } = await setup();
+      root.querySelector<HTMLAnchorElement>('a[href="/virtual-scroller"]')!.click();
+      await fixture.whenStable();
+      expect(router.url).toBe('/virtual-scroller');
+      expect(root.querySelector('h1')?.textContent).toBe('VirtualScroller');
+      root.querySelectorAll<HTMLButtonElement>('#overview button')[1].click();
+      await fixture.whenStable();
+      expect(root.querySelector('#overview av-virtual-scroller')!.textContent).toContain(
+        'Project 05000',
+      );
+      expect(root.querySelectorAll('#overview .item').length).toBeLessThan(20);
+    } finally {
+      dimensions.mockRestore();
+    }
+  });
   it('opens Paginator and updates its record collection', async () => {
     const { fixture, root, router } = await setup();
     root.querySelector<HTMLAnchorElement>('a[href="/paginator"]')!.click();

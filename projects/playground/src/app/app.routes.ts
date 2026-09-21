@@ -13,6 +13,11 @@ import { RadioDemo } from './radio-demo';
 
 export const routes: Routes = [
   {
+    path: 'virtual-scroller',
+    loadComponent: () =>
+      import('./virtual-scroller-demo').then((module) => module.VirtualScrollerDemo),
+  },
+  {
     path: 'paginator',
     loadComponent: () => import('./paginator-demo').then((module) => module.PaginatorDemo),
   },

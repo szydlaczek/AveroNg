@@ -1,0 +1,49 @@
+<div
+  #viewport
+  class="viewport"
+  [class.horizontal]="horizontal()"
+  [style.height]="scrollHeight()"
+  [style.width]="scrollWidth()"
+  role="region"
+  [attr.aria-label]="label()"
+  [attr.aria-busy]="loading()"
+  tabindex="0"
+  (scroll)="onScroll()"
+>
+  <div
+    class="spacer"
+    aria-hidden="true"
+    [style.height.px]="horizontal() ? null : totalSize()"
+    [style.width.px]="horizontal() ? totalSize() : null"
+  ></div>
+  <div class="content" role="list" [attr.aria-label]="label()" [style.transform]="translation()">
+    @for (context of visible(); track trackBy()(context.index, context.$implicit)) {
+      <div
+        class="item"
+        role="listitem"
+        [attr.aria-posinset]="context.index + 1"
+        [attr.aria-setsize]="count()"
+        [style.height.px]="horizontal() ? null : size()"
+        [style.width.px]="horizontal() ? size() : null"
+      >
+        @if (loading() || (lazy() && context.$implicit === undefined)) {
+          @if (loaderTemplate(); as loader) {
+            <ng-container
+              [ngTemplateOutlet]="loader.template"
+              [ngTemplateOutletContext]="context"
+            />
+          } @else {
+            <span class="skeleton" aria-label="Loading item"></span>
+          }
+        } @else if (itemTemplate(); as item) {
+          <ng-container [ngTemplateOutlet]="item.template" [ngTemplateOutletContext]="context" />
+        } @else {
+          <span class="default-item">{{ context.$implicit }}</span>
+        }
+      </div>
+    }
+  </div>
+  @if (!count()) {
+    <div class="empty" role="status">{{ loading() ? 'Loading items…' : emptyMessage() }}</div>
+  }
+</div>

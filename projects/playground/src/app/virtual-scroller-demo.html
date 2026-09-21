@@ -1,0 +1,132 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Data <span>/</span> <strong>VirtualScroller</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>VirtualScroller</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Explore large collections while rendering only the visible items and a small buffer.</p>
+      <div class="tags">
+        <span>10,000 records</span><span>Horizontal</span><span>Lazy loading</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Project collection</h2>
+      <p>Scroll through 10,000 projects or jump directly to a position.</p>
+      <div class="controls">
+        <button avButton variant="secondary" (click)="scroller.scrollToIndex(0)">
+          Back to start
+        </button>
+        <button avButton variant="secondary" (click)="scroller.scrollToIndex(4999)">
+          Go to project 5,000
+        </button>
+        <button avButton variant="ghost" (click)="scroller.scrollToIndex(9999)">Go to end</button>
+      </div>
+      <av-virtual-scroller
+        #scroller
+        [items]="items"
+        [itemSize]="48"
+        scrollHeight="320px"
+        label="Projects"
+        (onScrollIndexChange)="range.set($event)"
+      >
+        <ng-template [avVirtualScrollerItem]="items" let-item let-index="index">
+          <div class="record">
+            <span class="number">{{ index + 1 }}</span
+            ><strong>{{ item?.name }}</strong
+            ><span>{{ item?.status }}</span>
+          </div>
+        </ng-template>
+      </av-virtual-scroller>
+      <p class="event-status">
+        Rendered {{ range().last - range().first }} of 10,000 items · range
+        {{ range().first + 1 }}–{{ range().last }} (including buffer)
+      </p>
+    </section>
+    <section id="horizontal">
+      <h2>Horizontal</h2>
+      <p>In horizontal mode, itemSize is the fixed width of each card.</p>
+      <av-virtual-scroller
+        [items]="items"
+        orientation="horizontal"
+        [itemSize]="180"
+        scrollHeight="130px"
+        label="Project cards"
+      >
+        <ng-template [avVirtualScrollerItem]="items" let-item>
+          <div class="project-card">
+            <span>PROJECT</span><strong>{{ item?.name }}</strong
+            ><span>{{ item?.status }}</span>
+          </div>
+        </ng-template>
+      </av-virtual-scroller>
+    </section>
+    <section id="lazy">
+      <h2>Lazy loading</h2>
+      <p>Simulated requests load the rendered range after 350 ms. Loaded records stay cached.</p>
+      <av-virtual-scroller
+        [items]="remote()"
+        [lazy]="true"
+        [totalRecords]="10000"
+        [itemSize]="48"
+        scrollHeight="240px"
+        [loading]="loading()"
+        label="Remote records"
+        (onLazyLoad)="load($event)"
+      />
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvVirtualScroller and AvVirtualScrollerItem from avero-ui. Each item has a fixed size
+        in pixels: height for vertical scrolling, width for horizontal scrolling. Variable item
+        sizes and two-dimensional grids are not supported.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ example }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Viewport.</strong> scrollHeight defaults to 320px, scrollWidth to 100%, itemSize to
+        48 and buffer to 3 items on each side. The viewport follows container resizing. Use a
+        bounded height; percentage heights require a parent with an explicit height.
+      </div>
+      <div class="tip">
+        <strong>Templates.</strong> Bind [avVirtualScrollerItem] to the items array for typed
+        context: implicit item, index, first, last, even and odd. Add ng-template
+        avVirtualScrollerLoader to replace the default skeleton. Items may be undefined while
+        loading. trackBy accepts the absolute index and item; the default uses the index.
+      </div>
+      <div class="tip">
+        <strong>Lazy data.</strong> Set lazy and totalRecords, then handle onLazyLoad. It emits
+        first (inclusive) and last (exclusive), including the buffer, initially and when the range
+        changes. Store loaded records at their absolute indices in a new items array. Missing
+        records display placeholders. Data updates alone do not re-request the same range. Manage
+        request cancellation and errors in the parent.
+      </div>
+      <div class="tip">
+        <strong>Navigation.</strong> scrollToIndex(index) uses a zero-based index and clamps at the
+        end. onScrollIndexChange reports the rendered range. The labelled viewport supports native
+        keyboard scrolling; each item exposes its absolute position to assistive technology. Supply
+        label and emptyMessage for your content.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Override --av-virtual-scroller-background,
+        --av-virtual-scroller-color, --av-virtual-scroller-border, --av-virtual-scroller-radius,
+        --av-virtual-scroller-accent, --av-virtual-scroller-stripe and
+        --av-virtual-scroller-skeleton.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Project collection</a>
+    <a [routerLink]="[]" fragment="horizontal">Horizontal</a>
+    <a [routerLink]="[]" fragment="lazy">Lazy loading</a>
+    <a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

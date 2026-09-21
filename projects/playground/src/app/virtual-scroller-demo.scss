@@ -1,0 +1,54 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.record {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 0 18px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+.record .number {
+  width: 46px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.record > span:last-child {
+  margin-left: auto;
+  color: #64748b;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  border-right: 1px solid #e2e8f0;
+}
+.project-card span {
+  font-size: 11px;
+  color: #64748b;
+}
+.project-card strong {
+  font-size: 14px;
+}
+.event-status {
+  font-size: 12px;
+  color: #0f766e;
+}
+@media (max-width: 600px) {
+  .record {
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .record > span:last-child {
+    display: none;
+  }
+}
