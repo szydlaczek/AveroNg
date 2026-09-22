@@ -12,6 +12,7 @@ import { InputNumberDemo } from './input-number-demo';
 import { RadioDemo } from './radio-demo';
 
 export const routes: Routes = [
+  { path: 'card', loadComponent: () => import('./card-demo').then((module) => module.CardDemo) },
   {
     path: 'accordion',
     loadComponent: () => import('./accordion-demo').then((module) => module.AccordionDemo),

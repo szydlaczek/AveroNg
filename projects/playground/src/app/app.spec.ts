@@ -4,6 +4,23 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Card from the Panel group and runs the footer action', async () => {
+    const { fixture, root, router } = await setup();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Panel components"] a[href="/card"]')!
+      .click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/card');
+    expect(root.querySelector('h1')?.textContent).toBe('Card');
+    const save = root.querySelector<HTMLButtonElement>('#advanced av-card button')!;
+    save.click();
+    await fixture.whenStable();
+    expect(save.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.event-status')?.textContent).toContain('Project saved');
+    save.click();
+    await fixture.whenStable();
+    expect(save.getAttribute('aria-pressed')).toBe('false');
+  });
   it('opens Accordion from the Panel group and controls single, multiple and lazy panels', async () => {
     const { fixture, root, router } = await setup();
     root

@@ -1,0 +1,31 @@
+@if (headerTemplate(); as headerSlot) {
+  <div class="header"><ng-container [ngTemplateOutlet]="headerSlot.template" /></div>
+}
+<div class="body">
+  @if (titleTemplate() || header() || subtitleTemplate() || subHeader()) {
+    <div class="caption">
+      @if (titleTemplate() || header()) {
+        <div class="title" role="heading" [attr.aria-level]="level()">
+          @if (titleTemplate(); as titleSlot) {
+            <ng-container [ngTemplateOutlet]="titleSlot.template" />
+          } @else {
+            {{ header() }}
+          }
+        </div>
+      }
+      @if (subtitleTemplate() || subHeader()) {
+        <div class="subtitle">
+          @if (subtitleTemplate(); as subtitleSlot) {
+            <ng-container [ngTemplateOutlet]="subtitleSlot.template" />
+          } @else {
+            {{ subHeader() }}
+          }
+        </div>
+      }
+    </div>
+  }
+  <div class="content"><ng-content /></div>
+  @if (footerTemplate(); as footerSlot) {
+    <div class="footer"><ng-container [ngTemplateOutlet]="footerSlot.template" /></div>
+  }
+</div>

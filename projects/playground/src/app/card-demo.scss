@@ -1,0 +1,141 @@
+av-card p {
+  margin: 0;
+}
+.project-card {
+  max-width: 460px;
+}
+.cover {
+  height: 220px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  padding: 22px;
+  background: #dcece5;
+  color: #18564b;
+}
+.cover-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.cover-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.cover-window {
+  position: absolute;
+  width: 240px;
+  height: 150px;
+  top: 38px;
+  right: -18px;
+  background: #ffffffb3;
+  border: 1px solid white;
+  border-radius: 12px;
+  padding: 12px;
+  transform: rotate(-9deg);
+  box-shadow: 0 14px 35px #30665020;
+}
+.cover-window > span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94b5a7;
+  margin-right: 4px;
+}
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cover-layout i {
+  height: 70px;
+  border-radius: 6px;
+  background: #bbd7c9;
+}
+.cover-layout i:first-child {
+  grid-row: span 2;
+  height: 115px;
+  background: #367c6b;
+}
+.cover-layout i:last-child {
+  height: 35px;
+  background: #ded8bb;
+}
+.project-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.project-badge {
+  font-size: 10px;
+  font-weight: 500;
+  background: #edf4f0;
+  color: #0f766e;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.project-meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #64748b;
+}
+.project-meta strong {
+  color: #334155;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid #cbdcd4;
+  border-radius: 8px;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.actions a:hover {
+  background: #f0f7f3;
+}
+.actions a:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+.card-grid a {
+  color: #0f766e;
+  font-size: 13px;
+}
+.accent-card {
+  --av-card-background: #f0f7f3;
+  --av-card-border: #cce1d6;
+  --av-card-shadow: none;
+}
+.event-status {
+  color: #0f766e;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .cover-window {
+    right: -75px;
+  }
+}

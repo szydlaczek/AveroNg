@@ -1,0 +1,127 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Card</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Card</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A flexible surface for content, previews and related actions.</p>
+      <div class="tags">
+        <span>Content slots</span><span>Custom headers</span><span>Footer actions</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>Use header and subHeader for a quick title and subtitle, then place any content inside.</p>
+      <av-card header="A place for your next idea" subHeader="Your workspace, organized">
+        <p>
+          Bring project details, notes and resources together in one clear view. Cards adapt to
+          their container and let your content set the pace.
+        </p>
+      </av-card>
+    </section>
+    <section id="advanced">
+      <h2>Header, templates &amp; actions</h2>
+      <p>
+        Compose a cover, custom title, subtitle and footer. Buttons retain their normal behavior.
+      </p>
+      <av-card class="project-card" role="region" aria-label="Studio workspace project">
+        <ng-template avCardHeader
+          ><div class="cover" aria-hidden="true">
+            <span class="cover-label">AVERO STUDIO</span>
+            <div class="cover-window">
+              <span></span><span></span><span></span>
+              <div class="cover-layout"><i></i><i></i><i></i></div>
+            </div>
+            <span class="cover-caption">Space to create.</span>
+          </div></ng-template
+        >
+        <ng-template avCardTitle
+          ><span class="project-title"
+            >Studio workspace <span class="project-badge">Design</span></span
+          ></ng-template
+        >
+        <ng-template avCardSubtitle>Updated today · 8 collaborators</ng-template>
+        <p>
+          A shared home for your team's ideas. Keep the brief, visual direction and next steps close
+          at hand.
+        </p>
+        <div class="project-meta">
+          <span><strong>12</strong> resources</span><span><strong>3</strong> milestones</span>
+        </div>
+        <ng-template avCardFooter
+          ><div class="actions">
+            <a routerLink="/installation">Explore components</a
+            ><button avButton (click)="save()" [attr.aria-pressed]="saved()">
+              {{ saved() ? 'Saved' : 'Save project' }}
+            </button>
+          </div></ng-template
+        >
+      </av-card>
+      <p class="event-status" role="status">{{ event() }}</p>
+    </section>
+    <section id="layout">
+      <h2>Cards in a grid</h2>
+      <p>Set the layout on the parent. Footer actions align at the bottom of equal-height cards.</p>
+      <div class="card-grid">
+        <av-card header="Explore" subHeader="Start with the essentials"
+          ><p>Discover inputs, buttons and building blocks for your next application.</p>
+          <ng-template avCardFooter
+            ><a routerLink="/input">Browse inputs →</a></ng-template
+          ></av-card
+        >
+        <av-card class="accent-card" header="Compose" subHeader="Make it your own"
+          ><p>
+            Combine cards with accordions to organize richer pages. Customize colors and spacing
+            with CSS variables.
+          </p>
+          <ng-template avCardFooter
+            ><a routerLink="/accordion">View Accordion →</a></ng-template
+          ></av-card
+        >
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvCard and the slot directives you need: AvCardHeader, AvCardTitle, AvCardSubtitle
+        and AvCardFooter from avero-ui.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Slots.</strong> header supplies the title text, and subHeader supplies its subtitle.
+        ng-template avCardHeader is the optional cover area above the body. avCardTitle and
+        avCardSubtitle override their text inputs. avCardFooter follows the projected content. Put
+        slot templates directly inside av-card; omitted slots add no empty sections.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> The title is a heading; headingLevel defaults to 3 and
+        supports 1–6. Title templates should contain presentational content, without another heading
+        element. The card has no default role, focus stop or click behavior. Add role="region" and
+        aria-label on av-card when you need a named region. Links and buttons inside remain keyboard
+        accessible; provide alt text for meaningful cover images.
+      </div>
+      <div class="tip">
+        <strong>Layout and theme.</strong> Set width, height or grid placement on av-card. Cover
+        content is clipped to the top corners; give your images width: 100% and display: block.
+        Customize --av-card-background, --av-card-color, --av-card-border, --av-card-radius,
+        --av-card-shadow, --av-card-padding, --av-card-gap, --av-card-title-size,
+        --av-card-title-color and --av-card-muted.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="advanced">Templates &amp; actions</a
+    ><a [routerLink]="[]" fragment="layout">Cards in a grid</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
