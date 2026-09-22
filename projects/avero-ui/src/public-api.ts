@@ -25,3 +25,4 @@ export * from './lib/virtual-scroller/virtual-scroller';
 export * from './lib/organization-chart/organization-chart';
 export * from './lib/accordion/accordion';
 export * from './lib/card/card';
+export * from './lib/divider/divider';

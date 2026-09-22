@@ -1,0 +1,113 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Divider</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Divider</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A simple way to separate content and give each section room to breathe.</p>
+      <div class="tags">
+        <span>Horizontal &amp; vertical</span><span>Content alignment</span
+        ><span>Three line styles</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Place a divider between related blocks to create a clear visual break.</p>
+      <div class="surface">
+        <h3>Your workspace</h3>
+        <p>Bring your ideas, resources and project notes together.</p>
+        <av-divider />
+        <h3>The next step</h3>
+        <p>Choose a direction and share it with your team.</p>
+      </div>
+    </section>
+    <section id="type">
+      <h2>Line styles</h2>
+      <p>Choose a solid, dashed or dotted line with the type input.</p>
+      <div class="surface">
+        <span class="label">Solid</span><av-divider /><span class="label">Dashed</span
+        ><av-divider type="dashed" /><span class="label">Dotted</span><av-divider type="dotted" />
+      </div>
+    </section>
+    <section id="content">
+      <h2>Content &amp; alignment</h2>
+      <p>Project text, an icon or a badge. Horizontal labels can align left, center or right.</p>
+      <div class="surface">
+        <av-divider align="left"><strong>Overview</strong></av-divider>
+        <p>A short label adds context to the content that follows.</p>
+        <av-divider type="dashed"><span class="pill">Continue exploring</span></av-divider>
+        <p>Lines adapt to the label width without covering its background.</p>
+        <av-divider align="right" type="dotted"><strong>Next steps →</strong></av-divider>
+      </div>
+    </section>
+    <section id="vertical">
+      <h2>Vertical</h2>
+      <p>
+        Use a flex row for side-by-side content. Vertical labels support top, center and bottom
+        alignment.
+      </p>
+      <div class="surface columns">
+        <div>
+          <h3>Explore</h3>
+          <p>Discover the building blocks for your application.</p>
+        </div>
+        <av-divider layout="vertical" />
+        <div>
+          <h3>Compose</h3>
+          <p>Combine components into a workspace of your own.</p>
+        </div>
+      </div>
+      <div class="surface vertical-examples">
+        <av-divider layout="vertical" align="top">Top</av-divider
+        ><av-divider layout="vertical" type="dashed">Center</av-divider
+        ><av-divider layout="vertical" align="bottom" type="dotted">Bottom</av-divider>
+      </div>
+    </section>
+    <section id="theme">
+      <h2>Custom styling</h2>
+      <p>Match a divider to its surroundings using CSS variables.</p>
+      <div class="surface themed">
+        <av-divider type="dashed"><span class="pill">Made for your UI</span></av-divider>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>Import AvDivider from avero-ui and add it to your component imports.</p>
+      <div class="example-card">
+        <div class="code-heading">Angular / HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Inputs.</strong> layout: horizontal (default) or vertical. type: solid (default),
+        dashed or dotted. align: center (default), left/right for horizontal and top/bottom for
+        vertical. An alignment from the other orientation falls back to center.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> The component has role="separator" and an aria-orientation
+        that follows layout. It is not focusable. Use presentational content for labels; place
+        interactive controls outside the divider. You can set aria-label on av-divider to name a
+        section break.
+      </div>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-divider-color, --av-divider-width,
+        --av-divider-spacing, --av-divider-content-gap, --av-divider-text-color and
+        --av-divider-font-size. Vertical dividers stretch to the parent flex row; use a parent
+        height or --av-divider-min-height when needed.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="type">Line styles</a
+    ><a [routerLink]="[]" fragment="content">Content &amp; alignment</a
+    ><a [routerLink]="[]" fragment="vertical">Vertical</a
+    ><a [routerLink]="[]" fragment="theme">Custom styling</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

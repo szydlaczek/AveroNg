@@ -1,0 +1,55 @@
+.surface {
+  padding: 24px;
+  border: 1px solid #dfe7e4;
+  border-radius: 12px;
+  background: white;
+}
+.surface h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #183b2d;
+}
+.surface p {
+  margin: 0;
+}
+.label {
+  font-size: 12px;
+  color: #64748b;
+}
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: #edf4f0;
+  color: #0f766e;
+  font-size: 12px;
+  text-align: center;
+}
+.columns {
+  display: flex;
+}
+.columns > div {
+  flex: 1;
+  min-width: 0;
+}
+.vertical-examples {
+  display: flex;
+  justify-content: space-around;
+  min-height: 210px;
+  margin-top: 20px;
+}
+.themed {
+  background: #f0f7f3;
+  --av-divider-color: #74a996;
+  --av-divider-width: 2px;
+  --av-divider-content-gap: 1.25rem;
+}
+@media (max-width: 480px) {
+  .surface {
+    padding: 16px;
+  }
+  .columns av-divider,
+  .vertical-examples av-divider {
+    --av-divider-spacing: 0.75rem;
+  }
+}
