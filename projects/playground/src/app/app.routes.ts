@@ -13,6 +13,10 @@ import { RadioDemo } from './radio-demo';
 
 export const routes: Routes = [
   {
+    path: 'stepper',
+    loadComponent: () => import('./stepper-demo').then((module) => module.StepperDemo),
+  },
+  {
     path: 'divider',
     loadComponent: () => import('./divider-demo').then((module) => module.DividerDemo),
   },

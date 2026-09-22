@@ -4,6 +4,33 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('Playground', () => {
+  it('opens Stepper and validates the linear flow before continuing', async () => {
+    const { fixture, root, router } = await setup();
+    root
+      .querySelector<HTMLAnchorElement>('nav[aria-label="Panel components"] a[href="/stepper"]')!
+      .click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/stepper');
+    expect(root.querySelector('h1')?.textContent).toBe('Stepper');
+    root.querySelector<HTMLButtonElement>('#overview .next')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('#overview [role="status"]')?.textContent).toContain('2 of 3');
+    const next = root.querySelector<HTMLButtonElement>('#linear .next')!;
+    expect(next.disabled).toBe(true);
+    const name = root.querySelector<HTMLInputElement>('#stepper-name')!;
+    name.value = 'Alex';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(next.disabled).toBe(false);
+    next.click();
+    await fixture.whenStable();
+    const review = root.querySelector<HTMLElement>('#account-flow-n-2-panel')!;
+    expect(review.hidden).toBe(false);
+    expect(review.textContent).toContain('Alex');
+    review.querySelector<HTMLButtonElement>('.next')!.click();
+    await fixture.whenStable();
+    expect(review.querySelector('[role="status"]')?.textContent).toContain('setup is complete');
+  });
   it('opens Card from the Panel group and runs the footer action', async () => {
     const { fixture, root, router } = await setup();
     root

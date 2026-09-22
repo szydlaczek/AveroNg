@@ -1,0 +1,67 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: max-content;
+}
+button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--av-stepper-hover, #f0f7f4);
+}
+button:focus-visible {
+  outline: 2px solid var(--av-stepper-accent, #16866b);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--av-stepper-border, #dfe7e4);
+  border-radius: 50%;
+  background: var(--av-stepper-background, #f5f8f7);
+}
+.connector {
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  background: var(--av-stepper-border, #dfe7e4);
+}
+:host(:last-child) {
+  flex: 0 0 auto;
+}
+:host(:last-child) .connector,
+:host(.vertical) .connector {
+  display: none;
+}
+:host(.active) .number {
+  background: var(--av-stepper-accent, #16866b);
+  border-color: var(--av-stepper-accent, #16866b);
+  color: var(--av-stepper-active-color, white);
+}
+:host(.active) .label {
+  color: var(--av-stepper-accent, #16866b);
+}
+:host(.vertical) {
+  min-width: 0;
+}

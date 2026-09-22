@@ -1,0 +1,190 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Stepper</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Stepper</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Turn a complex workflow into a few clear, manageable steps.</p>
+      <div class="tags">
+        <span>Horizontal &amp; vertical</span><span>Linear flow</span
+        ><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Horizontal</h2>
+      <p>Select a step or use Next and Back to explore the workflow.</p>
+      <div class="stepper-preview">
+        <av-stepper inputId="project-flow" [(value)]="active">
+          <av-step-list ariaLabel="Project workflow">
+            @for (stage of stages; track stage.value) {
+              <av-step [value]="stage.value">{{ stage.label }}</av-step>
+            }
+          </av-step-list>
+          <av-step-panels>
+            @for (stage of stages; track stage.value) {
+              <av-step-panel [value]="stage.value">
+                <ng-template #content let-next="activateCallback">
+                  <div class="stage-content">
+                    <span class="eyebrow">STEP 0{{ stage.value }}</span>
+                    <h3>{{ stage.title }}</h3>
+                    <p>{{ stage.text }}</p>
+                  </div>
+                  <div class="actions">
+                    @if (stage.value > 1) {
+                      <button avButton variant="secondary" (click)="next(stage.value - 1)">
+                        ← Back
+                      </button>
+                    }
+                    @if (stage.value < 3) {
+                      <button avButton class="next" (click)="next(stage.value + 1)">Next →</button>
+                    } @else {
+                      <button avButton class="next" (click)="next(1)">Start again</button>
+                    }
+                  </div>
+                </ng-template>
+              </av-step-panel>
+            }
+          </av-step-panels>
+        </av-stepper>
+      </div>
+      <p class="event-status" role="status">Active step: {{ active() }} of 3</p>
+    </section>
+    <section id="vertical">
+      <h2>Vertical</h2>
+      <p>Keep the steps and their content together in a compact, stacked layout.</p>
+      <div class="stepper-preview">
+        <av-stepper inputId="vertical-flow" [value]="1">
+          @for (stage of stages; track stage.value) {
+            <av-step-item [value]="stage.value">
+              <av-step>{{ stage.label }}</av-step>
+              <av-step-panel>
+                <ng-template #content let-next="activateCallback">
+                  <h3>{{ stage.title }}</h3>
+                  <p>{{ stage.text }}</p>
+                  <div class="actions">
+                    @if (stage.value > 1) {
+                      <button avButton variant="secondary" (click)="next(stage.value - 1)">
+                        Back
+                      </button>
+                    }
+                    @if (stage.value < 3) {
+                      <button avButton (click)="next(stage.value + 1)">Next</button>
+                    }
+                  </div>
+                </ng-template>
+              </av-step-panel>
+            </av-step-item>
+          }
+          <av-step-item [value]="4" disabled
+            ><av-step>Archive · Coming soon</av-step
+            ><av-step-panel>Archive your project.</av-step-panel></av-step-item
+          >
+        </av-stepper>
+      </div>
+    </section>
+    <section id="linear">
+      <h2>Linear with validation</h2>
+      <p>
+        Complete the required field to continue. Step headers stay locked; the application validates
+        each transition.
+      </p>
+      <div class="stepper-preview">
+        <av-stepper inputId="account-flow" [(value)]="linearStep" linear>
+          <av-step-list ariaLabel="Account setup"
+            ><av-step [value]="1">Your details</av-step
+            ><av-step [value]="2">Confirm</av-step></av-step-list
+          >
+          <av-step-panels>
+            <av-step-panel [value]="1"
+              ><ng-template #content let-next="activateCallback">
+                <label class="field-label" for="stepper-name"
+                  >Your name <span aria-hidden="true">*</span></label
+                >
+                <input
+                  avInput
+                  id="stepper-name"
+                  required
+                  autocomplete="name"
+                  [value]="name()"
+                  (input)="name.set($any($event.target).value); finished.set(false)"
+                />
+                <div class="actions">
+                  <button avButton class="next" [disabled]="!name().trim()" (click)="next(2)">
+                    Continue →
+                  </button>
+                </div>
+              </ng-template></av-step-panel
+            >
+            <av-step-panel [value]="2"
+              ><ng-template #content let-next="activateCallback">
+                <div class="stage-content">
+                  <h3>Looking good, {{ name() }}.</h3>
+                  <p>Your details are ready to confirm.</p>
+                </div>
+                <div class="actions">
+                  <button avButton variant="secondary" (click)="next(1); finished.set(false)">
+                    Edit details</button
+                  ><button
+                    avButton
+                    class="next"
+                    [disabled]="finished()"
+                    (click)="finished.set(true)"
+                  >
+                    Confirm
+                  </button>
+                </div>
+                @if (finished()) {
+                  <p role="status" class="event-status">All done. Your setup is complete.</p>
+                }
+              </ng-template></av-step-panel
+            >
+          </av-step-panels>
+        </av-stepper>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvStepper, AvStepList, AvStep, AvStepPanels and AvStepPanel from avero-ui. For
+        vertical layouts, wrap each step and panel in AvStepItem.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>State.</strong> Set a unique inputId and an initial value. Bind [(value)] for
+        controlled state. Each step needs a unique string or number; its panel uses the same value.
+        Vertical children inherit value from AvStepItem.
+      </div>
+      <div class="tip">
+        <strong>Navigation.</strong> linear locks inactive headers. Use the panel template's
+        activateCallback or the stepper's activate(value) after your validation succeeds. disabled
+        on the stepper, step or step item blocks user navigation. External value updates remain
+        possible.
+      </div>
+      <div class="tip">
+        <strong>Content.</strong> An optional ng-template #content is created on first activation
+        and preserved when hidden, keeping form drafts intact. Its context includes
+        activateCallback, value and active. Plain projected content is created immediately.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Horizontal headers use tabs and vertical headers use
+        expandable buttons. Arrow keys move focus, Home/End jump to the first/last available step,
+        and Enter/Space activate. Keep custom header content presentational.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Horizontal</a
+    ><a [routerLink]="[]" fragment="vertical">Vertical</a
+    ><a [routerLink]="[]" fragment="linear">Linear with validation</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

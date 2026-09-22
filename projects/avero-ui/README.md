@@ -1,5 +1,58 @@
 # AveroUi
 
+## Stepper
+
+Import `AvStepper`, `AvStepList`, `AvStep`, `AvStepPanels`, `AvStepPanel` from
+`avero-ui`. Use `AvStepItem` for vertical layouts.
+
+```html
+<av-stepper inputId="setup" [(value)]="active">
+  <av-step-list ariaLabel="Account setup">
+    <av-step [value]="1">Details</av-step>
+    <av-step [value]="2">Review</av-step>
+  </av-step-list>
+  <av-step-panels>
+    <av-step-panel [value]="1">
+      <ng-template #content let-next="activateCallback">
+        <p>Enter your details here.</p>
+        <button (click)="next(2)">Next</button>
+      </ng-template>
+    </av-step-panel>
+    <av-step-panel [value]="2">
+      <ng-template #content let-next="activateCallback">
+        <p>Review your details.</p>
+        <button (click)="next(1)">Back</button>
+      </ng-template>
+    </av-step-panel>
+  </av-step-panels>
+</av-stepper>
+```
+
+Initialize `active` to `1`. `inputId` is required and must be unique on the page.
+Step values are unique strings or numbers; numeric `0` and string `'0'` are distinct.
+Match each horizontal step with one panel. For vertical layout, replace the list
+and panels containers with an `av-step-item [value]="..."` per step, containing
+an `av-step` and `av-step-panel`; both inherit the item's value.
+
+`linear` locks inactive headers; call the panel context's `activateCallback(value)`
+or the stepper's `activate(value)` after application validation. These methods
+reject missing or disabled destinations. `disabled` on stepper, step or step item
+blocks user navigation; direct model writes still work. Inner form controls manage
+their own disabled state. `valueChange` supports two-way binding.
+
+Optional `ng-template #content` is created on first activation and retained while
+hidden. Its context provides `activateCallback`, `value`, and `active`. Ordinary
+projected content is created immediately. Removing a step preserves the current
+model value; the application should select a remaining step if needed.
+
+Horizontal headers use tabs with Left/Right, vertical headers use expandable
+buttons with Up/Down. Home/End focus the first/last enabled header; Enter/Space
+activate. Callback navigation from focused panel content moves focus to the new
+header. Custom header content must not contain interactive controls.
+Theme tokens: `--av-stepper-accent`, `--av-stepper-active-color`,
+`--av-stepper-color`, `--av-stepper-border`, `--av-stepper-background`,
+`--av-stepper-hover`. See the playground `/stepper` for working examples.
+
 ## Switch
 
 Import `AvSwitch` with `FormsModule` or `ReactiveFormsModule`.
@@ -26,8 +79,14 @@ only for user changes. Form writes and resets do not emit it. Customize
 ### Selection event
 
 ```html
-<av-dropdown inputId="city" label="City" [options]="cities"
-  [(ngModel)]="city" showClear (onSelectedElement)="onCitySelected($event)" />
+<av-dropdown
+  inputId="city"
+  label="City"
+  [options]="cities"
+  [(ngModel)]="city"
+  showClear
+  (onSelectedElement)="onCitySelected($event)"
+/>
 ```
 
 `onSelectedElement` emits `AvDropdownOption | null`: the full option on user
@@ -47,8 +106,7 @@ const cities: AvDropdownOption<string>[] = [
 ```
 
 ```html
-<av-dropdown inputId="city" label="City" [options]="cities"
-  [(ngModel)]="city" filter showClear />
+<av-dropdown inputId="city" label="City" [options]="cities" [(ngModel)]="city" filter showClear />
 ```
 
 `inputId` must be unique and `label` is required. `options` is a flat array of
@@ -98,8 +156,14 @@ Import `AvPassword` plus `FormsModule` or `ReactiveFormsModule` in your applicat
 
 ```html
 <av-password inputId="account-password" label="Password" [formControl]="password" />
-<av-password inputId="login-password" label="Password" autocomplete="current-password"
-  [(ngModel)]="loginPassword" [feedback]="false" floatingLabel />
+<av-password
+  inputId="login-password"
+  label="Password"
+  autocomplete="current-password"
+  [(ngModel)]="loginPassword"
+  [feedback]="false"
+  floatingLabel
+/>
 ```
 
 Use a unique `inputId` for each instance. Supports `avSize` (`sm`, `md`, `lg`),
