@@ -1,0 +1,100 @@
+export const SITE_URL = 'https://avero-ui.org';
+export const pages: Record<string, { name: string; description: string }> = {
+  input: {
+    name: 'Input',
+    description:
+      'Text inputs with floating labels, validation, sizes and Angular forms integration.',
+  },
+  button: {
+    name: 'Button',
+    description: 'Buttons with variants, icons, loading states and interactive Angular examples.',
+  },
+  password: {
+    name: 'Password',
+    description: 'Password inputs with visibility controls and Angular forms integration.',
+  },
+  checkbox: {
+    name: 'Checkbox',
+    description: 'Checkbox controls with checked, disabled and indeterminate states.',
+  },
+  dropdown: {
+    name: 'Dropdown',
+    description: 'Select controls with filtering, keyboard navigation and Angular forms.',
+  },
+  switch: {
+    name: 'Switch',
+    description: 'Toggle switches with labels, disabled states and Angular forms.',
+  },
+  calendar: {
+    name: 'Calendar',
+    description: 'Date pickers with date constraints, keyboard navigation and Angular forms.',
+  },
+  textarea: {
+    name: 'Textarea',
+    description: 'Multiline text inputs with automatic resizing and Angular forms.',
+  },
+  'input-number': {
+    name: 'InputNumber',
+    description: 'Numeric inputs with step controls, limits and Angular forms.',
+  },
+  radio: {
+    name: 'Radio',
+    description: 'Radio buttons and selection groups with Angular forms examples.',
+  },
+  slider: {
+    name: 'Slider',
+    description: 'Range sliders with configurable steps, limits and interactive examples.',
+  },
+  stepper: {
+    name: 'Stepper',
+    description: 'Multi-step flows with linear validation and custom step content.',
+  },
+  divider: {
+    name: 'Divider',
+    description: 'Horizontal and vertical dividers for organizing Angular layouts.',
+  },
+  card: {
+    name: 'Card',
+    description: 'Content cards with headers, footers and custom Angular templates.',
+  },
+  accordion: {
+    name: 'Accordion',
+    description: 'Expandable panels with single, multiple and lazy content examples.',
+  },
+  'organization-chart': {
+    name: 'OrganizationChart',
+    description: 'Hierarchical organization charts with selection and collapsible nodes.',
+  },
+  'virtual-scroller': {
+    name: 'VirtualScroller',
+    description: 'Virtual scrolling for large collections with bounded DOM rendering.',
+  },
+  paginator: {
+    name: 'Paginator',
+    description: 'Pagination controls with page sizes and collection navigation.',
+  },
+  tree: {
+    name: 'Tree',
+    description: 'Tree views with expandable nodes and interactive selection examples.',
+  },
+  timeline: {
+    name: 'Timeline',
+    description: 'Timelines for events with custom content and layout examples.',
+  },
+  table: {
+    name: 'Table',
+    description: 'Data tables with sorting, filtering and custom cell templates.',
+  },
+  'order-list': {
+    name: 'OrderList',
+    description: 'Reorderable lists with selection and custom item templates.',
+  },
+  'data-view': {
+    name: 'DataView',
+    description: 'List and grid views for displaying collections in Angular.',
+  },
+  installation: {
+    name: 'Installation',
+    description: 'Install Avero UI and configure standalone Angular components and styles.',
+  },
+};

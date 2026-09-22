@@ -1,40 +1,85 @@
-# Playground on the Ubuntu VPS
+# Playground SSR on the Ubuntu VPS
 
-Target: `ubuntu@146.59.99.124`, SSH port 22. Initial public site uses HTTP by IP.
-No password is stored in this repository. Enter it only into SSH/SCP prompts.
+Production domain: https://avero-ui.org. SSH: `ubuntu@146.59.99.124`.
+Angular renders each documentation route on demand. Nginx terminates HTTPS and
+proxies to a Node.js process on `127.0.0.1:4000`.
 
-From PowerShell in `D:\Projekty\AveroNg`, build the library first, then the app:
+## Build and verify locally (PowerShell)
 
 ```powershell
-npx ng build avero-ui
 npx ng build playground --configuration production
-tar -czf dist/avero-playground.tar.gz -C dist/playground/browser .
+npm run test:ssr
+npx ng test playground --watch=false
 ```
 
-Stop if any command fails. Upload only the generated browser files and deployment config:
+Stop if a command fails. Package **both** browser and server output:
 
 ```powershell
-scp .\dist\avero-playground.tar.gz .\deploy\vps\avero-playground.conf .\deploy\vps\setup-avero.sh ubuntu@146.59.99.124:
-ssh -t ubuntu@146.59.99.124 "sudo bash ./setup-avero.sh"
+tar -czf dist/avero-ssr.tar.gz -C dist/playground browser server
+scp ./dist/avero-ssr.tar.gz ./deploy/vps/avero-ssr.service ./deploy/vps/setup-ssr.sh ./deploy/vps/avero-ssr-location.conf ubuntu@146.59.99.124:
 ```
 
-On first connection, compare the SSH host key fingerprint to the server/provider console before accepting it.
-SCP and SSH may each ask for your password; sudo may ask again. Password entry is not echoed.
+## Start Node on the VPS
 
-The setup script installs Nginx and curl, creates a versioned release in
-`/var/www/avero-playground/releases`, registers a site for the server IP,
-checks Nginx syntax, switches the `current` symlink and verifies `/accordion` locally.
-It retains previous releases. It does not replace a differing existing site configuration.
-It permits HTTP in UFW only if UFW is already active and does not enable UFW or change SSH rules.
-The VPS provider firewall must also allow incoming TCP port 80.
+Prerequisites: Node.js 24 LTS installed at `/usr/bin/node`, curl, and existing Nginx.
+Check `node --version` and `command -v node` before running the script. An nvm
+installation in a user's home cannot be used by this systemd unit.
 
-After deployment, check `http://146.59.99.124/` and refresh
-`http://146.59.99.124/accordion` in a browser. A local verification alone does not prove public reachability.
-For future updates, rebuild, repackage and run the same upload/setup commands.
-Clients with an old open tab may need to refresh after an update.
+```bash
+sudo bash ./setup-ssr.sh
+curl -fsS http://127.0.0.1:4000/accordion
+sudo systemctl status avero-ssr --no-pager
+```
 
-When a domain is available, point its A record at the IP and configure the Nginx server name and HTTPS.
-Update the deployment configuration to match before deploying again.
+The script installs isolated versioned releases in `/var/www/avero-ssr`, checks
+rendered HTML, restores the previous release if the new service fails, and enables
+restart on boot. It does not change Nginx, certificates, firewall rules or the old
+static deployment. Inspect failures with `sudo journalctl -u avero-ssr -n 100`.
 
-References: [Ubuntu Nginx installation](https://ubuntu.com/server/docs/how-to/web-services/install-nginx/)
-and [Nginx try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files).
+## First migration: preserve the existing HTTPS configuration
+
+Back up the live config, including Certbot's changes:
+
+```bash
+sudo cp -a /etc/nginx/sites-available/avero-playground /etc/nginx/sites-available/avero-playground.before-ssr
+sudo install -m 644 ./avero-ssr-location.conf /etc/nginx/snippets/avero-ssr-location.conf
+sudo nano /etc/nginx/sites-available/avero-playground
+```
+
+Inside the existing **HTTPS server block** serving `avero-ui.org` and
+`www.avero-ui.org`, remove the old `root`, `index` and all three static `location`
+blocks (`/index.html`, the asset regex, and `/`). Insert:
+
+```nginx
+include /etc/nginx/snippets/avero-ssr-location.conf;
+```
+
+Keep the existing `listen 443 ssl`, certificate paths and other Certbot directives,
+as well as the separate HTTP-to-HTTPS redirects. Do not copy the old HTTP-only
+`avero-playground.conf` over the live configuration. Do not expose port 4000 in the
+provider firewall; only Nginx needs public access.
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+curl -fsS https://avero-ui.org/accordion
+curl -fsS https://avero-ui.org/sitemap.xml
+curl -I https://avero-ui.org/does-not-exist
+sudo certbot renew --dry-run
+```
+
+Verify rendered `<h1>Accordion</h1>` and route-specific metadata in the first
+response, and HTTP 404 for the missing page. Check the browser's accordion controls
+and navigation after hydration. Both hosts use canonical URLs without `www`.
+Submit `https://avero-ui.org/sitemap.xml` to your search engine's webmaster tools.
+
+If migration fails, restore the backup, run `nginx -t`, then reload Nginx. The old
+static release remains available. For subsequent deployments, rebuild, test,
+upload and rerun `setup-ssr.sh`; the Nginx migration is a one-time step.
+
+## Docker alternative
+
+See [Docker instructions](../docker/README.md). Use either systemd or Docker.
+For Docker, change the proxy destination in the snippet to `127.0.0.1:8080`.
+
+The old `setup-avero.sh` and `avero-playground.conf` describe the legacy static
+HTTP deployment only. They are retained for reference and must not be used for SSR.

@@ -6,12 +6,8 @@
     "paths": {
       "avero-ui": ["../avero-ui/src/public-api.ts"]
     },
-    "types": []
+    "types": ["node"]
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
 }

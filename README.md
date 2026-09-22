@@ -2,6 +2,20 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
+The playground uses Angular SSR with hydration. Each documentation route includes
+its own title, description and canonical URL for `https://avero-ui.org`.
+The Node server also serves `/robots.txt` and `/sitemap.xml`.
+
+```bash
+npx ng build playground --configuration production
+npm run test:ssr
+npm run serve:ssr:playground
+```
+
+Open `http://localhost:4000`. Production requires the server output as well as
+browser assets. See [VPS deployment](deploy/vps/README.md) or
+[Docker deployment](deploy/docker/README.md).
+
 ## Development server
 
 To start a local development server, run:

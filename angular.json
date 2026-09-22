@@ -29,7 +29,15 @@
                 "input": "projects/playground/public"
               }
             ],
-            "styles": ["projects/playground/src/styles.scss"]
+            "styles": ["projects/playground/src/styles.scss"],
+            "server": "projects/playground/src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": ["avero-ui.org", "www.avero-ui.org", "localhost", "127.0.0.1"]
+            },
+            "ssr": {
+              "entry": "projects/playground/src/server.ts"
+            }
           },
           "configurations": {
             "production": {

@@ -1,17 +1,9 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
-import { ComponentDemo } from './component-demo';
-import { ButtonDemo } from './button-demo';
-import { PasswordDemo } from './password-demo';
-import { CheckboxDemo } from './checkbox-demo';
-import { DropdownDemo } from './dropdown-demo';
-import { SwitchDemo } from './switch-demo';
-import { CalendarDemo } from './calendar-demo';
-import { TextareaDemo } from './textarea-demo';
-import { InputNumberDemo } from './input-number-demo';
-import { RadioDemo } from './radio-demo';
+import { pages } from './seo.data';
+import { NotFound } from './not-found';
 
-export const routes: Routes = [
+const componentRoutes: Routes = [
   {
     path: 'stepper',
     loadComponent: () => import('./stepper-demo').then((module) => module.StepperDemo),
@@ -53,7 +45,7 @@ export const routes: Routes = [
     path: 'installation',
     loadComponent: () => import('./installation').then((module) => module.Installation),
   },
-  { path: 'radio', component: RadioDemo },
+  { path: 'radio', loadComponent: () => import('./radio-demo').then((module) => module.RadioDemo) },
   {
     path: 'slider',
     loadComponent: () => import('./slider-demo').then((module) => module.SliderDemo),
@@ -63,19 +55,53 @@ export const routes: Routes = [
     loadComponent: () => import('./data-view-demo').then((module) => module.DataViewDemo),
   },
   { path: '', redirectTo: 'input', pathMatch: 'full' },
-  { path: 'input', component: ComponentDemo },
-  { path: 'button', component: ButtonDemo },
-  { path: 'password', component: PasswordDemo },
-  { path: 'checkbox', component: CheckboxDemo },
-  { path: 'dropdown', component: DropdownDemo },
-  { path: 'switch', component: SwitchDemo },
-  { path: 'calendar', component: CalendarDemo },
-  { path: 'textarea', component: TextareaDemo },
-  { path: 'input-number', component: InputNumberDemo },
+  {
+    path: 'input',
+    loadComponent: () => import('./component-demo').then((module) => module.ComponentDemo),
+  },
+  {
+    path: 'button',
+    loadComponent: () => import('./button-demo').then((module) => module.ButtonDemo),
+  },
+  {
+    path: 'password',
+    loadComponent: () => import('./password-demo').then((module) => module.PasswordDemo),
+  },
+  {
+    path: 'checkbox',
+    loadComponent: () => import('./checkbox-demo').then((module) => module.CheckboxDemo),
+  },
+  {
+    path: 'dropdown',
+    loadComponent: () => import('./dropdown-demo').then((module) => module.DropdownDemo),
+  },
+  {
+    path: 'switch',
+    loadComponent: () => import('./switch-demo').then((module) => module.SwitchDemo),
+  },
+  {
+    path: 'calendar',
+    loadComponent: () => import('./calendar-demo').then((module) => module.CalendarDemo),
+  },
+  {
+    path: 'textarea',
+    loadComponent: () => import('./textarea-demo').then((module) => module.TextareaDemo),
+  },
+  {
+    path: 'input-number',
+    loadComponent: () => import('./input-number-demo').then((module) => module.InputNumberDemo),
+  },
   {
     path: 'float-label',
     redirectTo: () => inject(Router).createUrlTree(['/input'], { fragment: 'float-label' }),
     pathMatch: 'full',
   },
-  { path: '**', redirectTo: 'input' },
+  { path: '**', component: NotFound, title: 'Page not found | Avero UI' },
 ];
+
+export const routes: Routes = componentRoutes.map((route) => ({
+  ...route,
+  ...(route.path && Object.hasOwn(pages, route.path)
+    ? { title: `${pages[route.path].name} | Avero UI Angular Components` }
+    : {}),
+}));

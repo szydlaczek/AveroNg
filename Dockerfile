@@ -7,9 +7,12 @@ COPY projects/ ./projects/
 RUN npx ng build avero-ui --configuration production \
     && npx ng build playground --configuration production
 
-FROM nginx:stable-alpine AS runtime
-COPY deploy/docker/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist/playground/browser/ /usr/share/nginx/html/
-EXPOSE 80
+FROM node:24-bookworm-slim AS runtime
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4000
+COPY --from=build --chown=node:node /app/dist/playground/ ./dist/playground/
+USER node
+EXPOSE 4000
 HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=6 \
-  CMD wget -q -O - http://127.0.0.1/accordion | grep -q '<app-root' || exit 1
+  CMD node -e "fetch('http://127.0.0.1:4000/accordion').then(async r=>{if(!r.ok||!/<h1[^>]*>Accordion<\/h1>/.test(await r.text()))process.exit(1)}).catch(()=>process.exit(1))"
+CMD ["node", "dist/playground/server/server.mjs"]

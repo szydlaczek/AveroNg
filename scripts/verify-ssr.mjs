@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { JSDOM } from 'jsdom';
+
+const port = 4317;
+const origin = `http://127.0.0.1:${port}`;
+const server = spawn(process.execPath, ['dist/playground/server/server.mjs'], {
+  env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
+  stdio: ['ignore', 'pipe', 'pipe'],
+});
+let errors = '';
+server.stderr.on('data', (data) => {
+  errors += data;
+});
+try {
+  await Promise.race([
+    once(server.stdout, 'data'),
+    once(server, 'exit').then(([code]) => {
+      throw new Error(`Server exited: ${code}\n${errors}`);
+    }),
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Server startup timeout')), 15000).unref(),
+    ),
+  ]);
+  const sitemap = await fetch(`${origin}/sitemap.xml`).then((r) => r.text());
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
+    (match) => match[1],
+  );
+  assert.equal(paths.length, 24);
+  await Promise.all(
+    paths.map(async (path) => {
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200, path);
+      const html = await response.text();
+      const dom = new JSDOM(html);
+      const document = dom.window.document;
+      assert.ok(
+        document.querySelector('h1')?.textContent?.trim(),
+        `${path}: server-rendered heading`,
+      );
+      assert.match(document.title, /\| Avero UI Angular Components$/);
+      assert.ok(document.querySelector('meta[name="description"]')?.content.length > 60);
+      assert.equal(
+        document.querySelector('link[rel="canonical"]')?.href,
+        `https://avero-ui.org${path}`,
+      );
+      assert.equal(
+        document.querySelector('meta[property="og:url"]')?.content,
+        `https://avero-ui.org${path}`,
+      );
+      assert.ok(document.querySelector('[ngh]'), `${path}: hydration data`);
+      dom.window.close();
+    }),
+  );
+  for (const [path, destination] of [
+    ['/', '/input'],
+    ['/float-label', '/input#float-label'],
+  ]) {
+    const response = await fetch(origin + path, { redirect: 'manual' });
+    assert.equal(response.status, 301);
+    assert.ok(response.headers.get('location').endsWith(destination));
+  }
+  const missing = await fetch(`${origin}/does-not-exist`);
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /noindex, follow/);
+  assert.equal((await fetch(`${origin}/missing.js`)).status, 404);
+  assert.match(
+    await fetch(`${origin}/robots.txt`).then((r) => r.text()),
+    /Sitemap: https:\/\/avero-ui.org\/sitemap.xml/,
+  );
+  const html = await fetch(`${origin}/accordion?source=test`).then((r) => r.text());
+  assert.match(html, /href="https:\/\/avero-ui.org\/accordion"/);
+  const script = new JSDOM(html).window.document.querySelector('script[src]')?.getAttribute('src');
+  assert.ok(script);
+  const asset = await fetch(`${origin}/${script}`);
+  assert.equal(asset.status, 200);
+  assert.match(asset.headers.get('content-type'), /javascript/);
+  assert.equal(errors, '', `SSR errors: ${errors}`);
+  console.log(
+    `SSR verified: ${paths.length} pages, metadata, hydration data, redirects, 404, assets and sitemap.`,
+  );
+} finally {
+  server.kill();
+}
