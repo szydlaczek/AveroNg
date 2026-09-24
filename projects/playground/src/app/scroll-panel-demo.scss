@@ -1,0 +1,113 @@
+.scroll-preview {
+  padding: 24px;
+  border: 1px solid #e2e9e6;
+  border-radius: 14px;
+  background: white;
+}
+.notes-panel {
+  height: 300px;
+}
+.reading-content {
+  padding: 8px 20px 8px 4px;
+}
+.note {
+  margin: 0 0 28px;
+}
+.note:last-child {
+  margin-bottom: 0;
+}
+.eyebrow,
+.task-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #16866b;
+}
+h3 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+.note p {
+  margin: 8px 0;
+}
+.activity-panel {
+  height: 250px;
+  --av-scroll-panel-bar-background: #16866b;
+  --av-scroll-panel-bar-hover: #0f6652;
+  --av-scroll-panel-track-background: #e4f2ed;
+  --av-scroll-panel-bar-size: 8px;
+}
+.activity-list {
+  padding-right: 16px;
+}
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 4px;
+  border-bottom: 1px solid #edf3f0;
+}
+.activity-row strong {
+  font-size: 13px;
+}
+.activity-row p {
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+.activity-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e4f2ed;
+  color: #16866b;
+  font-size: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.board-panel {
+  height: 320px;
+}
+.board {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 4px;
+}
+.board-column {
+  width: 220px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f7faf8;
+}
+.board-column h3 {
+  margin-top: 0;
+  font-size: 15px;
+}
+.task {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #e2e9e6;
+  border-radius: 8px;
+  background: white;
+}
+.task strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.task p {
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+@media (max-width: 600px) {
+  .scroll-preview {
+    padding: 14px;
+  }
+}

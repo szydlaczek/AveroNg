@@ -1,5 +1,35 @@
 # AveroUi
 
+## ScrollPanel
+
+Import `AvScrollPanel` from `avero-ui`.
+
+```html
+<av-scroll-panel inputId="notes" ariaLabel="Project notes" style="height: 280px">
+  <p>Your scrollable content goes here.</p>
+</av-scroll-panel>
+```
+
+Set a height (and optionally width) on the host. Provide a unique `inputId` and
+`ariaLabel` or `ariaLabelledBy`. Custom scrollbars appear only when their axis
+overflows. Space for both tracks is always reserved to avoid layout shifts.
+Wheel, touch and native viewport keyboard scrolling remain available.
+
+Focusable scrollbars support arrows, PageUp/PageDown, Home/End, pointer dragging
+and paging by clicking the track. `step` is the arrow increment in pixels (40 by
+default). `horizontalLabel` and `verticalLabel` customize their accessible names.
+Each scrollbar exposes its pixel range and references the controlled viewport.
+
+`scrollTo(options)` accepts native `ScrollToOptions` and respects reduced motion.
+`onScroll` emits `AvScrollPanelEvent` with `originalEvent`, `scrollTop` and
+`scrollLeft` (negative horizontal coordinates in RTL). Resize/content observers
+update geometry automatically; `refresh()` handles unobserved external changes
+such as inherited direction changes. Observers are disconnected on destruction.
+
+Theme tokens: `--av-scroll-panel-bar-size`, `--av-scroll-panel-bar-radius`,
+`--av-scroll-panel-track-background`, `--av-scroll-panel-bar-background`,
+`--av-scroll-panel-bar-hover`, `--av-scroll-panel-focus`. See `/scroll-panel`.
+
 ## Fieldset
 
 Import `AvFieldset` from `avero-ui`.

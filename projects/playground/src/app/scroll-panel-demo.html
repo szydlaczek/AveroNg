@@ -1,0 +1,135 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>ScrollPanel</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ScrollPanel</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Keep rich content within reach, in a scrollable space that fits your layout.</p>
+      <div class="tags">
+        <span>Custom scrollbars</span><span>Both axes</span><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Scroll with a wheel or touch, drag the thumb, or focus a scrollbar and use the arrow keys.
+      </p>
+      <div class="scroll-preview">
+        <av-scroll-panel inputId="notes-scroll" ariaLabel="Project notes" class="notes-panel"
+          ><div class="reading-content">
+            @for (description of descriptions; track description; let i = $index) {
+              <section class="note">
+                <span class="eyebrow">CHAPTER 0{{ i + 1 }}</span>
+                <h3>{{ notes()[i] }}</h3>
+                <p>{{ description }}</p>
+              </section>
+            }
+          </div></av-scroll-panel
+        >
+      </div>
+    </section>
+    <section id="custom">
+      <h2>Custom and dynamic</h2>
+      <p>
+        Change the scrollbar colors with CSS tokens. Add content to see the thumb update
+        automatically.
+      </p>
+      <div class="scroll-preview">
+        <av-scroll-panel
+          #activity
+          inputId="activity-scroll"
+          ariaLabel="Workspace activity"
+          class="activity-panel"
+          ><div class="activity-list">
+            @for (note of notes(); track $index; let i = $index) {
+              <div class="activity-row">
+                <span class="activity-number">{{ i + 1 }}</span>
+                <div>
+                  <strong>{{ note }}</strong>
+                  <p>Workspace update · Design studio</p>
+                </div>
+              </div>
+            }
+          </div></av-scroll-panel
+        >
+      </div>
+      <div class="actions">
+        <button avButton avSize="sm" (click)="notes.set([...notes(), 'New workspace update'])">
+          Add update</button
+        ><button
+          avButton
+          variant="secondary"
+          avSize="sm"
+          (click)="activity.scrollTo({ top: 0, behavior: 'smooth' })"
+        >
+          Back to top
+        </button>
+      </div>
+    </section>
+    <section id="horizontal">
+      <h2>Horizontal and vertical</h2>
+      <p>A wide board can overflow in both directions. Each scrollbar controls its own axis.</p>
+      <div class="scroll-preview">
+        <av-scroll-panel inputId="board-scroll" ariaLabel="Project board" class="board-panel"
+          ><div class="board">
+            @for (column of columns; track column) {
+              <div class="board-column">
+                <h3>{{ column }}</h3>
+                @for (item of [1, 2, 3, 4]; track item) {
+                  <div class="task">
+                    <span class="task-label">TASK 0{{ item }}</span
+                    ><strong>{{ column }} milestone {{ item }}</strong>
+                    <p>Keep the next step clear and actionable.</p>
+                  </div>
+                }
+              </div>
+            }
+          </div></av-scroll-panel
+        >
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>Import AvScrollPanel from avero-ui and set a height for the scrollable area.</p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Content.</strong> Supply a unique inputId and an ariaLabel or ariaLabelledBy.
+        Content is projected normally. Resize and content observers update the scrollbars
+        automatically. Call refresh() after external layout changes that are not observed, such as
+        changing the inherited text direction.
+      </div>
+      <div class="tip">
+        <strong>Control.</strong> scrollTo(options) accepts native ScrollToOptions, including top,
+        left and behavior. Smooth scrolling respects reduced-motion preferences. onScroll emits
+        originalEvent, scrollTop and scrollLeft in pixels. Horizontal coordinates follow browser
+        conventions, including negative left values in RTL.
+      </div>
+      <div class="tip">
+        <strong>Keyboard.</strong> Focus the viewport for native scrolling, or a scrollbar for
+        arrows, PageUp/PageDown and Home/End. step sets the arrow increment in pixels (default 40).
+        Customize horizontalLabel and verticalLabel for accessible scrollbar names.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Use --av-scroll-panel-bar-size, --av-scroll-panel-bar-radius,
+        --av-scroll-panel-track-background, --av-scroll-panel-bar-background,
+        --av-scroll-panel-bar-hover and --av-scroll-panel-focus. Space for both tracks is reserved
+        to avoid layout shifts.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="custom">Custom and dynamic</a
+    ><a [routerLink]="[]" fragment="horizontal">Both axes</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

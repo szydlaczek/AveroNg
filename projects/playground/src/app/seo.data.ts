@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'scroll-panel': {
+    name: 'ScrollPanel',
+    description: 'Custom Angular scroll panels with accessible scrollbars, dynamic content and horizontal and vertical scrolling.',
+  },
   fieldset: {
     name: 'Fieldset',
     description: 'Semantic Angular fieldsets with legends, collapsible content, custom headers and controlled state.',

@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  --_rail: var(--av-scroll-panel-bar-size, 10px);
+}
+.viewport {
+  position: absolute;
+  inset: 0 calc(var(--_rail) + 4px) calc(var(--_rail) + 4px) 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+.viewport:focus-visible {
+  outline: 2px solid var(--av-scroll-panel-focus, #16866b);
+  outline-offset: -2px;
+}
+.content {
+  display: flow-root;
+  min-height: 100%;
+}
+.track {
+  position: absolute;
+  border-radius: var(--av-scroll-panel-bar-radius, 8px);
+  background: var(--av-scroll-panel-track-background, #edf3f0);
+}
+.track[hidden] {
+  display: none;
+}
+.horizontal {
+  bottom: 0;
+  left: 0;
+  right: calc(var(--_rail) + 4px);
+  height: var(--_rail);
+}
+.vertical {
+  right: 0;
+  top: 0;
+  bottom: calc(var(--_rail) + 4px);
+  width: var(--_rail);
+}
+.thumb {
+  position: absolute;
+  border-radius: inherit;
+  background: var(--av-scroll-panel-bar-background, #b7cbc2);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.horizontal .thumb {
+  height: 100%;
+}
+.vertical .thumb {
+  width: 100%;
+}
+.thumb:hover,
+.thumb:focus-visible {
+  background: var(--av-scroll-panel-bar-hover, #16866b);
+}
+.thumb:active {
+  cursor: grabbing;
+}
+.thumb:focus-visible {
+  outline: 2px solid var(--av-scroll-panel-focus, #16866b);
+  outline-offset: 1px;
+}
+@media (forced-colors: active) {
+  .thumb {
+    background: ButtonText;
+  }
+  .track {
+    border: 1px solid CanvasText;
+  }
+}

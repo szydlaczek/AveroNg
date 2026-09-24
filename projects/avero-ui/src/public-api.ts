@@ -31,3 +31,4 @@ export * from './lib/tabs/tabs';
 export * from './lib/toolbar/toolbar';
 export * from './lib/splitter/splitter';
 export * from './lib/fieldset/fieldset';
+export * from './lib/scroll-panel/scroll-panel';

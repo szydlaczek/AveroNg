@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'scroll-panel', loadComponent: () => import('./scroll-panel-demo').then((module) => module.ScrollPanelDemo) },
   { path: 'fieldset', loadComponent: () => import('./fieldset-demo').then((module) => module.FieldsetDemo) },
   { path: 'splitter', loadComponent: () => import('./splitter-demo').then((module) => module.SplitterDemo) },
   { path: 'toolbar', loadComponent: () => import('./toolbar-demo').then((module) => module.ToolbarDemo) },
