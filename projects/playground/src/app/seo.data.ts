@@ -1,5 +1,13 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  fieldset: {
+    name: 'Fieldset',
+    description: 'Semantic Angular fieldsets with legends, collapsible content, custom headers and controlled state.',
+  },
+  splitter: {
+    name: 'Splitter',
+    description: 'Resizable Angular panels with horizontal, vertical and nested layouts, size limits and keyboard support.',
+  },
   toolbar: {
     name: 'Toolbar',
     description: 'Flexible Angular toolbars with start, center and end templates, custom actions and responsive layouts.',

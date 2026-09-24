@@ -29,3 +29,5 @@ export * from './lib/divider/divider';
 export * from './lib/stepper/stepper';
 export * from './lib/tabs/tabs';
 export * from './lib/toolbar/toolbar';
+export * from './lib/splitter/splitter';
+export * from './lib/fieldset/fieldset';

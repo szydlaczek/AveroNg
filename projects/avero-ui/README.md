@@ -1,5 +1,71 @@
 # AveroUi
 
+## Fieldset
+
+Import `AvFieldset` from `avero-ui`.
+
+```html
+<av-fieldset inputId="details" legend="Project details" toggleable [(collapsed)]="collapsed">
+  <label for="project-name">Project name</label>
+  <input avInput id="project-name" />
+</av-fieldset>
+```
+
+Provide a unique `inputId` and a legend or a direct child header template.
+`ng-template avFieldsetHeader` (import `AvFieldsetHeader`) or `ng-template #header`
+replaces the legend text; the directive takes precedence. Keep toggleable header
+content presentational because it is rendered inside a native button.
+
+`toggleable` defaults to false; non-toggleable content stays visible even when
+`collapsed` is true. `[(collapsed)]` supports controlled state. `disabled` only
+locks the legend toggle; it does not disable projected fields or external updates.
+Content is eagerly created and preserved when hidden.
+
+`onBeforeToggle` and `onAfterToggle` emit `AvFieldsetToggleEvent` containing
+`originalEvent` and the next `collapsed` state, immediately before and after a user
+toggle. External updates do not emit these events. The native button handles
+Enter/Space and exposes `aria-expanded` and `aria-controls`. Optional
+`toggleAriaLabel` and `toggleAriaLabelledBy` customize its accessible name.
+
+Theme tokens: `--av-fieldset-background`, `--av-fieldset-border`,
+`--av-fieldset-radius`, `--av-fieldset-color`, `--av-fieldset-legend-color`,
+`--av-fieldset-hover`, `--av-fieldset-accent`. See `/fieldset` for working examples.
+
+## Splitter
+
+Import `AvSplitter` and `AvSplitterPanel` from `avero-ui`.
+
+```html
+<av-splitter inputId="workspace" style="height: 300px"
+  [(panelSizes)]="sizes" [minSizes]="[15, 25]"
+  [separatorLabels]="['Resize navigation']">
+  <ng-template avSplitterPanel>Navigation</ng-template>
+  <ng-template avSplitterPanel>Workspace</ng-template>
+</av-splitter>
+```
+
+Supply direct child `avSplitterPanel` templates, or `ng-template #panel` references
+without importing the directive. Do not mix the two styles in one splitter.
+Use a unique `inputId` and an explicit height. Nest independent splitters inside
+panel templates. `layout` accepts `horizontal` (default) or `vertical`.
+
+`panelSizes` contains relative weights (equal by default); `[(panelSizes)]` reports
+percentages during resizing. `minSizes` specifies percentage minimums, excluding
+gutters; totals above 100 are proportionally reduced. Invalid or negative sizes
+are normalized. `gutterSize` defaults to 10px (minimum 4), `step` to one percentage
+point. `disabled` blocks user resizing while external updates remain supported.
+
+Drag using mouse, touch or pen, or focus the separator and use the corresponding
+arrow keys. Home/End select its minimum/maximum. Horizontal resizing respects RTL.
+`separatorLabels` supplies accessible names; each separator exposes its value,
+limits, orientation and controlled panel. `onResizeStart` and `onResizeEnd` emit
+`AvSplitterResizeEvent` with `sizes` and `originalEvent`. Cancellation ends at the
+current sizes. Content changes do not emit resize events.
+
+Theme tokens: `--av-splitter-background`, `--av-splitter-color`,
+`--av-splitter-border`, `--av-splitter-radius`, `--av-splitter-gutter-background`,
+`--av-splitter-handle-color`, `--av-splitter-accent`. See `/splitter` for examples.
+
 ## Toolbar
 
 Import `AvToolbar`, `AvToolbarStart`, `AvToolbarCenter` and `AvToolbarEnd` from `avero-ui`.

@@ -1,0 +1,145 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Fieldset</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Fieldset</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Give related content a clear home with a labeled, optionally collapsible group.</p>
+      <div class="tags">
+        <span>Semantic grouping</span><span>Toggleable content</span><span>Custom header</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>A legend names the group and makes related details easier to scan.</p>
+      <div class="fieldset-preview">
+        <av-fieldset inputId="fieldset-basic" legend="Project overview"
+          ><p class="intro">
+            Every great project starts with a shared direction. Bring the essentials together so
+            your team can focus on what comes next.
+          </p>
+          <div class="summary">
+            <div><span class="caption">STATUS</span><strong>In progress</strong></div>
+            <div><span class="caption">WORKSPACE</span><strong>Design studio</strong></div>
+            <div><span class="caption">NEXT MILESTONE</span><strong>Design review</strong></div>
+          </div></av-fieldset
+        >
+      </div>
+    </section>
+    <section id="toggleable">
+      <h2>Toggleable and controlled</h2>
+      <p>
+        Click the legend or use Enter/Space to expand and collapse. Form values are preserved while
+        hidden.
+      </p>
+      <div class="fieldset-preview">
+        <av-fieldset
+          inputId="fieldset-details"
+          legend="Project details"
+          toggleable
+          [(collapsed)]="collapsed"
+          [disabled]="locked()"
+          ><div class="fields">
+            <div>
+              <label for="fieldset-name">Project name</label
+              ><input avInput id="fieldset-name" value="Website redesign" />
+            </div>
+            <div>
+              <label for="fieldset-owner">Owner</label
+              ><input avInput id="fieldset-owner" value="Alex Morgan" />
+            </div>
+          </div>
+          <p class="helper">
+            Keep the details current so everyone stays on the same page.
+          </p></av-fieldset
+        >
+      </div>
+      <div class="actions">
+        <button avButton variant="secondary" avSize="sm" (click)="collapsed.set(!collapsed())">
+          {{ collapsed() ? 'Expand externally' : 'Collapse externally' }}</button
+        ><button
+          avButton
+          variant="ghost"
+          avSize="sm"
+          [attr.aria-pressed]="locked()"
+          (click)="locked.set(!locked())"
+        >
+          {{ locked() ? 'Unlock legend' : 'Lock legend' }}
+        </button>
+      </div>
+      <p class="event-status" role="status">
+        Content is {{ collapsed() ? 'collapsed' : 'expanded' }}. Legend is
+        {{ locked() ? 'locked' : 'unlocked' }}.
+      </p>
+    </section>
+    <section id="custom">
+      <h2>Custom header</h2>
+      <p>Add an avatar and supporting text through a header template.</p>
+      <div class="fieldset-preview">
+        <av-fieldset inputId="fieldset-team" toggleable
+          ><ng-template avFieldsetHeader
+            ><span class="avatar" aria-hidden="true">AM</span
+            ><span class="person"
+              ><strong>Alex Morgan</strong><span>Project lead</span></span
+            ></ng-template
+          >
+          <p class="intro">
+            A shared space for thoughtful decisions, useful feedback and the next round of ideas.
+          </p>
+          <div class="note">
+            Design review is ready. Add your feedback before the next team sync.
+          </div></av-fieldset
+        >
+      </div>
+    </section>
+    <section id="collapsed">
+      <h2>Initially collapsed</h2>
+      <p>Keep secondary information available without distracting from the main task.</p>
+      <div class="fieldset-preview">
+        <av-fieldset inputId="fieldset-advanced" toggleable [collapsed]="true"
+          ><ng-template #header>Advanced settings</ng-template
+          ><label for="fieldset-reference">Internal reference</label
+          ><input avInput id="fieldset-reference" placeholder="e.g. PROJECT-2026"
+        /></av-fieldset>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>Import AvFieldset from avero-ui. Add AvFieldsetHeader when using the header directive.</p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>State.</strong> Supply a unique inputId and a legend or header template. toggleable
+        enables the legend button; [(collapsed)] synchronizes state. Without toggleable the content
+        stays visible. disabled locks only the legend button; external updates and form fields
+        remain available.
+      </div>
+      <div class="tip">
+        <strong>Templates and events.</strong> A direct child ng-template avFieldsetHeader or
+        #header replaces the legend text. The directive takes precedence. onBeforeToggle and
+        onAfterToggle emit originalEvent and the next collapsed state around a user toggle. External
+        state updates do not emit these events. Content is eagerly created and preserved.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Native fieldset and legend group the content. The toggle is
+        a button with aria-expanded and aria-controls. Customize its accessible name with
+        toggleAriaLabel or toggleAriaLabelledBy. Keep toggleable header content presentational.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="toggleable">Toggleable</a
+    ><a [routerLink]="[]" fragment="custom">Custom header</a
+    ><a [routerLink]="[]" fragment="collapsed">Initially collapsed</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

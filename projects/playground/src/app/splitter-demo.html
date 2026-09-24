@@ -1,0 +1,175 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Splitter</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Splitter</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A flexible workspace with room for everything. Resize panels to fit the task at hand.</p>
+      <div class="tags">
+        <span>Horizontal &amp; vertical</span><span>Nested panels</span
+        ><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Horizontal and controlled</h2>
+      <p>Drag the divider or focus it and use Left/Right. Minimum sizes keep both panels usable.</p>
+      <av-splitter
+        class="horizontal-demo"
+        inputId="project-split"
+        [(panelSizes)]="sizes"
+        [minSizes]="[15, 25]"
+        [disabled]="locked()"
+        [separatorLabels]="['Resize project navigation']"
+        (onResizeEnd)="resized($event)"
+      >
+        <ng-template avSplitterPanel
+          ><div class="panel-content navigation">
+            <span class="eyebrow">PROJECT</span>
+            <h3>Workspace</h3>
+            <div class="file selected">Overview</div>
+            <div class="file">Design assets</div>
+            <div class="file">Team notes</div>
+          </div></ng-template
+        >
+        <ng-template avSplitterPanel
+          ><div class="panel-content main-panel">
+            <span class="eyebrow">OVERVIEW</span>
+            <h3>Space to do your best work.</h3>
+            <p>Keep your project navigation close and give your ideas the room they need.</p>
+            <div class="placeholder-lines"><span></span><span></span><span></span></div></div
+        ></ng-template>
+      </av-splitter>
+      <div class="actions">
+        <button
+          avButton
+          variant="secondary"
+          avSize="sm"
+          (click)="sizes.set([30, 70]); status.set('Layout reset to 30% / 70%.')"
+        >
+          Reset layout</button
+        ><button
+          avButton
+          variant="ghost"
+          avSize="sm"
+          [attr.aria-pressed]="locked()"
+          (click)="locked.set(!locked())"
+        >
+          {{ locked() ? 'Unlock resizing' : 'Lock resizing' }}
+        </button>
+      </div>
+      <p class="event-status" role="status">{{ status() }}</p>
+    </section>
+    <section id="vertical">
+      <h2>Vertical</h2>
+      <p>Stack panels and resize with Up/Down. Home and End move to the allowed limits.</p>
+      <av-splitter
+        class="vertical-demo"
+        inputId="vertical-split"
+        layout="vertical"
+        [panelSizes]="[60, 40]"
+        [minSizes]="[20, 20]"
+        [separatorLabels]="['Resize preview and output']"
+      >
+        <ng-template #panel
+          ><div class="panel-content">
+            <span class="eyebrow">PREVIEW</span>
+            <h3>Your next big idea</h3>
+            <p>A clear view of what you are building.</p>
+          </div></ng-template
+        >
+        <ng-template #panel
+          ><div class="panel-content output-panel">
+            <span class="eyebrow">OUTPUT</span>
+            <p>All changes saved. Ready for the next step.</p>
+          </div></ng-template
+        >
+      </av-splitter>
+    </section>
+    <section id="nested">
+      <h2>Nested</h2>
+      <p>Combine independent splitters for an editor-style layout.</p>
+      <av-splitter
+        class="nested-demo"
+        inputId="nested-outer"
+        [panelSizes]="[25, 75]"
+        [minSizes]="[15, 35]"
+        [separatorLabels]="['Resize explorer']"
+      >
+        <ng-template avSplitterPanel
+          ><div class="panel-content navigation">
+            <span class="eyebrow">EXPLORER</span>
+            <div class="file">src</div>
+            <div class="file">assets</div>
+            <div class="file">README.md</div>
+          </div></ng-template
+        >
+        <ng-template avSplitterPanel>
+          <av-splitter
+            class="inner-splitter"
+            inputId="nested-inner"
+            layout="vertical"
+            [panelSizes]="[65, 35]"
+            [minSizes]="[25, 20]"
+            [separatorLabels]="['Resize editor and console']"
+          >
+            <ng-template avSplitterPanel
+              ><div class="panel-content">
+                <span class="eyebrow">EDITOR</span>
+                <h3>Build something thoughtful.</h3>
+                <div class="placeholder-lines"><span></span><span></span><span></span></div></div
+            ></ng-template>
+            <ng-template avSplitterPanel
+              ><div class="panel-content output-panel">
+                <span class="eyebrow">CONSOLE</span>
+                <p>Workspace ready.</p>
+              </div></ng-template
+            >
+          </av-splitter>
+        </ng-template>
+      </av-splitter>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvSplitter and AvSplitterPanel from avero-ui. Give the container an explicit height.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Panels.</strong> Supply direct child ng-template avSplitterPanel templates, or use
+        #panel references without the directive import. Use one style per splitter. Nest splitters
+        inside panel templates and give each splitter a unique inputId.
+      </div>
+      <div class="tip">
+        <strong>Sizes.</strong> panelSizes accepts relative weights and supports [(panelSizes)].
+        Defaults to equal panels. minSizes sets percentage minimums; impossible totals above 100 are
+        proportionally reduced. Gutters are excluded from the available panel space.
+      </div>
+      <div class="tip">
+        <strong>Interaction.</strong> layout is horizontal or vertical. disabled locks user
+        resizing. step controls keyboard increments in percentage points; gutterSize sets the
+        divider width in pixels (minimum 4). onResizeStart and onResizeEnd expose sizes and
+        originalEvent. Pointer cancellation ends resizing at the current sizes.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Focusable separators expose orientation, limits and current
+        size. Customize separatorLabels for your workspace. Use arrow keys to resize, Home for the
+        minimum and End for the maximum.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Horizontal</a
+    ><a [routerLink]="[]" fragment="vertical">Vertical</a
+    ><a [routerLink]="[]" fragment="nested">Nested</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
