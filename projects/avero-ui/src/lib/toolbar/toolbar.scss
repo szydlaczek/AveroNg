@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--av-toolbar-gap, 12px);
+  padding: var(--av-toolbar-padding, 16px);
+  border: 1px solid var(--av-toolbar-border, #dfe7e4);
+  border-radius: var(--av-toolbar-radius, 10px);
+  background: var(--av-toolbar-background, white);
+  color: var(--av-toolbar-color, #334155);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.start,
+.center,
+.end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--av-toolbar-gap, 12px);
+  min-width: 0;
+  max-width: 100%;
+}
+.center {
+  margin-inline: auto;
+}
+.end {
+  margin-inline-start: auto;
+}

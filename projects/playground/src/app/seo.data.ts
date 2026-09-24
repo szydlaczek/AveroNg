@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  toolbar: {
+    name: 'Toolbar',
+    description: 'Flexible Angular toolbars with start, center and end templates, custom actions and responsive layouts.',
+  },
   tabs: {
     name: 'Tabs',
     description: 'Accessible tabs with controlled selection, scrolling and lazy content for Angular.',

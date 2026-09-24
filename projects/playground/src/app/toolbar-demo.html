@@ -1,0 +1,168 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Toolbar</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Toolbar</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Bring useful actions together in a flexible, focused workspace.</p>
+      <div class="tags">
+        <span>Start · Center · End</span><span>Custom content</span><span>Responsive layout</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Group actions, search and status in three sections. Create a project or filter the list
+        below.
+      </p>
+      <div class="toolbar-preview">
+        <av-toolbar aria-label="Project actions">
+          <ng-template avToolbarStart
+            ><button avButton avSize="sm" (click)="create()">
+              <span aria-hidden="true">＋</span> New
+            </button></ng-template
+          >
+          <ng-template avToolbarCenter
+            ><input
+              avInput
+              class="search"
+              type="search"
+              aria-label="Search projects"
+              placeholder="Search projects…"
+              [value]="query()"
+              (input)="query.set($any($event.target).value)"
+          /></ng-template>
+          <ng-template avToolbarEnd
+            ><button
+              avButton
+              variant="secondary"
+              avSize="sm"
+              (click)="status.set('Workspace saved for this demo.')"
+            >
+              Save
+            </button></ng-template
+          >
+        </av-toolbar>
+        <ul class="file-list">
+          @for (file of filtered(); track file) {
+            <li>
+              <span class="file-icon" aria-hidden="true">▤</span><span>{{ file }}</span
+              ><span class="file-type">Project</span>
+            </li>
+          } @empty {
+            <li class="empty">No projects match your search.</li>
+          }
+        </ul>
+      </div>
+      <p class="event-status" role="status">{{ status() }}</p>
+    </section>
+    <section id="custom">
+      <h2>Custom</h2>
+      <p>
+        Combine a project identity with compact actions, and customize the shape with CSS tokens.
+      </p>
+      <div class="toolbar-preview custom-preview">
+        <av-toolbar class="rounded-toolbar" aria-label="Design workspace">
+          <ng-template #start
+            ><span class="workspace-icon" aria-hidden="true">a</span
+            ><span class="workspace-name">Design workspace</span></ng-template
+          >
+          <ng-template #end
+            ><button
+              avButton
+              avSize="sm"
+              [variant]="saved() ? 'secondary' : 'primary'"
+              [attr.aria-pressed]="saved()"
+              (click)="saved.set(!saved())"
+            >
+              {{ saved() ? 'Saved' : 'Save project' }}</button
+            ><span class="avatar" role="img" aria-label="Alex Morgan">AM</span></ng-template
+          >
+        </av-toolbar>
+        <div class="workspace-card">
+          <span class="eyebrow">YOUR NEXT CHAPTER</span>
+          <h3>Make space for great work.</h3>
+          <p>A few thoughtful actions, right where you need them.</p>
+        </div>
+      </div>
+    </section>
+    <section id="content">
+      <h2>Projected content</h2>
+      <p>Place controls directly inside the toolbar when named sections are unnecessary.</p>
+      <div class="toolbar-preview">
+        <av-toolbar class="format-toolbar" aria-label="Text formatting">
+          <button
+            avButton
+            variant="ghost"
+            avSize="sm"
+            aria-label="Bold"
+            [attr.aria-pressed]="bold()"
+            (click)="bold.set(!bold())"
+          >
+            <strong>B</strong>
+          </button>
+          <button
+            avButton
+            variant="ghost"
+            avSize="sm"
+            aria-label="Italic"
+            [attr.aria-pressed]="italic()"
+            (click)="italic.set(!italic())"
+          >
+            <em>I</em>
+          </button>
+          <button
+            avButton
+            variant="secondary"
+            avSize="sm"
+            [disabled]="!bold() && !italic()"
+            (click)="bold.set(false); italic.set(false)"
+          >
+            Reset
+          </button>
+        </av-toolbar>
+        <p class="text-preview" [class.bold]="bold()" [class.italic]="italic()">
+          Good ideas deserve a little emphasis.
+        </p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvToolbar and the AvToolbarStart, AvToolbarCenter and AvToolbarEnd template
+        directives from avero-ui.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Templates.</strong> Use direct child templates with avToolbarStart, avToolbarCenter
+        and avToolbarEnd, or the shorthand references #start, #center and #end. If both are supplied
+        for a section, the directive takes precedence. Plain content is also supported.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> The root has role="toolbar". Set aria-label or
+        aria-labelledby to identify it. Controls retain their normal Tab order and keyboard
+        behavior. Give icon-only buttons accessible names and toggle buttons aria-pressed.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Sections wrap on smaller screens. Customize
+        --av-toolbar-background, --av-toolbar-color, --av-toolbar-border, --av-toolbar-radius,
+        --av-toolbar-padding and --av-toolbar-gap on the host.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="custom">Custom</a
+    ><a [routerLink]="[]" fragment="content">Projected content</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

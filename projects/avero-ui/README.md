@@ -1,5 +1,27 @@
 # AveroUi
 
+## Toolbar
+
+Import `AvToolbar`, `AvToolbarStart`, `AvToolbarCenter` and `AvToolbarEnd` from `avero-ui`.
+
+```html
+<av-toolbar aria-label="Project actions">
+  <ng-template avToolbarStart><button avButton>New</button></ng-template>
+  <ng-template avToolbarCenter><input avInput aria-label="Search projects" /></ng-template>
+  <ng-template avToolbarEnd><button avButton>Save</button></ng-template>
+</av-toolbar>
+```
+
+Direct child `ng-template #start`, `#center` and `#end` references are also supported
+without the slot directive imports. A slot directive takes precedence over its
+named reference. Plain projected content works without templates.
+
+The root uses `role="toolbar"`; provide `aria-label` or `aria-labelledby`.
+Controls keep their native keyboard behavior and normal Tab order. Sections wrap
+when space is limited. Customize with `--av-toolbar-background`, `--av-toolbar-color`,
+`--av-toolbar-border`, `--av-toolbar-radius`, `--av-toolbar-padding` and
+`--av-toolbar-gap`. Working examples are available at `/toolbar`.
+
 ## Tabs
 
 Import `AvTabs`, `AvTabList`, `AvTab`, `AvTabPanels` and `AvTabPanel` from `avero-ui`.

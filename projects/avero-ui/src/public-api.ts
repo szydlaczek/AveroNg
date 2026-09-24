@@ -28,3 +28,4 @@ export * from './lib/card/card';
 export * from './lib/divider/divider';
 export * from './lib/stepper/stepper';
 export * from './lib/tabs/tabs';
+export * from './lib/toolbar/toolbar';

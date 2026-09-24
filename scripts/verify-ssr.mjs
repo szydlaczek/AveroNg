@@ -27,7 +27,8 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 25);
+  assert.equal(paths.length, 26);
+  assert.ok(paths.includes('/toolbar'));
   assert.ok(paths.includes('/tabs'));
   await Promise.all(
     paths.map(async (path) => {

@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'toolbar', loadComponent: () => import('./toolbar-demo').then((module) => module.ToolbarDemo) },
   { path: 'tabs', loadComponent: () => import('./tabs-demo').then((module) => module.TabsDemo) },
   {
     path: 'stepper',
