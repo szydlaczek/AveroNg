@@ -1,5 +1,43 @@
 # AveroUi
 
+## Tabs
+
+Import `AvTabs`, `AvTabList`, `AvTab`, `AvTabPanels` and `AvTabPanel` from `avero-ui`.
+
+```html
+<av-tabs inputId="project" [(value)]="active">
+  <av-tab-list ariaLabel="Project">
+    <av-tab value="overview">Overview</av-tab>
+    <av-tab value="draft">Draft</av-tab>
+  </av-tab-list>
+  <av-tab-panels>
+    <av-tab-panel value="overview">Project overview</av-tab-panel>
+    <av-tab-panel value="draft" lazy>
+      <ng-template #content><input aria-label="Draft" /></ng-template>
+    </av-tab-panel>
+  </av-tab-panels>
+</av-tabs>
+```
+
+Provide a unique `inputId`, an initial `value`, and matching unique string or number
+values for tabs and panels. `[(value)]` supports controlled selection;
+`activate(value)` selects an existing enabled tab. `disabled` on a tab or container
+blocks user interaction, while external value changes remain supported.
+
+`scrollable` adds horizontal scrolling and navigation buttons. `AvTabList` accepts
+`ariaLabel`, `previousLabel` and `nextLabel` for accessible, localizable labels.
+Left/Right, Home and End move focus, skipping disabled tabs. Enter/Space select;
+`selectOnFocus` also selects on focus. Custom headers should be presentational.
+
+`lazy` on the container or panel delays `ng-template #content` until first
+activation and preserves its state when hidden. Plain projected content is eager.
+No initial value (or a removed selected tab) leaves all panels hidden and the
+first enabled tab keyboard reachable; selection remains application controlled.
+
+Theme tokens: `--av-tabs-accent`, `--av-tabs-color`, `--av-tabs-muted`,
+`--av-tabs-border`, `--av-tabs-background`, `--av-tabs-hover`,
+`--av-tabs-panel-padding`. See `/tabs` in the playground.
+
 ## Stepper
 
 Import `AvStepper`, `AvStepList`, `AvStep`, `AvStepPanels`, `AvStepPanel` from

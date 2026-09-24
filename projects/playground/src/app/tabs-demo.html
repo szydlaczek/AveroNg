@@ -1,0 +1,132 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Panel <span>/</span> <strong>Tabs</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Tabs</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Organize related content into focused views, one tab at a time.</p>
+      <div class="tags">
+        <span>Controlled state</span><span>Lazy content</span><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic and controlled</h2>
+      <p>Use custom headers and dynamic panels. The buttons below also control the active tab.</p>
+      <div class="tabs-preview">
+        <av-tabs inputId="workspace-demo" [(value)]="active">
+          <av-tab-list ariaLabel="Project workspace">
+            @for (section of sections; track section.value) {
+              <av-tab [value]="section.value"
+                ><span aria-hidden="true">{{ section.icon }}</span
+                >{{ section.title }}</av-tab
+              >
+            }
+            <av-tab value="archive" disabled>Archive <span class="soon">Soon</span></av-tab>
+          </av-tab-list>
+          <av-tab-panels>
+            @for (section of sections; track section.value) {
+              <av-tab-panel [value]="section.value">
+                <div class="tab-content">
+                  <span class="eyebrow">YOUR WORKSPACE</span>
+                  <h3>{{ section.heading }}</h3>
+                  <p>{{ section.text }}</p>
+                </div>
+              </av-tab-panel>
+            }
+            <av-tab-panel value="archive">Archived projects will appear here.</av-tab-panel>
+          </av-tab-panels>
+        </av-tabs>
+      </div>
+      <div class="actions">
+        @for (section of sections; track section.value) {
+          <button
+            avButton
+            [variant]="active() === section.value ? 'primary' : 'secondary'"
+            (click)="active.set(section.value)"
+          >
+            {{ section.title }}
+          </button>
+        }
+      </div>
+      <p class="event-status" role="status">Active tab: {{ active() }}</p>
+    </section>
+    <section id="scrollable">
+      <h2>Scrollable</h2>
+      <p>Keep a long list in one row. Use the arrows, touch scrolling or keyboard navigation.</p>
+      <div class="tabs-preview">
+        <av-tabs inputId="months-demo" [value]="0" scrollable selectOnFocus>
+          <av-tab-list ariaLabel="Monthly reports">
+            @for (month of months; track month; let i = $index) {
+              <av-tab [value]="i">{{ month }}</av-tab>
+            }
+          </av-tab-list>
+          <av-tab-panels>
+            @for (month of months; track month; let i = $index) {
+              <av-tab-panel [value]="i"
+                ><h3>{{ month }} report</h3>
+                <p>Review your team's progress and plan the next milestone.</p></av-tab-panel
+              >
+            }
+          </av-tab-panels>
+        </av-tabs>
+      </div>
+    </section>
+    <section id="lazy">
+      <h2>Lazy content</h2>
+      <p>Open Draft to create the editor. Your text stays intact when switching tabs.</p>
+      <div class="tabs-preview">
+        <av-tabs inputId="lazy-demo" value="intro" lazy>
+          <av-tab-list ariaLabel="Draft editor"
+            ><av-tab value="intro">Introduction</av-tab
+            ><av-tab value="draft">Draft</av-tab></av-tab-list
+          >
+          <av-tab-panels>
+            <av-tab-panel value="intro"
+              ><p>Keep expensive content deferred until it is needed.</p></av-tab-panel
+            >
+            <av-tab-panel value="draft"
+              ><ng-template #content
+                ><label for="tab-draft">Project name</label
+                ><input avInput id="tab-draft" placeholder="Your next great idea" /></ng-template
+            ></av-tab-panel>
+          </av-tab-panels>
+        </av-tabs>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>Import AvTabs, AvTabList, AvTab, AvTabPanels and AvTabPanel from avero-ui.</p>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>State.</strong> Provide a unique inputId and an initial value. Match each tab and
+        panel with a unique string or number. Bind [(value)] to synchronize selection. External
+        changes remain possible when disabled.
+      </div>
+      <div class="tip">
+        <strong>Options.</strong> scrollable adds navigation buttons. disabled on AvTab or AvTabs
+        blocks interaction. lazy on AvTabs or AvTabPanel defers an ng-template #content until first
+        activation and preserves it afterward. Plain projected content is created immediately.
+      </div>
+      <div class="tip">
+        <strong>Keyboard.</strong> Left/Right wrap between enabled tabs; Home/End move to the
+        first/last. Enter/Space activate. selectOnFocus also activates while moving focus. Give
+        AvTabList an ariaLabel and keep header content presentational.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic and controlled</a
+    ><a [routerLink]="[]" fragment="scrollable">Scrollable</a
+    ><a [routerLink]="[]" fragment="lazy">Lazy content</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

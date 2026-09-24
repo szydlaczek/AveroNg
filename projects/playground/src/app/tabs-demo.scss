@@ -1,0 +1,50 @@
+.tabs-preview {
+  min-width: 0;
+  border: 1px solid #e2e9e6;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+.tab-content {
+  min-height: 180px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #f7faf8;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #16866b;
+}
+h3 {
+  margin: 12px 0 8px;
+  font-size: 18px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.event-status {
+  font-size: 13px;
+  color: #16866b;
+}
+.soon {
+  padding: 2px 6px;
+  background: #edf3f0;
+  border-radius: 4px;
+  font-size: 10px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .tab-content {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  min-width: 0;
+  border-bottom: 1px solid var(--av-tabs-border, #dfe7e4);
+  background: var(--av-tabs-background, white);
+}
+.list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+:host(.scrollable) .list {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.scroll {
+  flex: 0 0 36px;
+  border: 0;
+  background: transparent;
+  color: var(--av-tabs-color, #334155);
+  font: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.scroll:hover:not(:disabled) {
+  background: var(--av-tabs-hover, #f1f8f5);
+}
+.scroll:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.scroll:focus-visible {
+  outline: 2px solid var(--av-tabs-accent, #16866b);
+  outline-offset: -3px;
+}

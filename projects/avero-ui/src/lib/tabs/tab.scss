@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--av-tabs-muted, #64748b);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--av-tabs-hover, #f1f8f5);
+  color: var(--av-tabs-color, #334155);
+}
+button[aria-selected='true'] {
+  border-bottom-color: var(--av-tabs-accent, #16866b);
+  color: var(--av-tabs-accent, #16866b);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button:focus-visible {
+  outline: 2px solid var(--av-tabs-accent, #16866b);
+  outline-offset: -4px;
+  border-radius: 4px;
+}
