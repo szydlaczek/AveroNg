@@ -35,3 +35,4 @@ export * from './lib/scroll-panel/scroll-panel';
 export * from './lib/confirm-dialog/confirm-dialog';
 export * from './lib/confirm-dialog/confirmation-service';
 export * from './lib/confirm-popup/confirm-popup';
+export * from './lib/dialog/dialog';

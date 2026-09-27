@@ -1,0 +1,310 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>Dialog</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Dialog</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A focused space for the next step. Bring forms, details and useful actions into view.</p>
+      <div class="tags">
+        <span>Modal & non-modal</span><span>Responsive sizing</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Control visibility with a two-way binding. Use a modal dialog when a task needs the user's
+        full attention.
+      </p>
+      <div class="example-card profile-preview">
+        <span class="avatar" aria-hidden="true">AM</span>
+        <div class="profile-info">
+          <h3>{{ name() }}</h3>
+          <p>{{ email() }}</p>
+          <span class="eyebrow">DESIGN WORKSPACE</span>
+        </div>
+        <button
+          avButton
+          (click)="openProfile()"
+          aria-controls="profile-dialog"
+          [attr.aria-expanded]="basic()"
+        >
+          Edit profile
+        </button>
+      </div>
+      <av-dialog inputId="profile-dialog" header="Edit profile" [(visible)]="basic" [modal]="true">
+        <p class="dialog-intro">A few details to make this workspace yours.</p>
+        <form id="profile-form" #profileForm="ngForm" (ngSubmit)="saveProfile()">
+          <label class="field" for="profile-name"
+            >Name<input
+              avInput
+              id="profile-name"
+              name="name"
+              [(ngModel)]="draftName"
+              required
+              data-default-focus
+              autocomplete="name"
+          /></label>
+          <label class="field" for="profile-email"
+            >Email<input
+              avInput
+              id="profile-email"
+              name="email"
+              type="email"
+              [(ngModel)]="draftEmail"
+              required
+              email
+              autocomplete="email"
+          /></label>
+        </form>
+        <ng-template #footer let-close="close"
+          ><button avButton variant="secondary" (click)="close()">Cancel</button
+          ><button
+            avButton
+            type="submit"
+            form="profile-form"
+            [disabled]="profileForm.invalid || !draftName().trim()"
+          >
+            Save changes
+          </button></ng-template
+        >
+      </av-dialog>
+      <p class="event-status" role="status">{{ status() }}</p>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>Use header and footer templates to add identity and actions around your content.</p>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="custom.set(true)">
+          Open workspace details
+        </button>
+      </div>
+      <av-dialog
+        inputId="custom-dialog"
+        header="Design workspace"
+        [(visible)]="custom"
+        [modal]="true"
+      >
+        <ng-template #header
+          ><div class="custom-heading">
+            <span class="workspace-mark" aria-hidden="true">a</span
+            ><strong>Design workspace</strong>
+          </div></ng-template
+        >
+        <span class="eyebrow">A PLACE FOR GREAT IDEAS</span>
+        <h3>Better work starts together.</h3>
+        <p>Keep your sketches, notes and next steps in one thoughtful space.</p>
+        <div class="workspace-stats">
+          <span><strong>12</strong> projects</span><span><strong>4</strong> collaborators</span>
+        </div>
+        <ng-template #footer let-close="close"
+          ><span class="footer-note">All changes saved</span
+          ><button avButton (click)="close()">Done</button></ng-template
+        >
+      </av-dialog>
+    </section>
+    <section id="position">
+      <h2>Position</h2>
+      <p>Place dialogs in the center, along an edge or in a corner.</p>
+      <div class="example-card compact-preview">
+        <div class="position-grid">
+          @for (item of positions; track item) {
+            <button avButton variant="secondary" avSize="sm" (click)="showPosition(item)">
+              {{ item }}
+            </button>
+          }
+        </div>
+      </div>
+      <av-dialog
+        inputId="position-dialog"
+        header="Right where you need it"
+        [(visible)]="positioned"
+        [position]="position()"
+        [modal]="true"
+        [dismissableMask]="true"
+        ><p>
+          Current position: <strong>{{ position() }}</strong
+          >. Click outside or press Escape to close.
+        </p>
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Got it</button></ng-template
+        ></av-dialog
+      >
+    </section>
+    <section id="maximizable">
+      <h2>Maximizable</h2>
+      <p>
+        Give content more room with a full-screen view. Restore the original size with the same
+        control.
+      </p>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="expanded.set(true)">
+          Open project brief
+        </button>
+      </div>
+      <av-dialog
+        inputId="max-dialog"
+        header="Project brief"
+        [(visible)]="expanded"
+        [modal]="true"
+        [maximizable]="true"
+        width="720px"
+        [breakpoints]="{ '960px': '80vw', '640px': '92vw' }"
+        ><div class="brief-banner">
+          <span class="eyebrow">THE NEXT CHAPTER</span>
+          <h3>Make space for what matters.</h3>
+          <p>
+            A simple, welcoming workspace that helps people turn a good idea into something real.
+          </p>
+        </div>
+        <h3>Our direction</h3>
+        <p>
+          Focus on clear decisions, useful defaults and the small details that make everyday work
+          feel easier.
+        </p>
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Close brief</button></ng-template
+        ></av-dialog
+      >
+    </section>
+    <section id="long-content">
+      <h2>Long content</h2>
+      <p>
+        The content area scrolls within the available height, keeping the header and footer
+        accessible.
+      </p>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="long.set(true)">Read workspace guide</button>
+      </div>
+      <av-dialog
+        inputId="long-dialog"
+        header="A guide to thoughtful work"
+        [(visible)]="long"
+        [modal]="true"
+        width="640px"
+      >
+        @for (chapter of chapters; track chapter[0]) {
+          <div class="chapter">
+            <h3>{{ $index + 1 }}. {{ chapter[0] }}</h3>
+            <p>{{ chapter[1] }}</p>
+            <p>
+              Give this step enough time, write down what you learn and return to it as the project
+              grows. The best process is one your team can understand and use.
+            </p>
+          </div>
+        }
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Finished reading</button></ng-template
+        ></av-dialog
+      >
+    </section>
+    <section id="non-modal">
+      <h2>Without modal</h2>
+      <p>
+        Keep the page available while a small companion window stays open. Try the page action while
+        the notes window is visible.
+      </p>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="nonmodal.set(true)">Open notes</button
+        ><button
+          avButton
+          variant="ghost"
+          (click)="status.set('The page remains interactive while notes are open.')"
+        >
+          Try a page action
+        </button>
+      </div>
+      <av-dialog
+        inputId="notes-dialog"
+        header="Quick notes"
+        [(visible)]="nonmodal"
+        position="bottomright"
+        width="360px"
+        ><label class="field" for="quick-note"
+          >Your next idea<input avInput id="quick-note" [(ngModel)]="notes" data-default-focus
+        /></label>
+        <p>Notes stay here when you close and reopen this window.</p>
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Done</button></ng-template
+        ></av-dialog
+      >
+    </section>
+    <section id="headless">
+      <h2>Headless</h2>
+      <p>Replace the entire dialog with your own layout and use the supplied close callback.</p>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="welcomeVisible.set(true)">
+          Open welcome dialog
+        </button>
+      </div>
+      <av-dialog
+        inputId="welcome-dialog"
+        header="Welcome to your workspace"
+        [(visible)]="welcomeVisible"
+        [modal]="true"
+        ><ng-template #headless let-close="close"
+          ><div class="welcome">
+            <span class="welcome-mark" aria-hidden="true">a</span
+            ><span class="eyebrow">YOUR NEXT CHAPTER</span>
+            <h2>Good ideas start here.</h2>
+            <p>Your workspace is ready. Bring your curiosity, make a little room and begin.</p>
+            <button avButton data-default-focus (click)="close(); status.set('Welcome aboard!')">
+              Let's get started
+            </button>
+          </div></ng-template
+        ></av-dialog
+      >
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>Import AvDialog and control its visible model. No service is required.</p>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Inputs and models.</strong> visible and maximized support two-way binding. Configure
+        header, ariaLabel, inputId, modal (false by default), closable, closeOnEscape,
+        dismissableMask, maximizable, position, width and breakpoints. Breakpoint keys are maximum
+        viewport widths in px; the narrowest matching range wins.
+      </div>
+      <div class="tip">
+        <strong>Templates and events.</strong> Direct child #header, #footer and #headless templates
+        customize the layout. Footer and headless templates receive close. onShow and onHide report
+        visibility changes; onMaximize reports the new state. Content stays mounted when hidden,
+        preserving form state.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Modal dialogs keep focus inside and make the page inert.
+        Escape closes when enabled and focus returns to the opener. Non-modal dialogs leave the page
+        interactive. Set header or ariaLabel to name a custom or headless dialog. Use autofocus or
+        data-default-focus for the initial control, and aria-controls plus aria-expanded on your
+        trigger.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Use width and breakpoints for responsive sizing. Customize
+        --av-dialog-background, --av-dialog-color, --av-dialog-border, --av-dialog-radius,
+        --av-dialog-padding and --av-dialog-mask.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="position">Position</a
+    ><a [routerLink]="[]" fragment="maximizable">Maximizable</a
+    ><a [routerLink]="[]" fragment="long-content">Long content</a
+    ><a [routerLink]="[]" fragment="non-modal">Without modal</a
+    ><a [routerLink]="[]" fragment="headless">Headless</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

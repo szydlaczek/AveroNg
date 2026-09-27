@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  dialog: {
+    name: 'Dialog',
+    description: 'Accessible Angular dialogs with modal and non-modal modes, responsive sizing, maximization and custom content templates.',
+  },
   'confirm-popup': {
     name: 'ConfirmPopup',
     description: 'Accessible Angular confirmation popups anchored to a trigger, with custom content, headless templates and keyboard support.',
