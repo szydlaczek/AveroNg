@@ -1,0 +1,148 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>ConfirmPopup</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ConfirmPopup</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A small pause, right where you need it. Confirm an action beside the control that started
+        it.
+      </p>
+      <div class="tags">
+        <span>Anchored overlay</span><span>Shared service</span><span>Custom templates</span>
+      </div>
+    </header>
+    <av-confirm-popup inputId="basic-popup" />
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Pass the clicked button as the target. The popup follows its position and flips above it
+        when space below is limited.
+      </p>
+      <div class="example-card workspace-preview">
+        <div class="workspace-heading">
+          <span class="project-mark" aria-hidden="true">a</span>
+          <div>
+            <h3>Design workspace</h3>
+            <p>All your ideas, in one place.</p>
+          </div>
+          <span class="draft-tag">Draft</span>
+        </div>
+        <div class="workspace-body">
+          <span class="eyebrow">READY FOR THE NEXT STEP</span>
+          <h3>Good work deserves a second look.</h3>
+          <p>Save your progress or clear the canvas for something new.</p>
+        </div>
+        <div class="actions">
+          <button avButton (click)="confirm($event)">Save changes</button
+          ><button avButton variant="danger" (click)="confirm($event, 'delete')">
+            Delete project
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>Replace the content with your own layout and keep the standard confirmation actions.</p>
+      <av-confirm-popup key="template" inputId="content-popup">
+        <ng-template #content let-confirmation>
+          <div class="custom-content">
+            <span class="project-mark" aria-hidden="true">✓</span>
+            <h3>Keep your ideas safe.</h3>
+            <p>{{ confirmation.message }}</p>
+            <span class="eyebrow">DESIGN WORKSPACE</span>
+          </div>
+        </ng-template>
+      </av-confirm-popup>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="confirm($event, 'template')">
+          Save with custom content
+        </button>
+      </div>
+    </section>
+    <section id="headless">
+      <h2>Headless</h2>
+      <p>Customize the entire popup, including its actions, with a headless template.</p>
+      <av-confirm-popup key="headless" inputId="headless-popup">
+        <ng-template #headless let-confirmation let-onAccept="onAccept" let-onReject="onReject">
+          <div class="headless-content">
+            <span class="eyebrow">ONE QUICK CHECK</span>
+            <h3>Ready to save?</h3>
+            <p>{{ confirmation.message }}</p>
+            <div class="actions">
+              <button
+                avButton
+                variant="secondary"
+                avSize="sm"
+                data-default-focus
+                (click)="onReject()"
+              >
+                Not yet</button
+              ><button avButton avSize="sm" (click)="onAccept()">Yes, save it</button>
+            </div>
+          </div>
+        </ng-template>
+      </av-confirm-popup>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="confirm($event, 'headless')">
+          Open headless popup
+        </button>
+      </div>
+    </section>
+    <p class="event-status" role="status" aria-live="polite">{{ status() }}</p>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvConfirmPopup and provide AvConfirmationService on the page. Every popup request
+        needs a connected target element. Use a distinct key for each popup or dialog sharing the
+        same service.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Templates</div>
+        <pre><code>{{ templateSnippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Options.</strong> Requests support target, key, header (accessible name), message,
+        icon (text), acceptLabel, rejectLabel, severity, accept and reject. Inputs include key,
+        inputId, acceptLabel, rejectLabel, closeOnEscape and dismissable. Both dismissal options
+        default to true. Placement is automatic.
+      </div>
+      <div class="tip">
+        <strong>Events.</strong> onHide emits accept, reject, dismiss or close. The reject callback
+        distinguishes cancellation from dismissal. service.close(key) closes without invoking an
+        action callback. Public accept() and reject() methods are also available for custom actions.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> The native alert dialog keeps keyboard focus inside while
+        open. Cancel receives initial focus; Escape or a click outside dismisses the popup and
+        returns focus to its trigger. For headless content, use autofocus or data-default-focus to
+        choose the initial control. The trigger receives aria-expanded and aria-controls while open.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Customize --av-confirm-popup-width, --av-confirm-popup-padding,
+        --av-confirm-popup-radius, --av-confirm-popup-background, --av-confirm-popup-color and
+        --av-confirm-popup-border.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="headless">Headless</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

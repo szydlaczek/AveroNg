@@ -1,0 +1,46 @@
+:host {
+  display: contents;
+}
+dialog {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--av-confirm-popup-width, 320px);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: var(--av-confirm-popup-padding, 18px);
+  border: 1px solid var(--av-confirm-popup-border, #dfe7e4);
+  border-radius: var(--av-confirm-popup-radius, 12px);
+  background: var(--av-confirm-popup-background, white);
+  color: var(--av-confirm-popup-color, #334155);
+  box-shadow: 0 8px 32px #102f2926;
+  font: inherit;
+  &::backdrop {
+    background: transparent;
+  }
+}
+.content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 0;
+}
+.icon {
+  color: #0f766e;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}

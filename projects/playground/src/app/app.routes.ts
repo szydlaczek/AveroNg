@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'confirm-popup', loadComponent: () => import('./confirm-popup-demo').then((module) => module.ConfirmPopupDemo) },
   { path: 'confirm-dialog', loadComponent: () => import('./confirm-dialog-demo').then((module) => module.ConfirmDialogDemo) },
   { path: 'scroll-panel', loadComponent: () => import('./scroll-panel-demo').then((module) => module.ScrollPanelDemo) },
   { path: 'fieldset', loadComponent: () => import('./fieldset-demo').then((module) => module.FieldsetDemo) },
