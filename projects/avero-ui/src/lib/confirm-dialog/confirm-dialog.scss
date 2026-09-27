@@ -1,0 +1,86 @@
+:host {
+  display: contents;
+}
+dialog {
+  box-sizing: border-box;
+  width: var(--av-confirm-dialog-width, 440px);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: var(--av-confirm-dialog-padding, 24px);
+  border: 1px solid var(--av-confirm-dialog-border, #dfe7e4);
+  border-radius: var(--av-confirm-dialog-radius, 16px);
+  background: var(--av-confirm-dialog-background, #fff);
+  color: var(--av-confirm-dialog-color, #334155);
+  box-shadow: 0 24px 80px #102f2933;
+  font: inherit;
+  &::backdrop {
+    background: var(--av-confirm-dialog-mask, #132c2866);
+  }
+  &[data-position='left'] {
+    margin-left: 16px;
+  }
+  &[data-position='right'] {
+    margin-right: 16px;
+  }
+  &[data-position='top'] {
+    margin-top: 16px;
+  }
+  &[data-position='bottom'] {
+    margin-bottom: 16px;
+  }
+  &[data-position='topleft'] {
+    margin: 16px auto auto 16px;
+  }
+  &[data-position='topright'] {
+    margin: 16px 16px auto auto;
+  }
+  &[data-position='bottomleft'] {
+    margin: auto auto 16px 16px;
+  }
+  &[data-position='bottomright'] {
+    margin: auto 16px 16px auto;
+  }
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+}
+.close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 24px;
+}
+.message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0 28px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 0;
+}
+.icon {
+  flex-shrink: 0;
+  font-size: 28px;
+  color: #18866b;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}

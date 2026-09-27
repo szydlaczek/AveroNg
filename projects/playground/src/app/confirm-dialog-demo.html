@@ -1,0 +1,153 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>ConfirmDialog</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ConfirmDialog</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A moment to make sure. Ask for confirmation before taking an important action.</p>
+      <div class="tags">
+        <span>Service driven</span><span>Custom templates</span><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <av-confirm-dialog inputId="basic-confirmation" />
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Use one dialog for multiple actions. Each request supplies its own message, labels and
+        callbacks.
+      </p>
+      <div class="example-card action-preview">
+        <div class="project-mark" aria-hidden="true">a</div>
+        <h3>Design workspace</h3>
+        <p>Your next great idea, ready for its next step.</p>
+        <div class="actions">
+          <button avButton (click)="confirm($event)">Save changes</button>
+          <button avButton variant="danger" (click)="confirm($event, 'delete')">
+            Delete project
+          </button>
+        </div>
+      </div>
+      <p class="event-status" role="status" aria-live="polite">{{ status() }}</p>
+    </section>
+    <section id="position">
+      <h2>Position</h2>
+      <p>Open a confirmation in the center, along an edge or in a corner of the viewport.</p>
+      <div class="example-card position-preview">
+        <div class="position-grid">
+          @for (position of positions; track position) {
+            <button
+              avButton
+              variant="secondary"
+              avSize="sm"
+              (click)="confirm($event, 'save', position)"
+            >
+              {{ position }}
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>Customize the message while keeping the standard header and actions.</p>
+      <av-confirm-dialog key="template" inputId="template-confirmation">
+        <ng-template #message let-confirmation>
+          <div class="custom-message">
+            <span class="confirmation-mark" aria-hidden="true">✓</span>
+            <h3>Ready when you are.</h3>
+            <p>{{ confirmation.message }}</p>
+            <span class="workspace-label">DESIGN WORKSPACE · JUST NOW</span>
+          </div>
+        </ng-template>
+      </av-confirm-dialog>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="confirm($event, 'template')">
+          Save with a custom message
+        </button>
+      </div>
+    </section>
+    <section id="headless">
+      <h2>Headless</h2>
+      <p>
+        Design the entire content with a headless template. Use the provided callbacks for your
+        actions.
+      </p>
+      <av-confirm-dialog key="headless" inputId="headless-confirmation">
+        <ng-template #headless let-confirmation let-onAccept="onAccept" let-onReject="onReject">
+          <div class="custom-message headless-content">
+            <span class="confirmation-mark" aria-hidden="true">↗</span>
+            <span class="workspace-label">ONE LAST THING</span>
+            <h2>{{ confirmation.header }}</h2>
+            <p>{{ confirmation.message }}</p>
+            <div class="actions">
+              <button avButton variant="secondary" data-default-focus (click)="onReject()">
+                Not yet
+              </button>
+              <button avButton (click)="onAccept()">Yes, save it</button>
+            </div>
+          </div>
+        </ng-template>
+      </av-confirm-dialog>
+      <div class="example-card compact-preview">
+        <button avButton variant="secondary" (click)="confirm($event, 'headless')">
+          Open headless dialog
+        </button>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <p>
+        Import AvConfirmDialog and provide AvConfirmationService on your page. Call confirm() to
+        open the dialog; use matching keys when a page contains several dialogs.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Templates</div>
+        <pre><code>{{ templateSnippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Options.</strong> Requests support header, message, icon (text), position,
+        acceptLabel, rejectLabel, severity, target, accept and reject. Inputs include key, inputId,
+        header, position, acceptLabel, rejectLabel, closable, closeOnEscape and dismissableMask
+        (false by default). onHide emits accept, reject, dismiss or close. service.close(key) closes
+        without invoking action callbacks.
+      </div>
+      <div class="tip">
+        <strong>Templates.</strong> Direct child #header, #message, #footer and #headless templates
+        receive the confirmation as their implicit value. Footer and headless templates also receive
+        onAccept and onReject callbacks.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> A native modal dialog keeps keyboard focus inside and makes
+        the background inert. Cancel receives initial focus; Escape dismisses and focus returns to
+        the trigger. Headless templates can use data-default-focus on their preferred control.
+        Supply a descriptive header and a unique inputId for each dialog.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Customize --av-confirm-dialog-width, --av-confirm-dialog-padding,
+        --av-confirm-dialog-radius, --av-confirm-dialog-background, --av-confirm-dialog-color,
+        --av-confirm-dialog-border and --av-confirm-dialog-mask.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a>
+    <a [routerLink]="[]" fragment="position">Position</a>
+    <a [routerLink]="[]" fragment="template">Template</a>
+    <a [routerLink]="[]" fragment="headless">Headless</a>
+    <a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

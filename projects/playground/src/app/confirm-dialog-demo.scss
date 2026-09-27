@@ -1,0 +1,74 @@
+.action-preview {
+  padding: 40px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #f5faf7, #fff);
+}
+.project-mark,
+.confirmation-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #e0f2e9;
+  color: #0f766e;
+  font-size: 30px;
+}
+h3 {
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.event-status {
+  min-height: 24px;
+  color: #0f766e;
+  font-size: 13px;
+}
+.position-preview,
+.compact-preview {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+.position-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 100%;
+}
+.position-grid button {
+  padding: 0 10px;
+}
+.custom-message {
+  text-align: center;
+  width: 100%;
+}
+.custom-message p {
+  margin: 12px 0 20px;
+}
+.workspace-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #73857f;
+}
+.headless-content {
+  padding: 12px 0;
+}
+.headless-content .workspace-label {
+  margin-top: 24px;
+}
+.headless-content h2 {
+  margin: 12px 0;
+}
+#usage .example-card + .example-card {
+  margin-top: 16px;
+}

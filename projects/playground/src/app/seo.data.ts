@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'confirm-dialog': {
+    name: 'ConfirmDialog',
+    description: 'Accessible Angular confirmation dialogs with a shared service, custom templates and flexible overlay positions.',
+  },
   'scroll-panel': {
     name: 'ScrollPanel',
     description: 'Custom Angular scroll panels with accessible scrollbars, dynamic content and horizontal and vertical scrolling.',
