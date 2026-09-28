@@ -1,0 +1,211 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>Popover</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Popover</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Useful details, close at hand. Add a small panel of content right beside the action that
+        opens it.
+      </p>
+      <div class="tags">
+        <span>Anchored overlay</span><span>Smart positioning</span><span>Custom content</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>
+        Toggle a panel from its trigger. Click outside or press Escape to close, while the rest of
+        the page stays available.
+      </p>
+      <div class="example-card workspace-preview">
+        <div>
+          <span class="eyebrow">DESIGN WORKSPACE</span>
+          <h3>Better work starts together.</h3>
+          <p>A shared place for ideas and thoughtful next steps.</p>
+        </div>
+        <button avButton (click)="team.toggle($event)">View team ↗</button>
+      </div>
+      <av-popover #team ariaLabel="Workspace team" width="360px" [showCloseIcon]="true"
+        ><h3 class="panel-heading">Your team</h3>
+        <p class="muted">A few familiar faces, working together.</p>
+        <div class="members">
+          @for (member of members; track member.name) {
+            <div class="member">
+              <span class="avatar" aria-hidden="true">{{ member.initials }}</span>
+              <div>
+                <strong>{{ member.name }}</strong
+                ><span>{{ member.role }}</span>
+              </div>
+            </div>
+          }
+        </div></av-popover
+      >
+    </section>
+    <section id="selection">
+      <h2>Select data</h2>
+      <p>Choose an item in the panel and return the selection to your page.</p>
+      <div class="example-card actions">
+        <span class="selection-label">PROJECT OWNER</span
+        ><button avButton variant="secondary" (click)="picker.toggle($event)">
+          {{ selected().name }} ⌄
+        </button>
+      </div>
+      <av-popover #picker ariaLabel="Select project owner"
+        ><h3 class="panel-heading">Choose a teammate</h3>
+        <div class="members">
+          @for (member of members; track member.name) {
+            <button
+              type="button"
+              class="member member-option"
+              [attr.aria-pressed]="selected() === member"
+              (click)="
+                selected.set(member);
+                status.set(member.name + ' is now the project owner.');
+                picker.hide()
+              "
+            >
+              <span class="avatar" aria-hidden="true">{{ member.initials }}</span
+              ><span class="member-info"
+                ><strong>{{ member.name }}</strong
+                ><span>{{ member.role }}</span></span
+              >
+            </button>
+          }
+        </div></av-popover
+      >
+      <p role="status" class="event-status">{{ status() }}</p>
+    </section>
+    <section id="table">
+      <h2>One panel, many triggers</h2>
+      <p>
+        Keep a single popover outside the repeated rows. Opening another row moves the panel and
+        updates its content.
+      </p>
+      <div class="example-card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of products; track item.name) {
+              <tr>
+                <td>
+                  <strong>{{ item.name }}</strong
+                  ><span class="category">{{ item.category }}</span>
+                </td>
+                <td>${{ item.price }}</td>
+                <td>
+                  <button
+                    avButton
+                    variant="ghost"
+                    avSize="sm"
+                    [attr.aria-label]="'Details for ' + item.name"
+                    (click)="product.set(item); details.toggle($event)"
+                  >
+                    View ↗
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <av-popover #details ariaLabel="Product details"
+        ><ng-template #content let-close="close"
+          ><div class="product-art" aria-hidden="true">{{ product().symbol }}</div>
+          <span class="eyebrow">{{ product().category }}</span>
+          <h3 class="panel-heading">{{ product().name }}</h3>
+          <p>{{ product().detail }}</p>
+          <div class="panel-actions">
+            <strong>${{ product().price }}</strong
+            ><button avButton avSize="sm" (click)="close()">Done</button>
+          </div></ng-template
+        ></av-popover
+      >
+    </section>
+    <section id="controlled">
+      <h2>Explicit dismissal</h2>
+      <p>
+        Disable outside-click dismissal for content that should stay open until its action is
+        complete. Projected form content keeps its value between openings.
+      </p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="note.toggle($event)">
+          Write a quick note
+        </button>
+      </div>
+      <av-popover #note ariaLabel="Quick note" [dismissable]="false" [showCloseIcon]="true"
+        ><label class="note-field" for="popover-note"
+          >Your next idea<textarea
+            id="popover-note"
+            rows="4"
+            data-default-focus
+            placeholder="Make room for a good idea…"
+          ></textarea>
+        </label>
+        <div class="panel-actions">
+          <span class="muted">Kept in this demo</span
+          ><button avButton avSize="sm" (click)="note.hide()">Done</button>
+        </div></av-popover
+      >
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Content template</div>
+        <pre><code>{{ templateMarkup }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Methods and events.</strong> show(event, target?), toggle(event, target?) and
+        hide(). The optional target overrides event.currentTarget. visible() exposes read-only
+        state; onShow and onHide report visibility changes.
+      </div>
+      <div class="tip">
+        <strong>Inputs.</strong> inputId, ariaLabel, ariaLabelledBy, width (320px), dismissable
+        (true), closeOnEscape (true), focusOnShow (true), showCloseIcon (false), closeAriaLabel.
+        Supply projected content or #content with let-close="close".
+      </div>
+      <div class="tip">
+        <strong>Positioning.</strong> The panel follows scroll and resize, flips above the trigger
+        when needed, and stays within the viewport. Browsers supporting the Popover API render it in
+        the top layer, outside clipping containers.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Provide a descriptive ariaLabel or ariaLabelledBy. The
+        trigger receives aria-expanded, aria-controls and aria-haspopup while open. This non-modal
+        dialog leaves the page interactive and does not trap Tab. Escape or a panel action restores
+        focus to its trigger; outside clicks preserve the user's new focus.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Use --av-popover-background, --av-popover-color,
+        --av-popover-border, --av-popover-radius and --av-popover-padding.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="selection">Select data</a
+    ><a [routerLink]="[]" fragment="table">Table</a
+    ><a [routerLink]="[]" fragment="controlled">Explicit dismissal</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  popover: {
+    name: 'Popover',
+    description: 'Anchored Angular popovers with custom content, automatic positioning, selection examples and accessible keyboard interactions.',
+  },
   'dynamic-dialog': {
     name: 'DynamicDialog',
     description: 'Open Angular components dynamically in accessible dialogs with a service, injectable data, component inputs and typed close results.',

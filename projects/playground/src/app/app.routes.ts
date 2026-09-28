@@ -4,6 +4,8 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'popover', loadComponent: () => import('./popover-demo').then((module) => module.PopoverDemo) },
+  { path: 'popover', loadComponent: () => import('./popover-demo').then((module) => module.PopoverDemo) },
   { path: 'dynamic-dialog', loadComponent: () => import('./dynamic-dialog-demo').then((module) => module.DynamicDialogDemo) },
   { path: 'dynamic-dialog', loadComponent: () => import('./dynamic-dialog-demo').then((module) => module.DynamicDialogDemo) },
   { path: 'drawer', loadComponent: () => import('./drawer-demo').then((module) => module.DrawerDemo) },

@@ -1,0 +1,40 @@
+:host {
+  display: contents;
+}
+[popover] {
+  display: none;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--av-popover-padding, 20px);
+  border: 1px solid var(--av-popover-border, #dfe7e4);
+  border-radius: var(--av-popover-radius, 12px);
+  background: var(--av-popover-background, white);
+  color: var(--av-popover-color, #334155);
+  box-shadow: 0 8px 32px #102f2926;
+  font: inherit;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  z-index: 1000;
+}
+[popover]:popover-open,
+[popover].fallback-open {
+  display: block;
+}
+[popover]::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+.close {
+  float: right;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: -8px -8px 4px 8px;
+  font-size: 24px;
+}

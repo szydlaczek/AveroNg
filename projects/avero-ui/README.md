@@ -531,6 +531,43 @@ observable streams. Views, child components and injectors are removed on disposa
 During SSR, `open()` returns an inert reference and creates no DOM; open dialogs
 from browser interactions after hydration. Examples are available at `/dynamic-dialog`.
 
+## Popover
+
+Import `AvPopover` and add it to your component imports. Open it from an event:
+
+```html
+<button (click)="panel.toggle($event)">Project details</button>
+<av-popover #panel ariaLabel="Project details" width="360px">
+  <h3>Design workspace</h3>
+  <p>Keep useful context close to its trigger.</p>
+  <button (click)="panel.hide()">Done</button>
+</av-popover>
+```
+
+Methods: `show(event, target?)`, `toggle(event, target?)`, `hide()`.
+The optional `HTMLElement` target overrides `event.currentTarget`. `visible()` is
+read-only; `onShow` and `onHide` report visibility changes. A `#content` template
+can replace projected content and receives a `let-close="close"` callback.
+
+Inputs: `inputId`, `ariaLabel` (Popover), `ariaLabelledBy`, `width` (320px),
+`dismissable` (true), `closeOnEscape` (true), `focusOnShow` (true),
+`showCloseIcon` (false), and `closeAriaLabel` (Close popover).
+
+This is a non-modal dialog: the page remains interactive and Tab is not trapped.
+Trigger ARIA attributes are set while open and restored on close. Use
+`data-default-focus` to choose initial focus. Escape and panel actions restore
+focus when it was inside the panel; outside dismissal does not steal focus.
+
+The panel follows scrolling and resizing, flips above the trigger when needed,
+and clamps to the viewport. Supported browsers use the native Popover top layer;
+older browsers fall back to a fixed panel within the component's DOM ancestry.
+Removing the trigger closes the panel. Destruction removes all tracking listeners.
+Keep one popover outside repeated table rows and reuse it with different triggers.
+
+Theme variables: `--av-popover-background`, `--av-popover-color`,
+`--av-popover-border`, `--av-popover-radius`, `--av-popover-padding`.
+Interactive examples are available at `/popover`.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,151 @@
+.workspace-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(120deg, #eff9f3, #fff);
+}
+.eyebrow,
+.selection-label {
+  color: #39806c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+}
+.panel-heading {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.muted {
+  color: #70847a;
+  font-size: 12px;
+}
+.members {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.member div,
+.member-info {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+.member strong {
+  font-size: 13px;
+}
+.member div > span,
+.member-info > span {
+  font-size: 12px;
+  color: #70847a;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: #eaf4ee;
+  color: #36745a;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 650;
+}
+.member-option {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+}
+.member-option:hover,
+.member-option[aria-pressed='true'] {
+  background: #f0f7f3;
+}
+.member-option:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #39806c;
+  outline-offset: 2px;
+}
+.event-status {
+  font-size: 12px;
+  color: #6b8075;
+}
+.table-wrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 16px;
+  border-bottom: 1px solid #edf1ee;
+}
+th {
+  background: #f7faf8;
+  color: #6b8075;
+  font-size: 11px;
+}
+.category {
+  display: block;
+  color: #70847a;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.product-art {
+  display: grid;
+  place-items: center;
+  background: #edf6f0;
+  color: #39806c;
+  height: 100px;
+  font-size: 56px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+.note-field {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+  border: 1px solid #ceddd5;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 400;
+}
