@@ -1,0 +1,74 @@
+.picker-preview {
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(120deg, #eff9f3, #fcfdfb);
+}
+.picker-preview h3 {
+  margin: 12px 0;
+  font-size: 24px;
+}
+.picker-preview p {
+  margin-bottom: 24px;
+}
+.eyebrow {
+  color: #39806c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.preview-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 100px;
+  height: 100px;
+  border-radius: 24px;
+  background: #deefe5;
+  color: #39806c;
+  font-size: 64px;
+  transform: rotate(-8deg);
+}
+.selection {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px dashed #cddfd6;
+  border-radius: 12px;
+}
+.selection div {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.selection div > span:last-child {
+  color: #7b8a84;
+}
+.selection-icon {
+  color: #39806c;
+  font-size: 28px;
+}
+.price {
+  margin-left: auto;
+  font-weight: 650;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+.event-status {
+  font-size: 12px;
+  color: #6b8075;
+}
+@media (max-width: 560px) {
+  .preview-mark {
+    display: none;
+  }
+  .picker-preview {
+    padding: 24px;
+  }
+}

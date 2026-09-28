@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+.intro {
+  margin-top: 0;
+  color: #687c72;
+}
+.products {
+  display: grid;
+  gap: 12px;
+}
+.product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e7eee9;
+  flex-wrap: wrap;
+}
+.product-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #edf6f0;
+  color: #39806c;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.product-icon.large {
+  width: 80px;
+  height: 80px;
+  font-size: 44px;
+}
+.product-info {
+  flex: 1;
+  min-width: 130px;
+}
+h3 {
+  margin: 0;
+  font-size: 16px;
+}
+p {
+  font-size: 14px;
+  color: #687c72;
+  margin: 6px 0;
+}
+strong {
+  font-size: 14px;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}

@@ -1,0 +1,128 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>DynamicDialog</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>DynamicDialog</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        The right component, right when you need it. Open a dialog from code and bring the result
+        back to your page.
+      </p>
+      <div class="tags">
+        <span>Service API</span><span>Dynamic content</span><span>Typed results</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Choose something good</h2>
+      <p>
+        Load a component with the dialog service. Select a product to return its value to this page.
+      </p>
+      <div class="example-card picker-preview">
+        <div>
+          <span class="eyebrow">THE WORKSPACE EDIT</span>
+          <h3>Small details. Better days.</h3>
+          <p>A few thoughtful essentials to make this space yours.</p>
+          <button avButton (click)="openPicker()">Choose a product ↗</button>
+        </div>
+        <span class="preview-mark" aria-hidden="true">▤</span>
+      </div>
+      <div class="selection" aria-live="polite">
+        @if (selected(); as product) {
+          <span class="selection-icon" aria-hidden="true">{{ product.symbol }}</span>
+          <div>
+            <span class="eyebrow">YOUR SELECTION</span><strong>{{ product.name }}</strong>
+          </div>
+          <span class="price">${{ product.price }}</span>
+        } @else {
+          <span class="selection-icon" aria-hidden="true">＋</span>
+          <div>
+            <strong>A space for your next favorite</strong
+            ><span>Select a product to see it here.</span>
+          </div>
+        }
+      </div>
+      <p class="event-status" role="status">{{ status() }}</p>
+    </section>
+    <section id="customization">
+      <h2>Customization</h2>
+      <p>
+        Reuse Dialog options for positioning, responsive widths, maximization and backdrop
+        dismissal.
+      </p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="openPicker(true)">
+          Open an expanded selection
+        </button>
+      </div>
+    </section>
+    <section id="inputs">
+      <h2>Passing data and inputs</h2>
+      <p>
+        Use injectable config.data for context, or inputValues to initialize the loaded component's
+        Angular inputs. This example passes the selected product and a quantity of two.
+      </p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="openDetails()">View product details</button>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Angular inputs</div>
+        <pre><code>{{ inputSnippet }}</code></pre>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Opening a dialog</h2>
+      <p>
+        Provide AvDialogService on the page and call open with a component and configuration. No
+        dialog outlet is needed.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+    </section>
+    <section id="closing">
+      <h2>Returning a result</h2>
+      <p>
+        Inject AvDynamicDialogRef in the loaded component. close(result) delivers the value to
+        onClose; dismissing with Escape or the close button delivers undefined.
+      </p>
+      <div class="example-card">
+        <div class="code-heading">Dialog content</div>
+        <pre><code>{{ contentSnippet }}</code></pre>
+      </div>
+    </section>
+    <section id="api">
+      <h2>API and lifecycle</h2>
+      <div class="tip">
+        <strong>Configuration.</strong> header, ariaLabel, inputId, width (480px), breakpoints,
+        position (center), modal (true), closable (true), closeOnEscape (true), dismissableMask
+        (false), maximizable (false), data and inputValues. Input keys use public Angular input
+        names, including aliases.
+      </div>
+      <div class="tip">
+        <strong>Reference.</strong> close(result?) closes once and emits onClose. destroy() disposes
+        without a result. onDestroy runs for either path; both observable streams complete. A
+        locally provided service disposes its dialogs when the page is destroyed.
+      </div>
+      <div class="tip">
+        <strong>Accessibility and SSR.</strong> The underlying Dialog supplies modal focus
+        containment, Escape support and focus restoration. Give every dialog a header or ariaLabel.
+        Opening on the server is inert; open from browser interactions after hydration.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="customization">Customization</a
+    ><a [routerLink]="[]" fragment="inputs">Passing data</a
+    ><a [routerLink]="[]" fragment="usage">Opening a dialog</a
+    ><a [routerLink]="[]" fragment="closing">Returning a result</a
+    ><a [routerLink]="[]" fragment="api">API and lifecycle</a>
+  </nav>
+</div>

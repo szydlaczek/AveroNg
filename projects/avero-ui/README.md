@@ -487,6 +487,50 @@ method: `close()`. Styles: `--av-drawer-background`, `--av-drawer-color`,
 `--av-drawer-border`, `--av-drawer-padding`, and `--av-drawer-mask`.
 See the playground at `/drawer` for interactive examples.
 
+## DynamicDialog
+
+Use `AvDialogService` to load a standalone Angular component in a dialog without
+adding an outlet to the page. Provide the service locally to dispose all its open
+dialogs when the page is destroyed.
+
+```typescript
+import { inject } from '@angular/core';
+import { AvDialogService, AvDynamicDialogConfig, AvDynamicDialogRef } from 'avero-ui';
+
+// In the caller (with providers: [AvDialogService]):
+private readonly dialogs = inject(AvDialogService);
+
+show() {
+  const ref = this.dialogs.open(ProductPicker, {
+    header: 'Choose a product',
+    width: '640px',
+    breakpoints: { '768px': '92vw' },
+    data: { category: 'Workspace' },
+    inputValues: { quantity: 2 },
+  });
+  ref.onClose.subscribe(result => console.log(result));
+}
+
+// In ProductPicker (which declares a quantity input):
+readonly config = inject(AvDynamicDialogConfig<{ category: string }>);
+readonly ref = inject(AvDynamicDialogRef<string>);
+// this.ref.close('Selected product');
+```
+
+`open<Component, Data, Result>()` returns `AvDynamicDialogRef<Result>`.
+`inputValues` uses public Angular input names, including aliases, and sets inputs
+before initialization. Loaded components can inject the caller's scoped services.
+
+Configuration supports `header`, `ariaLabel`, `inputId`, `width`, `breakpoints`,
+`position`, `modal`, `closable`, `closeOnEscape`, `dismissableMask`, and
+`maximizable`. Defaults match `AvDialog`, except that `modal` defaults to `true`.
+
+`close(result?)` emits `onClose` once. Dismissal emits `undefined`; `destroy()`
+disposes without emitting a result. Both paths emit `onDestroy` and complete the
+observable streams. Views, child components and injectors are removed on disposal.
+During SSR, `open()` returns an inert reference and creates no DOM; open dialogs
+from browser interactions after hydration. Examples are available at `/dynamic-dialog`.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
