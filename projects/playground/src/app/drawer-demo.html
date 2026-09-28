@@ -1,0 +1,213 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>Drawer</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Drawer</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A little more room for your next idea. Slide details, navigation and actions into view.</p>
+      <div class="tags">
+        <span>Four edges</span><span>Full screen</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Basic</h2>
+      <p>Control visibility with a two-way binding. Click outside or press Escape to close.</p>
+      <div class="example-card workspace-preview">
+        <div>
+          <span class="eyebrow">YOUR WORKSPACE</span>
+          <h3>Make room for what matters.</h3>
+          <p>Everything you need, just a slide away.</p>
+        </div>
+        <button
+          avButton
+          (click)="basic.set(true)"
+          aria-controls="basic-drawer"
+          [attr.aria-expanded]="basic()"
+        >
+          Open drawer →
+        </button>
+      </div>
+      <av-drawer
+        inputId="basic-drawer"
+        header="Your workspace"
+        [(visible)]="basic"
+        (onHide)="status.set('Drawer closed. Your workspace is ready.')"
+      >
+        <p>Keep your ideas, notes and next steps together.</p>
+        <label class="field" for="workspace-note"
+          >A quick note<input id="workspace-note" placeholder="What comes next?" data-default-focus
+        /></label>
+        <p>Your note stays here when you close and reopen the drawer.</p>
+      </av-drawer>
+      <p role="status">{{ status() }}</p>
+    </section>
+    <section id="position">
+      <h2>Position</h2>
+      <p>Choose the edge that fits your layout.</p>
+      <div class="example-card actions">
+        @for (item of positions; track item) {
+          <button avButton variant="secondary" (click)="showPosition(item)">{{ item }}</button>
+        }
+      </div>
+      <av-drawer header="Right where you need it" [(visible)]="positioned" [position]="position()"
+        ><p>
+          Opened from the <strong>{{ position() }}</strong> edge.
+        </p>
+        <p>Use the close button, Escape or the backdrop to return.</p></av-drawer
+      >
+    </section>
+    <section id="size">
+      <h2>Size and scrolling</h2>
+      <p>
+        Set width for side drawers and height for top or bottom drawers. Breakpoints adjust the
+        width on smaller screens.
+      </p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="sized.set(true)">Read workspace guide</button>
+      </div>
+      <av-drawer
+        header="Workspace guide"
+        [(visible)]="sized"
+        position="right"
+        width="520px"
+        [breakpoints]="{ '640px': '100vw' }"
+      >
+        @for (chapter of chapters; track chapter) {
+          <h3>{{ $index + 1 }}. {{ chapter }}</h3>
+          <p>
+            Start with a clear intention and share your progress with the team. Keep your notes
+            close and leave space for a fresh perspective.
+          </p>
+          <p>
+            Review the details together, collect feedback and choose a small next step. Useful
+            habits make everyday work easier.
+          </p>
+        }
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Finished reading</button></ng-template
+        >
+      </av-drawer>
+    </section>
+    <section id="full-screen">
+      <h2>Full screen</h2>
+      <p>Use position="full" when your content needs the whole viewport.</p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="full.set(true)">Open project brief</button>
+      </div>
+      <av-drawer header="Project brief" [(visible)]="full" position="full"
+        ><div class="brief">
+          <span class="eyebrow">THE NEXT CHAPTER</span>
+          <h2>Good ideas start with a little space.</h2>
+          <p>
+            A shared workspace for thoughtful decisions, clear priorities and meaningful progress.
+          </p>
+        </div></av-drawer
+      >
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>Customize the header, content and footer independently.</p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="custom.set(true)">Workspace details</button>
+      </div>
+      <av-drawer header="Design workspace" [(visible)]="custom" position="right" width="400px">
+        <ng-template #header
+          ><div class="identity">
+            <span class="mark" aria-hidden="true">a</span><strong>Design workspace</strong>
+          </div></ng-template
+        >
+        <ng-template #content
+          ><span class="eyebrow">BETTER TOGETHER</span>
+          <h3>A place for your next idea.</h3>
+          <p>12 projects. 4 collaborators. A little room to grow.</p></ng-template
+        >
+        <ng-template #footer let-close="close"
+          ><button avButton (click)="close()">Done</button></ng-template
+        >
+      </av-drawer>
+    </section>
+    <section id="headless">
+      <h2>Headless</h2>
+      <p>Replace the entire layout and use the provided close callback.</p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="welcomeVisible.set(true)">
+          Open welcome panel
+        </button>
+      </div>
+      <av-drawer ariaLabel="Welcome to Avero" [(visible)]="welcomeVisible">
+        <ng-template #headless let-close="close"
+          ><div class="welcome">
+            <span class="mark" aria-hidden="true">a</span>
+            <h2>Your next chapter.</h2>
+            <p>Bring your curiosity. Your workspace is ready.</p>
+            <button avButton data-default-focus (click)="close()">Let's get started</button>
+          </div></ng-template
+        >
+      </av-drawer>
+    </section>
+    <section id="non-modal">
+      <h2>Non-modal</h2>
+      <p>Keep the page interactive while a companion panel is open.</p>
+      <div class="example-card actions">
+        <button avButton variant="secondary" (click)="nonmodal.set(true)">Open companion</button
+        ><button avButton variant="ghost" (click)="status.set('The page is still interactive.')">
+          Try a page action
+        </button>
+      </div>
+      <av-drawer header="A handy companion" [(visible)]="nonmodal" [modal]="false" position="right"
+        ><p>
+          Browse the page while keeping these details nearby. Focus this panel and press Escape to
+          close.
+        </p></av-drawer
+      >
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Inputs.</strong> visible supports two-way binding. Configure inputId, header,
+        ariaLabel, position (left by default), width and height (320px), breakpoints, modal,
+        closable, closeOnEscape and dismissableMask (all true by default). Breakpoints use maximum
+        viewport widths in px; the narrowest match wins.
+      </div>
+      <div class="tip">
+        <strong>Templates and events.</strong> Use #header, #content, #footer or #headless. Content,
+        footer and headless templates receive a close callback. onShow and onHide report visibility
+        changes; close() dismisses the drawer programmatically.
+      </div>
+      <div class="tip">
+        <strong>Accessibility.</strong> Native modal dialogs contain keyboard focus and restore it
+        to the trigger on close. Provide header or ariaLabel, and connect your trigger with
+        aria-controls and aria-expanded. Use data-default-focus to choose initial focus. Entry
+        animations respect reduced motion preferences.
+      </div>
+      <div class="tip">
+        <strong>Styling.</strong> Customize --av-drawer-background, --av-drawer-color,
+        --av-drawer-border, --av-drawer-padding and --av-drawer-mask.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Basic</a
+    ><a [routerLink]="[]" fragment="position">Position</a
+    ><a [routerLink]="[]" fragment="size">Size and scrolling</a
+    ><a [routerLink]="[]" fragment="full-screen">Full screen</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="headless">Headless</a
+    ><a [routerLink]="[]" fragment="non-modal">Non-modal</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

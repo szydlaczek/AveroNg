@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  drawer: {
+    name: 'Drawer',
+    description: 'Accessible Angular drawers with edge positions, full-screen mode, responsive sizing and custom header, content and footer templates.',
+  },
   dialog: {
     name: 'Dialog',
     description: 'Accessible Angular dialogs with modal and non-modal modes, responsive sizing, maximization and custom content templates.',

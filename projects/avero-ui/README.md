@@ -454,6 +454,39 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Drawer
+
+Import `AvDrawer` from `avero-ui` and add it to your standalone component imports.
+Bind `visible` to a writable signal:
+
+```html
+<button (click)="visible.set(true)" aria-controls="details" [attr.aria-expanded]="visible()">
+  Open details
+</button>
+<av-drawer inputId="details" header="Details" [(visible)]="visible" position="right">
+  <p>Your content.</p>
+  <ng-template #footer let-close="close">
+    <button (click)="close()">Done</button>
+  </ng-template>
+</av-drawer>
+```
+
+`position`: `left` (default), `right`, `top`, `bottom`, or `full`.
+`width` and `height` default to `320px`; side drawers fill the viewport height,
+top/bottom drawers fill its width. `breakpoints` maps maximum viewport widths in px
+to drawer widths, for example `{ '640px': '100vw' }`.
+
+`modal`, `closable`, `closeOnEscape`, and `dismissableMask` default to `true`.
+Use `header` or `ariaLabel` to name the drawer. Native modal focus management
+contains keyboard focus; closing restores focus to the trigger. Set
+`data-default-focus` on the desired initial control.
+
+Templates: `#header`, `#content`, `#footer`, and `#headless`. Content, footer, and
+headless templates receive `let-close="close"`. Events: `onShow`, `onHide`;
+method: `close()`. Styles: `--av-drawer-background`, `--av-drawer-color`,
+`--av-drawer-border`, `--av-drawer-padding`, and `--av-drawer-mask`.
+See the playground at `/drawer` for interactive examples.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
