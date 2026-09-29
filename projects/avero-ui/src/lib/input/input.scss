@@ -5,14 +5,16 @@
   min-width: 0;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, #64748b);
   border-radius: var(--av-input-radius, 8px);
   background: var(--av-input-background, #fff);
   color: var(--av-input-color, #0f172a);
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 :host([data-av-size='sm']) {
@@ -33,7 +35,7 @@
 }
 
 :host(:hover:not(:disabled)) {
-  border-color: var(--av-input-hover-border, #94a3b8);
+  border-color: var(--av-input-hover-border, #475569);
 }
 
 :host(:focus-visible) {
@@ -48,6 +50,23 @@
   border-color: var(--av-input-disabled-border, #e2e8f0);
   cursor: not-allowed;
   opacity: 1;
+}
+
+:host([aria-invalid='true']:not(:disabled)) {
+  border-color: var(--av-input-invalid-border, #b91c1c);
+}
+
+@media (forced-colors: active) {
+  :host {
+    border-color: CanvasText;
+  }
+  :host(:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+  :host(:disabled) {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

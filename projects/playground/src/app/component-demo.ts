@@ -9,12 +9,29 @@ import { AvFloatLabel, AvInput } from 'avero-ui';
   styleUrl: './component-demo.scss',
 })
 export class ComponentDemo {
+  protected readonly emailError = signal('');
+  protected readonly emailStatus = signal('');
+  protected validateEmail(event: Event): void {
+    const field = (event.currentTarget as HTMLFormElement).elements.namedItem(
+      'email',
+    ) as HTMLInputElement;
+    event.preventDefault();
+    const error = field.validity.valueMissing
+      ? 'Enter your email address.'
+      : field.validity.typeMismatch
+        ? 'Enter an email address in the format name@example.com.'
+        : '';
+    this.emailError.set(error);
+    this.emailStatus.set(error ? '' : 'Email accepted. This demo does not send any data.');
+    if (error) field.focus();
+  }
   protected readonly disabled = signal(true);
   protected readonly sections = [
     { label: 'Overview', id: 'overview' },
     { label: 'Sizes', id: 'sizes' },
     { label: 'Float Label', id: 'float-label' },
     { label: 'Disabled', id: 'disabled' },
+    { label: 'Accessibility', id: 'accessibility' },
     { label: 'Usage', id: 'usage' },
   ];
   protected readonly sizes = ['sm', 'md', 'lg'] as const;

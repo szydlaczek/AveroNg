@@ -110,6 +110,56 @@
         </button>
       </div>
     </section>
+    <section id="accessibility" aria-labelledby="accessibility-title">
+      <h2 id="accessibility-title">Accessibility — WCAG 2.2 AA</h2>
+      <p>
+        A working example of a visible label, instructions and validation feedback. Try submitting
+        an empty or incorrect email, then correct it. No data is sent.
+      </p>
+      <form class="example-card" novalidate (submit)="validateEmail($event)">
+        <div class="example-field">
+          <label for="accessible-email">Email address (required)</label>
+          <input
+            avInput
+            id="accessible-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-help email-error"
+            [attr.aria-invalid]="emailError() ? 'true' : null"
+            (input)="emailError.set(''); emailStatus.set('')"
+          />
+          <p id="email-help">Use the format name@example.com.</p>
+          <p id="email-error" aria-live="polite" aria-atomic="true">
+            {{ emailError() ? 'Error: ' + emailError() : '' }}
+          </p>
+        </div>
+        <button type="submit">Validate email</button>
+        <p role="status">{{ emailStatus() }}</p>
+      </form>
+      <div class="tip">
+        <strong>Component and form work together.</strong> AvInput preserves native keyboard and
+        form behavior, provides a visible focus indicator and supports forced colors. The
+        application must supply the label, validation text, appropriate autocomplete and ARIA
+        relationships. A placeholder is not a label. Errors must be explained in text, not only
+        through color.
+      </div>
+      <p>
+        Relevant criteria: 1.3.1 relationships, 1.3.5 input purpose, 1.4.3 text contrast, 1.4.11
+        non-text contrast, 2.1.1 keyboard, 2.4.7 visible focus, 3.3.1 error identification, 3.3.2
+        labels and instructions, 3.3.3 error suggestions, 4.1.2 name/role/value and 4.1.3 status
+        messages.
+      </p>
+      <p>
+        This example is not certification of WCAG conformance. Verify the complete page, custom
+        theme colors, zoom, focus visibility and assistive technology behavior in your application.
+      </p>
+      <p>
+        <a href="https://www.w3.org/WAI/tutorials/forms/labels/">W3C: Labeling controls</a> ·
+        <a href="https://www.w3.org/WAI/tutorials/forms/notifications/">W3C: Validation feedback</a>
+      </p>
+    </section>
     <section id="usage" aria-labelledby="usage-title">
       <h2 id="usage-title">Usage</h2>
       <p>Add AvInput to your component imports. Include AvFloatLabel when using floating labels.</p>
