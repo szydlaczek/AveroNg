@@ -568,6 +568,36 @@ Theme variables: `--av-popover-background`, `--av-popover-color`,
 `--av-popover-border`, `--av-popover-radius`, `--av-popover-padding`.
 Interactive examples are available at `/popover`.
 
+## Tooltip
+
+Import `AvTooltip` in your standalone component and attach it to a focusable element:
+
+```html
+<button avTooltip="Save your changes" tooltipPosition="top">Save</button>
+<input aria-label="Email" avTooltip="Use your work email" tooltipEvent="focus" />
+<button [avTooltip]="hint" [autoHide]="false">Status</button>
+<ng-template #hint><strong>All changes saved</strong></ng-template>
+```
+
+`avTooltip` accepts text, a `TemplateRef`, or null. Text is escaped; empty content
+hides the overlay. `tooltipPosition` accepts `top`, `bottom`, `left`, and `right`
+(default). `tooltipEvent` is `hover` (default, also accessible through focus) or
+`focus`. `showDelay` and `hideDelay` default to 0 milliseconds. `autoHide` defaults
+to true; false allows the pointer to move onto the tooltip. `tooltipDisabled`
+disables the hint without changing the element's disabled state. `tooltipOptions`
+accepts these settings and overrides individual inputs for supplied keys.
+
+Export as `avTooltip` to call `show()` or `hide()`. Escape dismisses a visible or
+pending hint without moving focus. Existing `aria-describedby` IDs are preserved.
+Templates should contain descriptive text only; use Popover for interactive
+content. Tooltips supplement visible labels rather than replacing them.
+
+The overlay follows scrolling and resizing, flips near viewport edges, and is
+removed on destruction. It uses the native Popover top layer when available,
+falling back to a fixed overlay. Set `--av-tooltip-background`, `--av-tooltip-color`,
+`--av-tooltip-padding`, `--av-tooltip-radius`, and `--av-font-family` globally;
+the panel is appended to the document body. Examples are available at `/tooltip`.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

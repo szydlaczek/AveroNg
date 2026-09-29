@@ -41,3 +41,5 @@ export * from './lib/dynamic-dialog/dialog-service';
 export * from './lib/dynamic-dialog/dynamic-dialog-config';
 export * from './lib/dynamic-dialog/dynamic-dialog-ref';
 export * from './lib/popover/popover';
+export { AvTooltip } from './lib/tooltip/tooltip';
+export type { AvTooltipPosition, AvTooltipOptions } from './lib/tooltip/tooltip';

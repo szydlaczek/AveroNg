@@ -1,0 +1,173 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Overlay <span>/</span> <strong>Tooltip</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Tooltip</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A little context, right when it helps. Add short hints to buttons, fields and everyday
+        actions.
+      </p>
+      <div class="tags">
+        <span>Four positions</span><span>Keyboard support</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="overview">
+      <h2>Position</h2>
+      <p>
+        Hover over a button or focus it with Tab. Tooltips flip when needed and stay inside the
+        viewport.
+      </p>
+      <div class="example-card hero">
+        <span class="eyebrow">A HELPFUL LITTLE DETAIL</span>
+        <h3>Make every action clearer.</h3>
+        <div class="actions">
+          @for (position of positions; track position) {
+            <button
+              avButton
+              variant="secondary"
+              [avTooltip]="'A little context on the ' + position"
+              [tooltipPosition]="position"
+            >
+              {{ position }}
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+    <section id="focus">
+      <h2>Focus</h2>
+      <p>
+        Use tooltipEvent="focus" for a hint that appears only while the field has keyboard focus.
+      </p>
+      <div class="example-card field-preview">
+        <label for="tooltip-email">Work email</label
+        ><input
+          avInput
+          id="tooltip-email"
+          type="email"
+          placeholder="you@example.com"
+          avTooltip="Use the email you share with your team."
+          tooltipEvent="focus"
+          tooltipPosition="top"
+        />
+      </div>
+    </section>
+    <section id="delay">
+      <h2>Delay</h2>
+      <p>Give the hint a moment to appear. This example waits 700 ms to show and 300 ms to hide.</p>
+      <div class="example-card actions">
+        <button
+          avButton
+          avTooltip="Save your latest workspace changes."
+          [showDelay]="700"
+          [hideDelay]="300"
+          tooltipPosition="top"
+        >
+          Save changes
+        </button>
+      </div>
+    </section>
+    <section id="template">
+      <h2>Custom content</h2>
+      <p>
+        Use a template for richer advisory content. With autoHide disabled, the pointer can move
+        onto the tooltip to read it.
+      </p>
+      <div class="example-card actions">
+        <button
+          avButton
+          variant="secondary"
+          [avTooltip]="statusTip"
+          [autoHide]="false"
+          tooltipPosition="bottom"
+        >
+          Project status
+        </button>
+      </div>
+      <ng-template #statusTip
+        ><div class="status-tip">
+          <span aria-hidden="true">✓</span>
+          <div><strong>All changes saved</strong><span>Your workspace is up to date.</span></div>
+        </div></ng-template
+      >
+    </section>
+    <section id="options">
+      <h2>Options and disabled state</h2>
+      <p>
+        Share configuration through tooltipOptions, or disable a hint without disabling its trigger.
+      </p>
+      <div class="example-card actions">
+        <button
+          avButton
+          variant="secondary"
+          avTooltip="Shared settings: top, delayed and hoverable."
+          [tooltipOptions]="options"
+        >
+          Shared options</button
+        ><button
+          avButton
+          variant="secondary"
+          avTooltip="This hint can be disabled."
+          [tooltipDisabled]="disabled()"
+        >
+          Optional hint</button
+        ><button
+          avButton
+          variant="ghost"
+          (click)="disabled.set(!disabled())"
+          [attr.aria-pressed]="disabled()"
+        >
+          {{ disabled() ? 'Enable hint' : 'Disable hint' }}
+        </button>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTML</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Template</div>
+        <pre><code>{{ customMarkup }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Inputs.</strong> avTooltip accepts text or a TemplateRef. tooltipPosition defaults
+        to right; tooltipEvent to hover; showDelay and hideDelay to 0 ms; autoHide to true;
+        tooltipDisabled to false. tooltipOptions overrides individual inputs for the keys supplied.
+        Empty content hides the tooltip.
+      </div>
+      <div class="tip">
+        <strong>Keyboard and accessibility.</strong> Hover mode also responds to focus. Escape
+        dismisses the hint without moving focus. Existing aria-describedby IDs are preserved.
+        Templates should contain descriptive content only; use Popover for buttons, links and forms.
+        Tooltips supplement visible labels and should not contain essential instructions.
+      </div>
+      <div class="tip">
+        <strong>Lifecycle and styling.</strong> Export as avTooltip for show() and hide(). Tooltips
+        follow scrolling and resizing and are removed with their trigger. The native Popover top
+        layer avoids clipping where supported. Set --av-tooltip-background, --av-tooltip-color,
+        --av-tooltip-padding and --av-tooltip-radius globally, as the overlay is appended to the
+        document body.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Position</a
+    ><a [routerLink]="[]" fragment="focus">Focus</a><a [routerLink]="[]" fragment="delay">Delay</a
+    ><a [routerLink]="[]" fragment="template">Custom content</a
+    ><a [routerLink]="[]" fragment="options">Options</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

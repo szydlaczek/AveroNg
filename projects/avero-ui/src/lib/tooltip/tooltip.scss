@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: var(--av-tooltip-padding, 8px 12px);
+  border: 0;
+  border-radius: var(--av-tooltip-radius, 7px);
+  background: var(--av-tooltip-background, #183e35);
+  color: var(--av-tooltip-color, #fff);
+  box-shadow: 0 4px 16px #102f2926;
+  font: 13px/1.5 var(--av-font-family, Inter, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  z-index: 1100;
+}
+:host::backdrop {
+  background: transparent;
+  pointer-events: none;
+}

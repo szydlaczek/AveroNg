@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  tooltip: {
+    name: 'Tooltip',
+    description: 'Accessible Angular tooltips with hover and focus triggers, four positions, configurable delays and custom content templates.',
+  },
   popover: {
     name: 'Popover',
     description: 'Anchored Angular popovers with custom content, automatic positioning, selection examples and accessible keyboard interactions.',

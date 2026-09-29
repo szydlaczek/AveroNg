@@ -1,0 +1,55 @@
+.hero {
+  padding: 36px 24px;
+  text-align: center;
+  background: linear-gradient(120deg, #eff9f3, #fff);
+}
+.hero h3 {
+  margin: 12px 0 24px;
+  font-size: 24px;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #39806c;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+}
+.hero .actions {
+  padding: 0;
+}
+.field-preview {
+  display: grid;
+  gap: 10px;
+  padding: 32px;
+}
+.field-preview label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.field-preview input {
+  max-width: 320px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.status-tip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.status-tip > span {
+  font-size: 24px;
+  color: #a1e4bb;
+}
+.status-tip div {
+  display: grid;
+  gap: 4px;
+}
+.status-tip div > span {
+  font-size: 12px;
+}
