@@ -44,3 +44,4 @@ export * from './lib/popover/popover';
 export { AvTooltip } from './lib/tooltip/tooltip';
 export type { AvTooltipPosition, AvTooltipOptions } from './lib/tooltip/tooltip';
 export * from './lib/file-upload/file-upload';
+export * from './lib/breadcrumb/breadcrumb';

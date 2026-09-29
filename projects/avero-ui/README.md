@@ -645,3 +645,23 @@ Theme with `--av-upload-background`, `--av-upload-color`, `--av-upload-border`,
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Breadcrumb
+
+Import `AvBreadcrumb` and `AvBreadcrumbItem` from `avero-ui`. Requires `@angular/router`.
+
+```html
+<av-breadcrumb [home]="home" [model]="items" ariaLabel="Page hierarchy" />
+```
+
+Items accept label, icon (application CSS class), ariaLabel, routerLink, queryParams,
+fragment, url, target, disabled, visible and command. The last visible item is the
+current page. Home is optional. Commands receive { originalEvent, item }, also
+emitted through onItemClick. Disabled items are not interactive.
+
+Use #item with the implicit item plus index and last to customize content inside
+the built-in link/button; do not nest interactive elements. #separator replaces
+the decorative separator. ariaLabelledBy can reference an existing heading.
+The layout wraps on narrow screens. Theme with --av-breadcrumb-background,
+--av-breadcrumb-border, --av-breadcrumb-radius, --av-breadcrumb-color and
+--av-breadcrumb-current-color.

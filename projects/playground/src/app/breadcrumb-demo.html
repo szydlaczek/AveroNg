@@ -1,0 +1,96 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>Breadcrumb</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Breadcrumb</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Show where a page belongs and give people a clear path back through your application.</p>
+      <div class="tags">
+        <span>Router links</span><span>Custom templates</span><span>Accessible navigation</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Provide a model and an optional home item. The last visible item represents the current
+        page.
+      </p>
+      <div class="example-card">
+        <av-breadcrumb [home]="home" [model]="items" ariaLabel="Component hierarchy" />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>
+        Customize item content and separators. The component keeps its accessible links and buttons
+        around your content.
+      </p>
+      <div class="example-card">
+        <av-breadcrumb [home]="home" [model]="items" ariaLabel="Custom hierarchy">
+          <ng-template #item let-item let-last="last"
+            ><span>{{ item.label }}</span>
+            @if (last) {
+              <small class="badge">Current</small>
+            }
+          </ng-template>
+          <ng-template #separator>/</ng-template>
+        </av-breadcrumb>
+      </div>
+      <pre><code>{{ templateSnippet }}</code></pre>
+    </section>
+    <section id="router">
+      <h2>Router</h2>
+      <p>
+        Use routerLink for application routes or url for external pages. Angular opens in a new tab.
+      </p>
+      <div class="example-card">
+        <av-breadcrumb [home]="home" [model]="links" ariaLabel="Navigation example" />
+      </div>
+    </section>
+    <section id="commands">
+      <h2>Commands and disabled items</h2>
+      <p>
+        Commands use native buttons with Enter and Space support. Disabled items are skipped in the
+        tab order.
+      </p>
+      <div class="example-card">
+        <av-breadcrumb [model]="folders" ariaLabel="Workspace folders" />
+        <p role="status">{{ selection() }}</p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API</h2>
+      <p>
+        <code>model</code> accepts AvBreadcrumbItem[]. <code>home</code> adds an optional first
+        item. Set <code>ariaLabel</code> or <code>ariaLabelledBy</code> to name the navigation
+        landmark.
+      </p>
+      <p>
+        Items support label, icon (CSS class), ariaLabel, routerLink, queryParams, fragment, url,
+        target, command, disabled and visible. <code>onItemClick</code> emits the item and original
+        mouse event.
+      </p>
+      <p>
+        The <code>#item</code> template receives the item, index and last flag. Use non-interactive
+        content inside it; links and buttons are provided by the component.
+        <code>#separator</code> is decorative and hidden from assistive technology.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="router">Router</a
+    ><a [routerLink]="[]" fragment="commands">Commands</a
+    ><a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>

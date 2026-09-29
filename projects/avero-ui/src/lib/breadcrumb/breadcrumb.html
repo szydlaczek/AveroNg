@@ -1,0 +1,83 @@
+<nav
+  [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+>
+  <ol>
+    @for (item of items(); track $index; let index = $index; let last = $last) {
+      <li>
+        @if (index > 0) {
+          <span class="separator" aria-hidden="true">
+            @if (separatorTemplate(); as separator) {
+              <ng-container [ngTemplateOutlet]="separator" />
+            } @else {
+              ›
+            }
+          </span>
+        }
+        <ng-template #content>
+          @if (itemTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: item, index, last }"
+            />
+          } @else {
+            @if (item.icon) {
+              <span [class]="item.icon" aria-hidden="true"></span>
+            }
+            {{ item.label }}
+          }
+        </ng-template>
+        @if (item.disabled) {
+          <span
+            class="item disabled"
+            aria-disabled="true"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.aria-label]="item.ariaLabel"
+            ><ng-container [ngTemplateOutlet]="content"
+          /></span>
+        } @else if (item.routerLink != null) {
+          <a
+            class="item"
+            [routerLink]="item.routerLink"
+            [queryParams]="item.queryParams"
+            [fragment]="item.fragment"
+            [target]="item.target ?? '_self'"
+            [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.aria-label]="item.ariaLabel"
+            (click)="activate($event, item)"
+            ><ng-container [ngTemplateOutlet]="content"
+          /></a>
+        } @else if (item.url) {
+          <a
+            class="item"
+            [href]="item.url"
+            [target]="item.target ?? '_self'"
+            [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.aria-label]="item.ariaLabel"
+            (click)="activate($event, item)"
+            ><ng-container [ngTemplateOutlet]="content"
+          /></a>
+        } @else if (item.command) {
+          <button
+            class="item"
+            type="button"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.aria-label]="item.ariaLabel"
+            (click)="activate($event, item)"
+          >
+            <ng-container [ngTemplateOutlet]="content" />
+          </button>
+        } @else {
+          <span
+            class="item"
+            [attr.aria-current]="last ? 'page' : null"
+            [attr.aria-label]="item.ariaLabel"
+            ><ng-container [ngTemplateOutlet]="content"
+          /></span>
+        }
+      </li>
+    }
+  </ol>
+</nav>
