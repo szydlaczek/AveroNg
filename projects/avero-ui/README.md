@@ -598,6 +598,50 @@ falling back to a fixed overlay. Set `--av-tooltip-background`, `--av-tooltip-co
 `--av-tooltip-padding`, `--av-tooltip-radius`, and `--av-font-family` globally;
 the panel is appended to the document body. Examples are available at `/tooltip`.
 
+## FileUpload
+
+Import `AvFileUpload` in your standalone component:
+
+```html
+<av-file-upload url="/api/upload" name="documents[]" [multiple]="true"
+  accept="image/*,.pdf" [maxFileSize]="5000000" [fileLimit]="5"
+  (onUpload)="uploaded($event)" />
+```
+
+`mode` is `advanced` (default, includes drag and drop) or `basic`. `auto` starts
+uploading after selection. Configure `disabled`, `headers`, `withCredentials`,
+`timeout` (ms), `chooseLabel`, `uploadLabel`, and `cancelLabel`. HTTP upload uses
+multipart POST; do not manually set its Content-Type boundary. Supply your own
+backend, including server-side validation and authorization.
+
+`accept` supports comma-separated extensions, MIME types and MIME wildcards.
+`maxFileSize` is in bytes; `fileLimit` limits pending files. Single-file mode holds
+one pending file until removed or uploaded. Duplicate files are rejected by name,
+size and last-modified time. Invalid files produce messages; valid files remain.
+
+For custom transport, set `customUpload` and handle `uploadHandler`. Its
+`AvFileUploadRequest` contains `files`, an abort `signal`, `progress(percent)`,
+`complete(response?)`, and `error(message)` callbacks. Honor cancellation and call
+complete or error to settle the request. Late callbacks after cancellation are ignored.
+
+Methods: `choose()`, `upload()`, `remove(file)`, `clear()`, `formatSize(bytes)`.
+`clear()` aborts an active request and clears pending/completed files. Read-only
+signals: `files`, `uploadedFiles`, `uploading`, `progress`. Events: `onSelect`
+(accepted files and currentFiles), `onRemove`, `onClear`, `onProgress`, `onUpload`
+(files and response), and `onError` (files, message and optional HTTP status).
+Failed uploads retain their queue for retry. Destruction cancels requests and
+releases image preview URLs.
+
+Templates: `#header`, `#content`, `#file`, `#empty`. Header/content context exposes
+pending files implicitly, uploadedFiles, uploading, progress, chooseCallback,
+uploadCallback, clearCallback and removeFileCallback(file). File templates receive
+the file implicitly and removeCallback(file). The Choose button is the keyboard
+alternative to dropping files; errors and progress have accessible announcements.
+
+Theme with `--av-upload-background`, `--av-upload-color`, `--av-upload-border`,
+`--av-upload-radius`, and `--av-upload-accent`. Playground examples at
+`/file-upload` simulate upload locally and do not send files to any server.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'file-upload', loadComponent: () => import('./file-upload-demo').then((module) => module.FileUploadDemo) },
   { path: 'tooltip', loadComponent: () => import('./tooltip-demo').then((module) => module.TooltipDemo) },
   { path: 'popover', loadComponent: () => import('./popover-demo').then((module) => module.PopoverDemo) },
   { path: 'dynamic-dialog', loadComponent: () => import('./dynamic-dialog-demo').then((module) => module.DynamicDialogDemo) },
@@ -117,3 +118,4 @@ export const routes: Routes = componentRoutes.map((route) => ({
     ? { title: `${pages[route.path].name} | Avero UI Angular Components` }
     : {}),
 }));
+

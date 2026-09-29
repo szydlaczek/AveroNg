@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  font: inherit;
+}
+.native-input {
+  display: none;
+}
+.uploader {
+  border: 1px solid var(--av-upload-border, #dfe7e4);
+  border-radius: var(--av-upload-radius, 12px);
+  background: var(--av-upload-background, #fff);
+  color: var(--av-upload-color, #334155);
+  overflow: hidden;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: #f8fbf9;
+}
+.dropzone {
+  padding: 20px;
+  min-height: 150px;
+  border: 2px dashed transparent;
+  transition: background 120ms;
+}
+.dropzone.dragging {
+  border-color: var(--av-upload-accent, #0f766e);
+  background: #edf8f1;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  padding: 22px 8px;
+  text-align: center;
+  color: #71877b;
+  gap: 12px;
+}
+.empty > span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #edf6f0;
+  font-size: 32px;
+  color: #39806c;
+}
+.empty strong {
+  font-size: 14px;
+}
+.empty p {
+  margin: 0;
+  font-size: 12px;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf1ee;
+}
+.file-row img,
+.file-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.file-icon {
+  display: grid;
+  place-items: center;
+  background: #edf6f0;
+  font-size: 28px;
+  color: #39806c;
+}
+.file-info {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.file-info strong {
+  font-size: 13px;
+}
+.file-info span {
+  font-size: 12px;
+  color: #71877b;
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 20px 12px;
+  font-size: 12px;
+}
+.summary:empty {
+  display: none;
+}
+.success {
+  color: #287550;
+}
+.errors {
+  margin: 12px 20px;
+  padding: 12px 12px 12px 28px;
+  background: #fff1f0;
+  color: #a12e25;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.progress {
+  padding: 16px 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--av-upload-accent, #0f766e);
+}
+.basic {
+  border: 0;
+}
+.basic .toolbar {
+  background: transparent;
+  padding: 0;
+}
+.basic-summary {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.disabled {
+  opacity: 0.6;
+}

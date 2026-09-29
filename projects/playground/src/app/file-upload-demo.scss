@@ -1,0 +1,71 @@
+.demo-notice {
+  padding: 16px 20px;
+  border: 1px solid #d8e9de;
+  background: #f0f8f3;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #42715a;
+  line-height: 1.7;
+}
+.upload-preview {
+  padding: 20px;
+}
+.padded {
+  padding: 32px;
+}
+.event-status {
+  font-size: 12px;
+  color: #6b8075;
+}
+.custom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  font-size: 13px;
+}
+.custom-toolbar div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.custom-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: #71877b;
+}
+.custom-empty > span {
+  font-size: 44px;
+  color: #39806c;
+}
+.custom-empty h3 {
+  font-size: 16px;
+}
+.custom-empty p {
+  font-size: 12px;
+}
+.custom-file {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e7eee9;
+}
+.custom-file > span {
+  font-size: 26px;
+  color: #39806c;
+}
+.custom-file div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.custom-file div > span {
+  color: #71877b;
+  font-size: 12px;
+}

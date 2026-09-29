@@ -1,0 +1,204 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Upload <span>/</span> <strong>FileUpload</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>FileUpload</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Bring your files into the workspace. Choose, drop and manage attachments with clear feedback
+        at every step.
+      </p>
+      <div class="tags">
+        <span>Drag & drop</span><span>Validation</span><span>Progress & cancellation</span>
+      </div>
+    </header>
+    <div class="demo-notice">
+      <strong>A local demo.</strong> Uploads on this page are simulated. Your files stay in the
+      browser and are never sent to a server.
+    </div>
+    <section id="overview">
+      <h2>Advanced</h2>
+      <p>
+        Add up to five images or PDF documents, each up to 5 MB. Review the queue before uploading.
+      </p>
+      <div class="example-card upload-preview">
+        <av-file-upload
+          [multiple]="true"
+          accept="image/*,.pdf"
+          [maxFileSize]="5000000"
+          [fileLimit]="5"
+          [customUpload]="true"
+          (uploadHandler)="simulate($event)"
+          (onClear)="status.set('Queue cleared.')"
+        />
+      </div>
+      <p class="event-status" role="status">{{ status() }}</p>
+    </section>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>A compact uploader for a single attachment. Select a PDF up to 2 MB, then upload.</p>
+      <div class="example-card padded">
+        <av-file-upload
+          mode="basic"
+          chooseLabel="Choose PDF"
+          accept=".pdf"
+          [maxFileSize]="2000000"
+          [customUpload]="true"
+          (uploadHandler)="simulate($event)"
+        />
+      </div>
+    </section>
+    <section id="auto">
+      <h2>Automatic upload</h2>
+      <p>Start the local simulation as soon as an image is selected. Cancel stops the operation.</p>
+      <div class="example-card padded">
+        <av-file-upload
+          mode="basic"
+          chooseLabel="Choose image"
+          accept="image/*"
+          [maxFileSize]="3000000"
+          [auto]="true"
+          [customUpload]="true"
+          (uploadHandler)="simulate($event)"
+        />
+      </div>
+    </section>
+    <section id="templates">
+      <h2>Templates</h2>
+      <p>
+        Customize the toolbar, empty state and file rows. Callbacks keep the same queue and upload
+        behavior.
+      </p>
+      <div class="example-card upload-preview">
+        <av-file-upload
+          #custom
+          [multiple]="true"
+          [fileLimit]="3"
+          [maxFileSize]="5000000"
+          [customUpload]="true"
+          (uploadHandler)="simulate($event)"
+        >
+          <ng-template
+            #header
+            let-files
+            let-choose="chooseCallback"
+            let-upload="uploadCallback"
+            let-clear="clearCallback"
+            let-uploading="uploading"
+            ><div class="custom-toolbar">
+              <strong>Project attachments</strong>
+              <div>
+                <button
+                  avButton
+                  avSize="sm"
+                  variant="secondary"
+                  [disabled]="uploading"
+                  (click)="choose()"
+                >
+                  Browse</button
+                ><button
+                  avButton
+                  avSize="sm"
+                  [disabled]="uploading || !files.length"
+                  (click)="upload()"
+                >
+                  Send</button
+                ><button avButton avSize="sm" variant="ghost" (click)="clear()">Clear</button>
+              </div>
+            </div></ng-template
+          >
+          <ng-template #empty
+            ><div class="custom-empty">
+              <span aria-hidden="true">▤</span>
+              <h3>A place for your project files.</h3>
+              <p>Drop up to three files here to get started.</p>
+            </div></ng-template
+          >
+          <ng-template #file let-file let-remove="removeCallback"
+            ><div class="custom-file">
+              <span aria-hidden="true">↗</span>
+              <div>
+                <strong>{{ file.name }}</strong
+                ><span>{{ custom.formatSize(file.size) }}</span>
+              </div>
+              <button
+                avButton
+                variant="ghost"
+                avSize="sm"
+                [disabled]="custom.uploading()"
+                [attr.aria-label]="'Remove ' + file.name"
+                (click)="remove(file)"
+              >
+                Remove
+              </button>
+            </div></ng-template
+          >
+        </av-file-upload>
+      </div>
+    </section>
+    <section id="disabled">
+      <h2>Disabled</h2>
+      <div class="example-card upload-preview"><av-file-upload [disabled]="true" /></div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <div class="example-card">
+        <div class="code-heading">TypeScript</div>
+        <pre><code>{{ snippet }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">HTTP upload</div>
+        <pre><code>{{ markup }}</code></pre>
+      </div>
+      <div class="example-card">
+        <div class="code-heading">Custom upload</div>
+        <pre><code>{{ customSnippet }}</code></pre>
+      </div>
+      <div class="tip">
+        <strong>Inputs.</strong> mode (advanced/basic), name, url, multiple, accept, maxFileSize in
+        bytes, fileLimit for pending files, disabled, auto, customUpload, headers, withCredentials,
+        timeout in ms, chooseLabel, uploadLabel and cancelLabel. Single-file mode allows one pending
+        file; remove it before choosing another.
+      </div>
+      <div class="tip">
+        <strong>Events and methods.</strong> onSelect returns accepted files and currentFiles;
+        onRemove returns the removed File; onClear reports cancellation/clearing. onProgress emits a
+        percentage, onUpload returns files and response, onError returns files and a message. Use
+        choose(), upload(), remove(file), clear(), formatSize(bytes), and read files(),
+        uploadedFiles(), uploading(), progress(). Errors keep the queue available for retry.
+      </div>
+      <div class="tip">
+        <strong>Templates.</strong> #header and #content receive files as the implicit value,
+        uploadedFiles, uploading, progress, chooseCallback, uploadCallback, clearCallback and
+        removeFileCallback(file). #file receives a File and removeCallback(file). #empty replaces
+        the empty state.
+      </div>
+      <div class="tip">
+        <strong>Integration.</strong> Supply your own endpoint or uploadHandler. Custom handlers
+        must call complete or error and honor the AbortSignal. Validation in the browser provides
+        feedback; your server must independently validate files and authorize uploads. No backend is
+        included.
+      </div>
+      <div class="tip">
+        <strong>Accessibility and styling.</strong> Native buttons open the file picker; drag and
+        drop has an equivalent Choose action. Progress and errors are announced. Theme with
+        --av-upload-background, --av-upload-color, --av-upload-border, --av-upload-radius and
+        --av-upload-accent.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="overview">Advanced</a
+    ><a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="auto">Automatic</a
+    ><a [routerLink]="[]" fragment="templates">Templates</a
+    ><a [routerLink]="[]" fragment="disabled">Disabled</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

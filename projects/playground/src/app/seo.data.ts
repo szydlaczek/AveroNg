@@ -1,5 +1,9 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'file-upload': {
+    name: 'FileUpload',
+    description: 'Angular file uploads with drag and drop, file validation, progress tracking, cancellation and customizable templates.',
+  },
   tooltip: {
     name: 'Tooltip',
     description: 'Accessible Angular tooltips with hover and focus triggers, four positions, configurable delays and custom content templates.',

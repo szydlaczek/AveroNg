@@ -1,0 +1,124 @@
+<input
+  #picker
+  class="native-input"
+  type="file"
+  [attr.accept]="accept() || null"
+  [multiple]="multiple()"
+  [disabled]="disabled() || uploading()"
+  [attr.aria-label]="chooseLabel()"
+  (change)="picked($event)"
+/>
+<div
+  class="uploader"
+  [class.basic]="mode() === 'basic'"
+  [class.disabled]="disabled()"
+  [attr.aria-busy]="uploading()"
+>
+  <div class="toolbar">
+    @if (headerTemplate(); as template) {
+      <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context()" />
+    } @else {
+      <button avButton type="button" [disabled]="disabled() || uploading()" (click)="choose()">
+        ＋ {{ chooseLabel() }}
+      </button>
+      @if (!auto()) {
+        <button
+          avButton
+          type="button"
+          variant="secondary"
+          [disabled]="disabled() || uploading() || !files().length"
+          (click)="upload()"
+        >
+          ↑ {{ uploadLabel() }}
+        </button>
+      }
+      <button
+        avButton
+        type="button"
+        variant="ghost"
+        [disabled]="disabled() || (!files().length && !uploadedFiles().length && !errors().length)"
+        (click)="clear()"
+      >
+        {{ cancelLabel() }}
+      </button>
+    }
+  </div>
+  @if (errors().length) {
+    <ul class="errors" role="alert">
+      @for (error of errors(); track $index) {
+        <li>{{ error }}</li>
+      }
+    </ul>
+  }
+  @if (uploading()) {
+    <div class="progress">
+      <progress aria-label="Upload progress" max="100" [value]="progress()"></progress
+      ><span role="status">Uploading {{ progress() }}%</span>
+    </div>
+  }
+  @if (mode() === 'advanced') {
+    <div
+      class="dropzone"
+      [class.dragging]="dragging()"
+      (dragover)="dragOver($event)"
+      (dragleave)="dragLeave($event)"
+      (drop)="drop($event)"
+    >
+      @if (contentTemplate(); as template) {
+        <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context()" />
+      } @else {
+        @if (!files().length) {
+          @if (emptyTemplate(); as template) {
+            <ng-container [ngTemplateOutlet]="template" />
+          } @else {
+            <div class="empty">
+              <span aria-hidden="true">↑</span><strong>Drag and drop files here</strong>
+              <p>or use Choose files to browse</p>
+            </div>
+          }
+        }
+        @for (file of files(); track file) {
+          @if (fileTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: file, removeCallback: removeAction }"
+            />
+          } @else {
+            <div class="file-row">
+              @if (preview(file); as src) {
+                <img [src]="src" alt="" />
+              } @else {
+                <span class="file-icon" aria-hidden="true">▤</span>
+              }
+              <div class="file-info">
+                <strong>{{ file.name }}</strong
+                ><span>{{ formatSize(file.size) }} · Pending</span>
+              </div>
+              <button
+                avButton
+                type="button"
+                variant="ghost"
+                avSize="sm"
+                [disabled]="disabled() || uploading()"
+                [attr.aria-label]="'Remove ' + file.name"
+                (click)="remove(file)"
+              >
+                ×
+              </button>
+            </div>
+          }
+        }
+      }
+    </div>
+  } @else {
+    <p class="basic-summary">{{ files().length ? files()[0].name : 'No file selected' }}</p>
+  }
+  <div class="summary" role="status">
+    @if (files().length) {
+      <span>{{ files().length }} pending · {{ formatSize(totalSize()) }}</span>
+    }
+    @if (uploadedFiles().length) {
+      <span class="success">✓ {{ uploadedFiles().length }} completed</span>
+    }
+  </div>
+</div>
