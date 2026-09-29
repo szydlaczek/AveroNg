@@ -665,3 +665,35 @@ the decorative separator. ariaLabelledBy can reference an existing heading.
 The layout wraps on narrow screens. Theme with --av-breadcrumb-background,
 --av-breadcrumb-border, --av-breadcrumb-radius, --av-breadcrumb-color and
 --av-breadcrumb-current-color.
+
+## ContextMenu
+
+Import AvContextMenu and AvContextMenuItem from avero-ui.
+
+```html
+<div #target tabindex="0" aria-haspopup="menu">Right-click here</div>
+<av-context-menu [target]="target" [model]="items" />
+```
+
+Inputs: model, target (HTMLElement), global, disabled, ariaLabel, inputId.
+Use a stable unique inputId when rendering multiple menus with SSR.
+Call show(MouseEvent | KeyboardEvent) for manual contextual selection and hide(true)
+to dismiss with focus restoration. visible() is a readonly signal. Outputs:
+onShow, onHide, onItemClick ({ originalEvent, item }).
+
+Items support label, icon (CSS class), shortcut (display only), badge, items,
+separator, disabled, visible, command, routerLink, url and target.
+The #item template receives the implicit item and supplies non-interactive
+content inside the built-in menuitem.
+
+Targets automatically support right-click, Shift+F10 and the Context Menu key.
+Provide a focusable target and aria-haspopup="menu". Arrow keys, Home/End,
+Enter/Space, Escape, Tab and label-prefix search are supported.
+Submenus open on hover or activation. Native popover top-layer rendering avoids
+ancestor clipping where available; fixed positioning is the fallback.
+Outside pointer/focus, page scrolling and resizing dismiss the menu.
+Global mode is opt-in. Scope it carefully so ordinary browser context menus
+remain available where appropriate.
+
+Theme with --av-context-menu-background, --av-context-menu-color,
+--av-context-menu-border, --av-context-menu-radius and --av-context-menu-hover.

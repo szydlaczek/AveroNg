@@ -1,0 +1,125 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>ContextMenu</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ContextMenu</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Keep relevant actions close to the item you are working with. Open a menu with a right-click
+        or the keyboard.
+      </p>
+      <div class="tags">
+        <span>Nested menus</span><span>Keyboard navigation</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Right-click the workspace, or focus it and press Shift+F10. Try Share → Export to explore
+        nested actions.
+      </p>
+      <div class="example-card">
+        <div
+          #workspace
+          class="workspace"
+          tabindex="0"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="basicMenu.visible()"
+        >
+          <span class="workspace-icon" aria-hidden="true">▧</span>
+          <h3>Your next great project</h3>
+          <p>Right-click to explore workspace actions</p>
+        </div>
+        <av-context-menu
+          #basicMenu
+          [target]="workspace"
+          [model]="items"
+          ariaLabel="Workspace actions"
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template and selection</h2>
+      <p>Each file supplies its own context. Actions below only update the demo message.</p>
+      <div class="example-card files">
+        @for (file of files; track file) {
+          <button
+            class="file"
+            type="button"
+            aria-haspopup="menu"
+            (contextmenu)="openFile($event, file, fileMenu)"
+            (keydown.shift.f10)="openFile($event, file, fileMenu)"
+            (keydown.contextmenu)="openFile($event, file, fileMenu)"
+            (click)="openFile($event, file, fileMenu)"
+          >
+            <span aria-hidden="true">▤</span> {{ file }}
+            <span class="more" aria-hidden="true">⋯</span>
+          </button>
+        }
+        <av-context-menu #fileMenu [model]="fileItems" ariaLabel="File actions">
+          <ng-template #item let-item
+            ><strong>{{ item.label }}</strong>
+            @if (item.badge) {
+              <small>{{ item.badge }}</small>
+            }
+          </ng-template>
+        </av-context-menu>
+      </div>
+      <pre><code>{{ customSnippet }}</code></pre>
+    </section>
+    <section id="global">
+      <h2>Document</h2>
+      <p>
+        Enable a document-wide menu, then right-click outside the examples. Turn it off to restore
+        the browser menu.
+      </p>
+      <div class="example-card">
+        <button
+          avButton
+          variant="secondary"
+          [attr.aria-pressed]="globalEnabled()"
+          (click)="globalEnabled.set(!globalEnabled())"
+        >
+          {{ globalEnabled() ? 'Disable global menu' : 'Enable global menu' }}
+        </button>
+      </div>
+      <av-context-menu [global]="globalEnabled()" [model]="items" ariaLabel="Page actions" />
+    </section>
+    <p class="status" role="status">{{ status() }}</p>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: <code>model</code>, <code>target</code>, <code>global</code>, <code>disabled</code>,
+        <code>ariaLabel</code>. Methods: <code>show(event)</code>, <code>hide(restoreFocus?)</code>.
+        Read <code>visible()</code> and listen to <code>onShow</code>, <code>onHide</code> or
+        <code>onItemClick</code>.
+      </p>
+      <p>
+        Items support label, icon (CSS class), shortcut (display only), badge, items, separator,
+        disabled, visible, command, routerLink, url and target. Custom item templates provide
+        non-interactive content inside the built-in menuitem.
+      </p>
+      <p>
+        Use Up/Down, Home/End to move, Right/Left to enter or leave submenus, Enter/Space to
+        activate and Escape to close and return focus. Typing finds an item by label. Tab closes the
+        menu and continues from the trigger. Give custom targets tabindex="0" and
+        aria-haspopup="menu".
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="global">Document</a
+    ><a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>

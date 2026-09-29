@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'context-menu': { name: 'ContextMenu', description: 'Angular context menus with nested actions, keyboard navigation, custom templates and contextual selection.' },
   breadcrumb: { name: 'Breadcrumb', description: 'Accessible Angular breadcrumb navigation with router links, custom templates, commands and configurable separators.' },
   'file-upload': {
     name: 'FileUpload',

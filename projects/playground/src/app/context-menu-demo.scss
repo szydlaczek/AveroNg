@@ -1,0 +1,51 @@
+.workspace {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed #94b8aa;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #edf8f1, #f7faf8);
+}
+.workspace:focus-visible,
+.file:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+.workspace-icon {
+  font-size: 40px;
+  color: #0f766e;
+}
+.workspace h3 {
+  margin: 12px 0;
+}
+.workspace p {
+  margin: 0;
+}
+.files {
+  display: grid;
+  gap: 8px;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: white;
+  border: 1px solid #e3e9e8;
+  border-radius: 8px;
+  padding: 16px;
+  font: inherit;
+  text-align: left;
+  color: #24443a;
+  cursor: pointer;
+}
+.file:hover {
+  background: #edf6f2;
+}
+.more {
+  margin-left: auto;
+}
+.status {
+  padding: 16px;
+  border-left: 3px solid #0f766e;
+  background: #edf6f2;
+}
