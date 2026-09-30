@@ -27,7 +27,8 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 41);
+  assert.equal(paths.length, 42);
+  assert.ok(paths.includes('/menubar'));
   assert.ok(paths.includes('/menu'));
   assert.ok(paths.includes('/dock'));
   assert.ok(paths.includes('/context-menu'));

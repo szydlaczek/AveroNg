@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  menubar: { name: 'Menubar', description: 'Responsive Angular menubar with nested navigation, keyboard support, commands and customizable item, start and end templates.' },
   menu: { name: 'Menu', description: 'Accessible Angular menus with grouped actions, popup positioning, navigation links and custom templates.' },
   dock: { name: 'Dock', description: 'Accessible Angular dock with four positions, keyboard navigation, custom icons and reduced motion support.' },
   'context-menu': { name: 'ContextMenu', description: 'Angular context menus with nested actions, keyboard navigation, custom templates and contextual selection.' },

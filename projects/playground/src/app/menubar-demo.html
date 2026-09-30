@@ -1,0 +1,102 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>Menubar</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Menubar</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A horizontal navigation bar with nested menus, commands and a compact mobile layout.</p>
+      <div class="tags">
+        <span>Nested menus</span><span>Responsive</span><span>Keyboard navigation</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic and commands</h2>
+      <p>
+        Open Projects to explore nested actions. Commands update the status below; Archive and
+        Settings are disabled.
+      </p>
+      <div class="example-card">
+        <av-menubar inputId="basic-menubar" [model]="items" ariaLabel="Project actions" />
+      </div>
+      <p class="status" role="status">{{ status() }}</p>
+    </section>
+    <section id="template">
+      <h2>Templates</h2>
+      <p>
+        Add content at the start and end, and customize item content. The root context identifies
+        top-level items.
+      </p>
+      <div class="example-card">
+        <av-menubar inputId="template-menubar" [model]="items" ariaLabel="Workspace actions">
+          <ng-template #start><strong class="brand">av.</strong></ng-template>
+          <ng-template #item let-item let-root="root">
+            <span class="custom-label" [class.root-label]="root">{{ item.label }}</span>
+            @if (item.badge != null) {
+              <span class="count">{{ item.badge }}</span>
+            }
+            @if (item.shortcut) {
+              <small>{{ item.shortcut }}</small>
+            }
+          </ng-template>
+          <ng-template #end><span class="avatar" aria-label="Alex Morgan">AM</span></ng-template>
+        </av-menubar>
+      </div>
+    </section>
+    <section id="router">
+      <h2>Router</h2>
+      <p>Navigate to component documentation or open Angular documentation in a new tab.</p>
+      <div class="example-card">
+        <av-menubar inputId="router-menubar" [model]="navigation" ariaLabel="Documentation" />
+      </div>
+    </section>
+    <section id="responsive">
+      <h2>Responsive</h2>
+      <p>
+        Below 960px, the navigation button opens a vertical menu. Nested menus expand inline.
+        Escape, selection and outside interaction close the menu.
+      </p>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: model, inputId, ariaLabel, ariaLabelledBy and buttonLabel. Output: onItemClick, with
+        originalEvent and item. Import AvMenubar, AvMenubarItem and AvMenubarEvent from avero-ui.
+      </p>
+      <p>
+        Items support label, icon (CSS class), badge, shortcut (display only), separator, disabled,
+        visible, nested items, command, routerLink, queryParams, fragment, url and target.
+      </p>
+      <p>
+        Templates: #start, #end and #item. The item template receives the item and root boolean; use
+        non-interactive content because the component supplies the interactive link and submenu
+        indicator. Give each item a meaningful label.
+      </p>
+      <p>
+        Tab enters and exits the menu. Left/Right moves between root items; Up/Down opens a root
+        submenu. Within submenus, Up/Down moves between actions and Right opens nested menus. Left
+        or Escape returns to the parent. Home/End jumps to the first/last action; typing finds
+        labels. Enter/Space activates an item. Disabled and hidden items are skipped.
+      </p>
+      <p>
+        Theme variables: --av-menubar-background, --av-menubar-color, --av-menubar-border,
+        --av-menubar-radius, --av-menubar-hover and --av-menubar-focus.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="template">Templates</a>
+    <a [routerLink]="[]" fragment="router">Router</a
+    ><a [routerLink]="[]" fragment="responsive">Responsive</a>
+    <a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>
