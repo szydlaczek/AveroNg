@@ -1,0 +1,124 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>MegaMenu</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>MegaMenu</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Bring related destinations together in a spacious menu with labeled groups and columns.</p>
+      <div class="tags">
+        <span>Multiple columns</span><span>Horizontal &amp; vertical</span
+        ><span>Keyboard navigation</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Open Workspace to browse three columns of grouped actions. Commands update the status below.
+      </p>
+      <div class="example-card">
+        <av-mega-menu inputId="basic-mega-menu" [model]="items" ariaLabel="Workspace actions" />
+      </div>
+      <p role="status" class="status">{{ status() }}</p>
+    </section>
+    <section id="vertical">
+      <h2>Vertical</h2>
+      <p>A compact vertical bar opens the same grouped panel alongside the selected item.</p>
+      <div class="example-card">
+        <av-mega-menu
+          inputId="vertical-mega-menu"
+          [model]="items"
+          orientation="vertical"
+          ariaLabel="Vertical workspace navigation"
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Templates</h2>
+      <p>
+        Customize the start, end, group headings and item content. Open Explore to see descriptions.
+      </p>
+      <div class="example-card">
+        <av-mega-menu
+          inputId="template-mega-menu"
+          [model]="items"
+          ariaLabel="Custom workspace menu"
+        >
+          <ng-template #start><strong class="brand">av.</strong></ng-template>
+          <ng-template #submenuheader let-item
+            ><span class="group-title">{{ item.label }}</span></ng-template
+          >
+          <ng-template #item let-item let-root="root">
+            <span class="custom-label" [class.root-label]="root"
+              >{{ item.label }}
+              @if (item.description) {
+                <small>{{ item.description }}</small>
+              }
+            </span>
+            @if (item.badge != null) {
+              <span class="count">{{ item.badge }}</span>
+            }
+          </ng-template>
+          <ng-template #end><span class="avatar" aria-label="Alex Morgan">AM</span></ng-template>
+        </av-mega-menu>
+      </div>
+    </section>
+    <section id="router">
+      <h2>Router</h2>
+      <p>Navigate to component pages or open Angular documentation in a new tab.</p>
+      <div class="example-card">
+        <av-mega-menu inputId="router-mega-menu" [model]="navigation" ariaLabel="Documentation" />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: model, orientation ('horizontal' or 'vertical'), inputId, ariaLabel, ariaLabelledBy
+        and buttonLabel. Output: onItemClick with originalEvent and item.
+      </p>
+      <p>
+        AvMegaMenuItem.items is an array of columns. Each column contains AvMegaMenuGroup objects,
+        and each group contains AvMegaMenuAction items. Groups support label, disabled and visible.
+        Actions support label, icon (CSS class), description, badge, shortcut (display only),
+        separator, disabled, visible, command, routerLink, queryParams, fragment, url and target.
+      </p>
+      <p>
+        Use #start and #end for additional content, #submenuheader for group labels, and #item with
+        let-item and let-root="root" for item content. Item templates must contain non-interactive
+        content; the component provides the link and arrow. Give actions and groups meaningful
+        labels.
+      </p>
+      <p>
+        Left/Right moves between horizontal roots; Up/Down moves between vertical roots. Down/Up
+        opens a horizontal panel at the first/last action; Right opens a vertical panel. Within a
+        panel, Up/Down traverses actions and Left/Right moves between groups. Home/End jumps to the
+        first/last action, and typing finds matching labels. Enter/Space activates; Escape restores
+        focus to the root. Tab exits without trapping focus.
+      </p>
+      <p>
+        Below 960px, the menu collapses behind a navigation button and columns stack vertically.
+        Disabled and hidden actions are skipped. Outside interaction and selection dismiss the
+        panel.
+      </p>
+      <p>
+        Theme variables: --av-mega-menu-background, --av-mega-menu-color, --av-mega-menu-border,
+        --av-mega-menu-radius, --av-mega-menu-hover and --av-mega-menu-focus.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="vertical">Vertical</a>
+    <a [routerLink]="[]" fragment="template">Templates</a
+    ><a [routerLink]="[]" fragment="router">Router</a>
+    <a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>

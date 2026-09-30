@@ -49,3 +49,4 @@ export * from './lib/context-menu/context-menu';
 export * from './lib/dock/dock';
 export * from './lib/menu/menu';
 export * from './lib/menubar/menubar';
+export * from './lib/mega-menu/mega-menu';

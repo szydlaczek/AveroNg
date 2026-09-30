@@ -1,0 +1,186 @@
+<div class="mega-menu" [class.vertical]="orientation() === 'vertical'">
+  @if (startTemplate(); as template) {
+    <div class="start"><ng-container [ngTemplateOutlet]="template" /></div>
+  }
+  <button
+    class="toggle"
+    type="button"
+    [attr.aria-label]="buttonLabel()"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="mobileOpen()"
+    [attr.aria-controls]="inputId()"
+    (click)="toggleMobile()"
+    (keydown.escape)="mobileOpen() && toggleMobile()"
+  >
+    <span aria-hidden="true">☰</span>
+  </button>
+  <ul
+    class="root-menu"
+    role="menubar"
+    [id]="inputId()"
+    [class.mobile-open]="mobileOpen()"
+    [attr.aria-orientation]="horizontal() ? 'horizontal' : 'vertical'"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+  >
+    @for (item of model(); track $index; let index = $index) {
+      @if (item.visible !== false) {
+        @if (item.separator) {
+          <li class="separator" role="separator"></li>
+        } @else {
+          <li role="presentation">
+            <ng-container
+              [ngTemplateOutlet]="action"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                root: true,
+                index,
+                path: '' + index,
+                disabled: !!item.disabled,
+              }"
+            />
+            @if (!item.disabled && expanded() === index && hasPanel(item)) {
+              <div
+                class="panel"
+                role="menu"
+                tabindex="-1"
+                [id]="inputId() + '-panel-' + index"
+                [style.width.px]="columns(item).length * 220"
+                [attr.aria-labelledby]="inputId() + '-item-' + index"
+                (keydown)="panelKey($event)"
+              >
+                @for (column of columns(item); track $index; let columnIndex = $index) {
+                  <div class="column" role="presentation">
+                    @for (group of column; track $index; let groupIndex = $index) {
+                      @let groupId =
+                        inputId() + '-group-' + index + '-' + columnIndex + '-' + groupIndex;
+                      <div class="group-heading" [id]="groupId">
+                        @if (groupTemplate(); as template) {
+                          <ng-container
+                            [ngTemplateOutlet]="template"
+                            [ngTemplateOutletContext]="{ $implicit: group }"
+                          />
+                        } @else {
+                          {{ group.label }}
+                        }
+                      </div>
+                      <ul role="group" [attr.aria-labelledby]="groupId">
+                        @for (child of group.items ?? []; track $index; let childIndex = $index) {
+                          @if (child.visible !== false) {
+                            @if (child.separator) {
+                              <li class="separator" role="separator"></li>
+                            } @else {
+                              <li role="presentation">
+                                <ng-container
+                                  [ngTemplateOutlet]="action"
+                                  [ngTemplateOutletContext]="{
+                                    $implicit: child,
+                                    root: false,
+                                    index,
+                                    path:
+                                      index +
+                                      '-' +
+                                      columnIndex +
+                                      '-' +
+                                      groupIndex +
+                                      '-' +
+                                      childIndex,
+                                    disabled: !!group.disabled || !!child.disabled,
+                                  }"
+                                />
+                              </li>
+                            }
+                          }
+                        }
+                      </ul>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </li>
+        }
+      }
+    }
+  </ul>
+  @if (endTemplate(); as template) {
+    <div class="end"><ng-container [ngTemplateOutlet]="template" /></div>
+  }
+</div>
+<ng-template
+  #action
+  let-item
+  let-root="root"
+  let-index="index"
+  let-path="path"
+  let-disabled="disabled"
+>
+  @if (!disabled && !(root && hasPanel(item)) && item.routerLink != null) {
+    <a
+      role="menuitem"
+      [id]="inputId() + '-item-' + path"
+      [attr.data-root]="root ? index : null"
+      [tabindex]="root && tabRoot() === index ? 0 : -1"
+      [attr.aria-label]="item.label"
+      [routerLink]="item.routerLink"
+      [queryParams]="item.queryParams"
+      [fragment]="item.fragment"
+      [attr.target]="item.target"
+      [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+      (focus)="focusedItem($event, index)"
+      (click)="activate($event, item, root, index, disabled)"
+      (keydown)="key($event, root, index)"
+    >
+      <ng-container [ngTemplateOutlet]="content" />
+    </a>
+  } @else {
+    <a
+      role="menuitem"
+      [id]="inputId() + '-item-' + path"
+      [attr.data-root]="root ? index : null"
+      [tabindex]="!disabled && root && tabRoot() === index ? 0 : -1"
+      [attr.aria-label]="item.label"
+      [attr.aria-disabled]="disabled ? 'true' : null"
+      [attr.aria-haspopup]="root && hasPanel(item) ? 'menu' : null"
+      [attr.aria-expanded]="root && hasPanel(item) ? expanded() === index : null"
+      [attr.aria-controls]="root && expanded() === index ? inputId() + '-panel-' + index : null"
+      [attr.href]="!disabled && !(root && hasPanel(item)) ? (item.url ?? null) : null"
+      [attr.target]="item.target"
+      [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+      (focus)="focusedItem($event, index)"
+      (click)="activate($event, item, root, index, disabled)"
+      (keydown)="key($event, root, index)"
+    >
+      <ng-container [ngTemplateOutlet]="content" />
+    </a>
+  }
+  <ng-template #content>
+    @if (itemTemplate(); as template) {
+      <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ $implicit: item, root }"
+      />
+    } @else {
+      @if (item.icon) {
+        <span [class]="item.icon" aria-hidden="true"></span>
+      }
+      <span class="label"
+        >{{ item.label }}
+        @if (item.description) {
+          <small class="description">{{ item.description }}</small>
+        }
+      </span>
+      @if (item.badge != null) {
+        <span class="badge">{{ item.badge }}</span>
+      }
+      @if (item.shortcut) {
+        <small>{{ item.shortcut }}</small>
+      }
+    }
+    @if (root && hasPanel(item)) {
+      <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path [attr.d]="horizontal() || mobile() ? 'M3 4.5 6 7.5 9 4.5' : 'M4.5 3 7.5 6 4.5 9'" />
+      </svg>
+    }
+  </ng-template>
+</ng-template>
