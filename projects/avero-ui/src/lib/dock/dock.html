@@ -1,0 +1,59 @@
+<ul
+  role="menu"
+  [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-orientation]="vertical() ? 'vertical' : 'horizontal'"
+  [attr.tabindex]="tabItem() ? null : 0"
+  (keydown)="key($event)"
+  (focusout)="leave($event)"
+>
+  @for (item of items(); track item; let index = $index) {
+    <li role="presentation">
+      @if (!item.disabled && item.routerLink != null) {
+        <a
+          role="menuitem"
+          [attr.aria-label]="item.label"
+          [tabindex]="tabItem() === item ? 0 : -1"
+          [routerLink]="item.routerLink"
+          [queryParams]="item.queryParams"
+          [fragment]="item.fragment"
+          [attr.target]="item.target"
+          [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+          (focus)="focus(item, $event)"
+          (click)="activate($event, item)"
+        >
+          <ng-container [ngTemplateOutlet]="content" />
+        </a>
+      } @else {
+        <a
+          role="menuitem"
+          [attr.aria-label]="item.label"
+          [attr.aria-disabled]="item.disabled ? 'true' : null"
+          [tabindex]="tabItem() === item ? 0 : -1"
+          [attr.href]="item.disabled ? null : (item.url ?? null)"
+          [attr.target]="item.disabled ? null : item.target"
+          [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+          (focus)="focus(item, $event)"
+          (click)="activate($event, item)"
+        >
+          <ng-container [ngTemplateOutlet]="content" />
+        </a>
+      }
+      <ng-template #content>
+        <span class="content">
+          @if (itemTemplate()) {
+            <ng-container
+              [ngTemplateOutlet]="itemTemplate()!"
+              [ngTemplateOutletContext]="{ $implicit: item, index }"
+            />
+          } @else {
+            <span class="icon" [class]="item.icon || ''" aria-hidden="true">{{
+              item.icon ? '' : item.label.slice(0, 1)
+            }}</span>
+          }
+        </span>
+        <span class="label">{{ item.label }}</span>
+      </ng-template>
+    </li>
+  }
+</ul>

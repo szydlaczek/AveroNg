@@ -1,0 +1,174 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>Dock</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Dock</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A compact launchpad for applications and frequently used actions.</p>
+      <div class="tags">
+        <span>Four positions</span><span>Keyboard navigation</span><span>Reduced motion</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Position and custom icons</h2>
+      <p>
+        Choose an edge, then use Tab to enter the dock and arrow keys to move between applications.
+      </p>
+      <fieldset>
+        <legend>Dock position</legend>
+        @for (option of positions; track option) {
+          <label
+            ><input
+              type="radio"
+              name="dock-position"
+              [value]="option"
+              [checked]="position() === option"
+              (change)="position.set(option)"
+            />
+            {{ option }}</label
+          >
+        }
+      </fieldset>
+      <div class="example-card desktop">
+        <av-dock [model]="items" [position]="position()" ariaLabel="Applications">
+          <ng-template #item let-item
+            ><span class="app-icon" aria-hidden="true">{{ symbols[item.label] }}</span></ng-template
+          >
+        </av-dock>
+      </div>
+      <p>Open Files, Messages or Calendar to explore a sample application window.</p>
+      <av-dialog
+        inputId="dock-application"
+        [header]="application()"
+        [(visible)]="windowVisible"
+        [modal]="true"
+        width="560px"
+        [breakpoints]="{ '640px': '92vw' }"
+      >
+        <p class="sample-note">Sample workspace · demonstration data</p>
+        @switch (application()) {
+          @case ('Files') {
+            <p>Select a document to preview its contents.</p>
+            <ul class="application-list">
+              @for (file of files; track file.name) {
+                <li>
+                  <button
+                    avButton
+                    variant="secondary"
+                    [attr.aria-pressed]="selectedFile() === file.name"
+                    (click)="selectedFile.set(file.name)"
+                  >
+                    {{ file.name }}
+                  </button>
+                </li>
+              }
+            </ul>
+            <div class="file-preview" role="status">
+              @for (file of files; track file.name) {
+                @if (selectedFile() === file.name) {
+                  <h3>{{ file.name }}</h3>
+                  <p>{{ file.content }}</p>
+                }
+              }
+              @if (!selectedFile()) {
+                <p>No document selected.</p>
+              }
+            </div>
+          }
+          @case ('Messages') {
+            <p>Workspace inbox</p>
+            <div class="message-list">
+              <details open>
+                <summary>Alex · Design review</summary>
+                <p>
+                  The new navigation is ready for review. Please check the keyboard flow before
+                  Friday.
+                </p>
+              </details>
+              <details>
+                <summary>Sam · Release checklist</summary>
+                <p>The build is ready. We can review the release checklist together at 14:00.</p>
+              </details>
+              <details>
+                <summary>Jamie · Welcome to the workspace</summary>
+                <p>Project notes and design guidelines are available in Files.</p>
+              </details>
+            </div>
+          }
+          @case ('Calendar') {
+            <h3>September 2026</h3>
+            <p>Upcoming workspace events</p>
+            <ul class="application-list agenda">
+              <li>
+                <time datetime="2026-09-28T10:00">28 Sep · 10:00</time><strong>Design review</strong
+                ><span>Review the navigation and component examples.</span>
+              </li>
+              <li>
+                <time datetime="2026-09-29T14:00">29 Sep · 14:00</time
+                ><strong>Accessibility review</strong
+                ><span>Keyboard navigation, focus and screen reader checks.</span>
+              </li>
+              <li>
+                <time datetime="2026-09-30T11:00">30 Sep · 11:00</time
+                ><strong>Release planning</strong
+                ><span>Agree on the scope of the next release.</span>
+              </li>
+            </ul>
+          }
+        }
+        <ng-template #footer let-close="close"
+          ><button avButton variant="secondary" (click)="close()">Close</button></ng-template
+        >
+      </av-dialog>
+    </section>
+    <section id="links">
+      <h2>Navigation without magnification</h2>
+      <p>
+        Router links and external links retain native navigation. Angular documentation opens in a
+        new tab.
+      </p>
+      <div class="example-card">
+        <av-dock [model]="links" [magnification]="false" ariaLabel="Documentation shortcuts" />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: <code>model</code>, <code>position</code> (bottom, top, left, right),
+        <code>magnification</code>, <code>ariaLabel</code>, <code>ariaLabelledBy</code>. Output:
+        <code>onItemClick</code> with item and originalEvent.
+      </p>
+      <p>
+        Items require a descriptive label and support icon (CSS class), disabled, visible, command,
+        routerLink, queryParams, fragment, url and target. The optional <code>#item</code> template
+        receives the item and index. Supply non-interactive content; the component owns the menuitem
+        and visible label.
+      </p>
+      <p>
+        The menu has one Tab stop. Left/Right move horizontally, Up/Down vertically; Home/End move
+        to the first/last enabled item. Enter/Space activate. Tab and Shift+Tab leave the menu.
+        Disabled items are skipped and hidden items are omitted.
+      </p>
+      <p>
+        Visible labels, focus outlines and targets of at least 64 pixels support accessibility.
+        Motion is disabled with prefers-reduced-motion. Keep custom colors contrasting, provide
+        meaningful labels and verify custom template content. The dock stays in normal layout flow;
+        give its container height to demonstrate edge alignment.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Position</a
+    ><a [routerLink]="[]" fragment="links">Navigation</a
+    ><a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>

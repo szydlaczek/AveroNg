@@ -697,3 +697,33 @@ remain available where appropriate.
 
 Theme with --av-context-menu-background, --av-context-menu-color,
 --av-context-menu-border, --av-context-menu-radius and --av-context-menu-hover.
+
+## Dock
+
+Import `AvDock`, `AvDockItem` and `AvDockPosition` from `avero-ui`.
+
+```html
+<av-dock [model]="items" position="bottom" ariaLabel="Applications">
+  <ng-template #item let-item let-index="index">
+    <span aria-hidden="true" [class]="item.icon"></span>
+  </ng-template>
+</av-dock>
+```
+
+Items require `label` and optionally accept `icon` (CSS class), `command`,
+`disabled`, `visible`, `routerLink`, `queryParams`, `fragment`, `url` and `target`.
+`onItemClick` emits `{ originalEvent, item }`. Positions: bottom (default), top,
+left and right. The dock aligns inside its own layout box, without a fixed overlay.
+Set its height in an application container to position it along an edge.
+`magnification` defaults to true and can be disabled.
+
+Accessibility: name the menu with `ariaLabel` or `ariaLabelledBy`. Visible labels
+remain alongside custom icons. Templates must contain only non-interactive content.
+One roving Tab stop, orientation-aware arrow keys, Home/End and Enter/Space support
+keyboard operation; Tab leaves normally. Disabled items are skipped and cannot
+activate, hidden items are omitted, and focus recovers if the active item is removed.
+Targets are at least 64px. Reduced-motion and forced-colors preferences are supported.
+Verify contrast and accessible names when customizing the theme or templates.
+
+Theme variables: `--av-dock-background`, `--av-dock-border`, `--av-dock-radius`,
+`--av-dock-color`, `--av-dock-hover`, `--av-dock-focus`.

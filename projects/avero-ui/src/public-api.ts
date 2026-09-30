@@ -46,3 +46,4 @@ export type { AvTooltipPosition, AvTooltipOptions } from './lib/tooltip/tooltip'
 export * from './lib/file-upload/file-upload';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/context-menu/context-menu';
+export * from './lib/dock/dock';

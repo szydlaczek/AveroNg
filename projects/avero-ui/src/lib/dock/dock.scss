@@ -1,0 +1,109 @@
+:host {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: center;
+  align-items: end;
+}
+:host([data-position='top']) {
+  align-items: start;
+}
+:host([data-position='left']) {
+  justify-content: start;
+  align-items: center;
+}
+:host([data-position='right']) {
+  justify-content: end;
+  align-items: center;
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  box-sizing: border-box;
+  background: var(--av-dock-background, #fff);
+  border: 1px solid var(--av-dock-border, #94b8aa);
+  border-radius: var(--av-dock-radius, 16px);
+}
+:host([data-position='left']) ul,
+:host([data-position='right']) ul {
+  flex-direction: column;
+}
+li {
+  min-width: 0;
+  max-width: 100%;
+}
+a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+  min-height: 64px;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--av-dock-color, #24443a);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+a:hover:not([aria-disabled='true']),
+a:focus-visible {
+  background: var(--av-dock-hover, #edf6f2);
+}
+a:focus-visible,
+ul:focus-visible {
+  outline: 3px solid var(--av-dock-focus, #0f766e);
+  outline-offset: 2px;
+}
+[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.55;
+}
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  transition: transform 160ms ease;
+  pointer-events: none;
+}
+.icon {
+  font-size: 26px;
+  font-weight: 600;
+}
+.label {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+:host(:not(.no-magnification)) a:hover:not([aria-disabled='true']) .content,
+:host(:not(.no-magnification)) a:focus-visible .content {
+  transform: scale(1.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    transition: none;
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  ul,
+  a {
+    border: 1px solid CanvasText;
+  }
+  [aria-disabled='true'] {
+    color: GrayText;
+    opacity: 1;
+  }
+  a:focus-visible,
+  ul:focus-visible {
+    outline-color: Highlight;
+  }
+}
