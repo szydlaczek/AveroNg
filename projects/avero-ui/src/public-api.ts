@@ -47,3 +47,4 @@ export * from './lib/file-upload/file-upload';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/context-menu/context-menu';
 export * from './lib/dock/dock';
+export * from './lib/menu/menu';

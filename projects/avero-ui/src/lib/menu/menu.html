@@ -1,0 +1,128 @@
+<div
+  #panel
+  class="panel"
+  [class.popup]="popup()"
+  [class.open]="visible()"
+  [attr.popover]="popup() ? 'manual' : null"
+  (focusout)="leave($event)"
+>
+  @if (startTemplate(); as template) {
+    <div class="slot"><ng-container [ngTemplateOutlet]="template" /></div>
+  }
+  <ul
+    role="menu"
+    [id]="inputId()"
+    aria-orientation="vertical"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+    [attr.tabindex]="tabItem() ? -1 : 0"
+    (keydown)="key($event)"
+  >
+    @for (entry of model(); track entry; let index = $index) {
+      @if (entry.visible !== false) {
+        @if (entry.separator) {
+          <li role="separator" class="separator"></li>
+        } @else if (entry.items) {
+          <li role="presentation">
+            <div class="group-heading" [id]="inputId() + '-group-' + index">
+              @if (groupTemplate(); as template) {
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{ $implicit: entry }"
+                />
+              } @else {
+                {{ entry.label }}
+              }
+            </div>
+            <ul role="group" [attr.aria-labelledby]="inputId() + '-group-' + index">
+              @for (item of entry.items; track item) {
+                @if (item.visible !== false) {
+                  @if (item.separator) {
+                    <li role="separator" class="separator"></li>
+                  } @else {
+                    <li role="presentation">
+                      <ng-container
+                        [ngTemplateOutlet]="action"
+                        [ngTemplateOutletContext]="{
+                          $implicit: item,
+                          disabled: !!item.disabled || !!entry.disabled,
+                        }"
+                      />
+                    </li>
+                  }
+                }
+              }
+            </ul>
+          </li>
+        } @else {
+          <li role="presentation">
+            <ng-container
+              [ngTemplateOutlet]="action"
+              [ngTemplateOutletContext]="{ $implicit: entry, disabled: !!entry.disabled }"
+            />
+          </li>
+        }
+      }
+    }
+  </ul>
+  @if (endTemplate(); as template) {
+    <div class="slot"><ng-container [ngTemplateOutlet]="template" /></div>
+  }
+</div>
+<ng-template #action let-item let-disabled="disabled">
+  @if (!disabled && item.routerLink != null) {
+    <a
+      role="menuitem"
+      [tabindex]="tabItem() === item ? 0 : -1"
+      [attr.aria-label]="item.label"
+      [routerLink]="item.routerLink"
+      [queryParams]="item.queryParams"
+      [fragment]="item.fragment"
+      [attr.target]="item.target"
+      [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+      (focus)="focus(item, $event)"
+      (click)="activate($event, item, disabled)"
+      ><ng-container [ngTemplateOutlet]="content"
+    /></a>
+  } @else if (!disabled && item.url) {
+    <a
+      role="menuitem"
+      [tabindex]="tabItem() === item ? 0 : -1"
+      [attr.aria-label]="item.label"
+      [href]="item.url"
+      [attr.target]="item.target"
+      [attr.rel]="item.target === '_blank' ? 'noopener noreferrer' : null"
+      (focus)="focus(item, $event)"
+      (click)="activate($event, item, disabled)"
+      ><ng-container [ngTemplateOutlet]="content"
+    /></a>
+  } @else {
+    <button
+      type="button"
+      role="menuitem"
+      [tabindex]="!disabled && tabItem() === item ? 0 : -1"
+      [attr.aria-label]="item.label"
+      [attr.aria-disabled]="disabled ? 'true' : null"
+      (focus)="focus(item, $event)"
+      (click)="activate($event, item, disabled)"
+    >
+      <ng-container [ngTemplateOutlet]="content" />
+    </button>
+  }
+  <ng-template #content>
+    @if (itemTemplate(); as template) {
+      <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: item }" />
+    } @else {
+      @if (item.icon) {
+        <span [class]="item.icon" aria-hidden="true"></span>
+      }
+      <span class="label">{{ item.label }}</span>
+      @if (item.badge != null) {
+        <span class="badge">{{ item.badge }}</span>
+      }
+      @if (item.shortcut) {
+        <small>{{ item.shortcut }}</small>
+      }
+    }
+  </ng-template>
+</ng-template>

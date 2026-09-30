@@ -105,9 +105,13 @@ a {
     monospace;
 }
 .nav-group {
-  margin: 0 12px 10px;
-  color: #758580;
-  font-size: 12px;
+  margin: 20px 0 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #c9d9d3;
+  color: #24443a;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.4;
 }
 nav {
   display: grid;
@@ -197,7 +201,6 @@ a:focus-visible {
   }
   .sidebar-heading,
   .nav-title,
-  .nav-group,
   .sidebar-note {
     display: none;
   }

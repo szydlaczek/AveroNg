@@ -727,3 +727,28 @@ Verify contrast and accessible names when customizing the theme or templates.
 
 Theme variables: `--av-dock-background`, `--av-dock-border`, `--av-dock-radius`,
 `--av-dock-color`, `--av-dock-hover`, `--av-dock-focus`.
+
+## Menu
+
+Import `AvMenu` and `AvMenuItem` from `avero-ui`. Use `[model]="items"` for a
+static menu or `[popup]="true"` with `menu.toggle(event)` / `menu.show(event)`
+for an anchored popup. `hide(restoreFocus?)` closes it; `visible()` reports its
+state. Outputs: `onShow`, `onHide`, `onItemClick` (`{ originalEvent, item }`).
+
+Items support label, icon (CSS class), badge, shortcut (display only), separator,
+disabled, visible, command, routerLink, queryParams, fragment, url and target.
+Use `items` for one level of labeled groups. Name the menu with `ariaLabel` or
+`ariaLabelledBy`; `inputId` identifies the menu for trigger relationships.
+Templates `#item` and `#submenuheader` receive the item. `#start` and `#end`
+provide content outside the menu. Keep item/group templates non-interactive.
+
+Up/Down, Home/End, typeahead and Enter/Space provide keyboard navigation.
+Disabled actions are skipped. Popup Escape/selection returns focus; Tab closes
+and continues from the trigger. Outside click/focus dismisses without restoring
+focus. Trigger ARIA attributes are managed while open and restored on close;
+set aria-haspopup="menu" and bind aria-expanded/aria-controls in your template
+so the relationship is exposed before first use. Menu targets are at least 44px.
+
+Theme variables: `--av-menu-background`, `--av-menu-color`, `--av-menu-border`,
+`--av-menu-radius`, `--av-menu-hover`, `--av-menu-focus`. Preserve contrast when
+customizing colors, and provide meaningful labels for actions and groups.

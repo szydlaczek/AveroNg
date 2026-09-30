@@ -1,0 +1,102 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>Menu</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Menu</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>A compact list of commands and navigation links, inline or in a popup.</p>
+      <div class="tags"><span>Groups</span><span>Popup</span><span>Keyboard navigation</span></div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Choose an action. Demo commands update the status below.</p>
+      <div class="example-card"><av-menu [model]="items" ariaLabel="Document actions" /></div>
+    </section>
+    <section id="groups">
+      <h2>Groups and navigation</h2>
+      <p>
+        Organize actions into one level of labeled groups. Angular documentation opens in a new tab.
+      </p>
+      <div class="example-card"><av-menu [model]="groups" ariaLabel="Workspace navigation" /></div>
+    </section>
+    <section id="popup">
+      <h2>Popup</h2>
+      <p>Open the menu, move with Up/Down and close with Escape. Focus returns to the trigger.</p>
+      <div class="example-card">
+        <button
+          avButton
+          (click)="popupMenu.toggle($event)"
+          (keydown.arrowdown)="$event.preventDefault(); popupMenu.show($event)"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="popupMenu.visible()"
+          [attr.aria-controls]="popupMenu.inputId()"
+        >
+          Actions <span aria-hidden="true">⌄</span>
+        </button>
+        <av-menu
+          #popupMenu
+          inputId="workspace-popup-menu"
+          [model]="groups"
+          [popup]="true"
+          ariaLabel="Workspace actions"
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Templates</h2>
+      <div class="example-card">
+        <av-menu [model]="[{ label: 'Account', items: account }]" ariaLabel="Account actions">
+          <ng-template #start><strong class="brand">AVERO WORKSPACE</strong></ng-template>
+          <ng-template #submenuheader let-item
+            ><span>{{ item.label }}</span></ng-template
+          >
+          <ng-template #item let-item
+            ><span class="custom-label">{{ item.label }}</span
+            ><span class="count">{{ item.badge }}</span></ng-template
+          >
+          <ng-template #end><span class="account">Alex Morgan · Designer</span></ng-template>
+        </av-menu>
+      </div>
+    </section>
+    <p class="status" role="status">{{ status() }}</p>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: model, popup, inputId, ariaLabel, ariaLabelledBy. Methods: toggle(event),
+        show(event), hide(restoreFocus?). Read visible() and listen to onShow, onHide and
+        onItemClick.
+      </p>
+      <p>
+        Items support label, icon (CSS class), badge, shortcut (display only), separator, disabled,
+        visible, command, routerLink, queryParams, fragment, url and target. Use items for one level
+        of groups.
+      </p>
+      <p>
+        Templates: #item and #submenuheader receive the item; #start and #end add content outside
+        the menu. Item and group templates must contain non-interactive content. Give every action
+        and group a meaningful label.
+      </p>
+      <p>
+        One Tab stop, Up/Down, Home/End, typing to find an action and Enter/Space activation.
+        Disabled actions are skipped. Popup menus close on Escape, selection, outside click or Tab;
+        Tab continues from the trigger. Focus returns on Escape or selection. Targets are at least
+        44px high; maintain text and focus contrast when overriding theme colors.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="groups">Groups</a
+    ><a [routerLink]="[]" fragment="popup">Popup</a
+    ><a [routerLink]="[]" fragment="template">Templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>
