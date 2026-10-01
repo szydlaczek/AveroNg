@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.chart-container {
+  position: relative;
+  max-width: 100%;
+}
+canvas {
+  display: block;
+  max-width: 100%;
+}
+.error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  color: #9f1239;
+  background: #fff1f2;
+}

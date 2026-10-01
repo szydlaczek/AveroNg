@@ -2,6 +2,7 @@
   "name": "avero-ui",
   "version": "0.0.1",
   "peerDependencies": {
+    "chart.js": "^4.5.1",
     "@angular/router": "^22.1.0",
     "@angular/forms": "^22.1.0",
     "@angular/common": "^22.1.0",

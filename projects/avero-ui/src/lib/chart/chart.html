@@ -1,0 +1,15 @@
+<div class="chart-container" [style.width]="width()" [style.height]="height()">
+  <canvas
+    #canvas
+    role="img"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+    [attr.aria-describedby]="ariaDescribedBy()"
+  >
+    {{ ariaLabel() }}
+  </canvas>
+  @if (error()) {
+    <p class="error" role="alert">Unable to render chart.</p>
+  }
+</div>
+<ng-content />

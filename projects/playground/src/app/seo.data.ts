@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  chart: { name: 'Chart', description: 'Angular charts powered by Chart.js with responsive bar, line, pie, doughnut, radar, polar area and mixed charts, live updates and accessible data tables.' },
   'tiered-menu': { name: 'TieredMenu', description: 'Accessible Angular tiered menu with cascading submenus, anchored popup mode, keyboard navigation and custom item templates.' },
   'panel-menu': { name: 'PanelMenu', description: 'Accessible Angular panel menu with nested navigation, single or multiple expanded sections, controlled state and custom templates.' },
   'mega-menu': { name: 'MegaMenu', description: 'Accessible Angular mega menu with grouped columns, horizontal and vertical layouts, responsive navigation and custom templates.' },

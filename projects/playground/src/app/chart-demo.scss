@@ -1,0 +1,55 @@
+.example-card {
+  padding: 24px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.status {
+  padding: 14px 18px;
+  border-left: 3px solid #0f766e;
+  background: #edf6f2;
+}
+details {
+  margin-top: 16px;
+  color: #24443a;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 8px 0;
+}
+summary:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 4px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+caption {
+  text-align: left;
+  padding: 10px;
+  font-weight: 600;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid #dfe7e4;
+}
+thead {
+  background: #edf6f2;
+}
+@media (max-width: 480px) {
+  .example-card {
+    padding: 12px;
+  }
+}
