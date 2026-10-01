@@ -53,3 +53,4 @@ export * from './lib/mega-menu/mega-menu';
 export * from './lib/panel-menu/panel-menu';
 export * from './lib/tiered-menu/tiered-menu';
 export * from './lib/chart/chart';
+export * from './lib/message/message';

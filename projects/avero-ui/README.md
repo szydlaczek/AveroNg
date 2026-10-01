@@ -752,3 +752,25 @@ so the relationship is exposed before first use. Menu targets are at least 44px.
 Theme variables: `--av-menu-background`, `--av-menu-color`, `--av-menu-border`,
 `--av-menu-radius`, `--av-menu-hover`, `--av-menu-focus`. Preserve contrast when
 customizing colors, and provide meaningful labels for actions and groups.
+
+## Message
+
+Import AvMessage from avero-ui to display inline feedback.
+
+```html
+<av-message severity="success">Success: changes saved.</av-message>
+<av-message severity="error" variant="simple" avSize="sm">
+  Error: username is required.
+</av-message>
+```
+
+Inputs: severity (success, info, warn, error, secondary, contrast), variant
+(filled, outlined, simple), avSize (sm, md, lg), text, icon (CSS class) and
+messageRole (alert, status, none). Defaults are info, filled and md.
+Projected content and text are both rendered; #icon replaces the decorative icon.
+
+Errors default to alert and other severities to status. Use messageRole="none"
+for static content or within an existing live region. Put meaning in the message
+text, and use aria-describedby on inputs to associate validation feedback.
+Theme with --av-message-color, --av-message-background, --av-message-border and
+--av-message-radius.

@@ -1,0 +1,127 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Messages <span>/</span> <strong>Message</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Message</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Clear feedback, right where it matters. Inline messages for updates, guidance and form
+        validation.
+      </p>
+      <div class="tags">
+        <span>Six severities</span><span>Three variants</span><span>Accessible feedback</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <div class="example-card">
+        <av-message messageRole="none">Info: your workspace is up to date.</av-message>
+      </div>
+    </section>
+    <section id="severity">
+      <h2>Severity</h2>
+      <p>Use words and icons alongside color to communicate the meaning.</p>
+      <div class="example-card stack">
+        @for (severity of severities; track severity) {
+          <av-message [severity]="severity" messageRole="none"
+            >{{ severity }}: an example inline message.</av-message
+          >
+        }
+      </div>
+    </section>
+    <section id="variants">
+      <h2>Outlined and simple</h2>
+      <div class="example-card variants">
+        @for (severity of severities; track severity) {
+          <av-message [severity]="severity" variant="outlined" messageRole="none"
+            >{{ severity }}: outlined message.</av-message
+          ><av-message [severity]="severity" variant="simple" messageRole="none"
+            >{{ severity }}: simple message.</av-message
+          >
+        }
+      </div>
+    </section>
+    <section id="sizes">
+      <h2>Sizes</h2>
+      <div class="example-card stack">
+        @for (size of sizes; track size) {
+          <av-message [avSize]="size" messageRole="none">Info: {{ size }} message.</av-message>
+        }
+      </div>
+    </section>
+    <section id="custom">
+      <h2>Custom content</h2>
+      <div class="example-card">
+        <av-message severity="success" messageRole="none"
+          ><ng-template #icon><span class="avatar">A</span></ng-template
+          ><strong>Your team is ready.</strong><br />Invite a colleague to start
+          collaborating.</av-message
+        >
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Forms</h2>
+      <p>Submit an empty name to see the error. This example does not send data.</p>
+      <form class="example-card stack" novalidate (submit)="submit($event)">
+        <label for="message-name">Username (required)</label
+        ><input
+          avInput
+          id="message-name"
+          name="username"
+          autocomplete="username"
+          required
+          [value]="name()"
+          (input)="update($event)"
+          [attr.aria-invalid]="submitted() && !name().trim() ? 'true' : null"
+          [attr.aria-describedby]="submitted() && !name().trim() ? 'message-name-error' : null"
+        />
+        @if (submitted() && !name().trim()) {
+          <av-message id="message-name-error" severity="error" variant="simple" avSize="sm"
+            >Error: username is required.</av-message
+          >
+        }
+        <button avButton type="submit">Validate</button>
+        <div role="status" aria-atomic="true">
+          @if (saved()) {
+            <av-message severity="success" messageRole="none"
+              >Success: username accepted. Nothing was sent.</av-message
+            >
+          }
+        </div>
+      </form>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Inputs: severity (info by default), variant (filled, outlined, simple), avSize (sm, md, lg),
+        text, icon (application CSS class), and messageRole (alert, status, none). Project content
+        or supply text; #icon overrides the icon class and default symbol.
+      </p>
+      <p>
+        Errors default to role="alert"; other messages use role="status". Use messageRole="none" for
+        static examples or when a parent already announces updates. Icons are decorative. Keep
+        meaningful labels in the text and connect validation messages to their fields with
+        aria-describedby.
+      </p>
+      <p>
+        Theme with --av-message-color, --av-message-background, --av-message-border and
+        --av-message-radius. Check contrast when overriding colors.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="severity">Severity</a
+    ><a [routerLink]="[]" fragment="variants">Variants</a
+    ><a [routerLink]="[]" fragment="sizes">Sizes</a
+    ><a [routerLink]="[]" fragment="custom">Custom content</a
+    ><a [routerLink]="[]" fragment="forms">Forms</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

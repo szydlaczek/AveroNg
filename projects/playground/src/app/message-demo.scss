@@ -1,0 +1,28 @@
+.stack {
+  display: grid;
+  gap: 14px;
+}
+.variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #166534;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+}
+form button {
+  justify-self: start;
+}
+@media (max-width: 1000px) {
+  .variants {
+    grid-template-columns: 1fr;
+  }
+}
