@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'panel-menu': { name: 'PanelMenu', description: 'Accessible Angular panel menu with nested navigation, single or multiple expanded sections, controlled state and custom templates.' },
   'mega-menu': { name: 'MegaMenu', description: 'Accessible Angular mega menu with grouped columns, horizontal and vertical layouts, responsive navigation and custom templates.' },
   menubar: { name: 'Menubar', description: 'Responsive Angular menubar with nested navigation, keyboard support, commands and customizable item, start and end templates.' },
   menu: { name: 'Menu', description: 'Accessible Angular menus with grouped actions, popup positioning, navigation links and custom templates.' },

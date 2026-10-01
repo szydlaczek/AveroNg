@@ -50,3 +50,4 @@ export * from './lib/dock/dock';
 export * from './lib/menu/menu';
 export * from './lib/menubar/menubar';
 export * from './lib/mega-menu/mega-menu';
+export * from './lib/panel-menu/panel-menu';

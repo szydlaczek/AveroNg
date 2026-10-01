@@ -1,0 +1,108 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.panel-menu {
+  display: grid;
+  gap: 8px;
+  color: var(--av-panel-menu-color, #24443a);
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+.panel {
+  border: 1px solid var(--av-panel-menu-border, #94b8aa);
+  border-radius: var(--av-panel-menu-radius, 10px);
+  background: var(--av-panel-menu-background, #fff);
+  padding: 5px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tree {
+  padding: 4px 0 4px 12px;
+}
+[role='group'] {
+  padding-left: 20px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 5px;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.header {
+  font-weight: 600;
+}
+.action:hover:not([aria-disabled='true']),
+.header[aria-expanded='true'] {
+  background: var(--av-panel-menu-hover, #edf6f2);
+}
+.action:focus-visible,
+[role='treeitem']:focus-visible > .action {
+  outline: 2px solid var(--av-panel-menu-focus, #0f766e);
+  outline-offset: -2px;
+  background: var(--av-panel-menu-hover, #edf6f2);
+}
+[role='treeitem']:focus-visible {
+  outline: none;
+}
+.action[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+.label {
+  flex: 1;
+}
+.badge {
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: #e4f2ed;
+}
+small {
+  color: #52685e;
+  white-space: nowrap;
+}
+.chevron {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chevron.expanded {
+  transform: rotate(90deg);
+}
+.separator {
+  height: 1px;
+  margin: 5px;
+  background: var(--av-panel-menu-border, #94b8aa);
+}
+@media (forced-colors: active) {
+  .action[aria-disabled='true'] {
+    color: GrayText;
+    opacity: 1;
+  }
+  .action:focus-visible,
+  [role='treeitem']:focus-visible > .action {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,129 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>PanelMenu</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>PanelMenu</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Expandable panels combine compact navigation with a tree of nested actions.</p>
+      <div class="tags">
+        <span>Nested navigation</span><span>Controlled state</span><span>Keyboard support</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Open Files, then Documents to explore nested actions. Opening another root panel closes the
+        previous one.
+      </p>
+      <div class="example-card">
+        <av-panel-menu inputId="basic-panel-menu" [model]="items" ariaLabel="File navigation" />
+      </div>
+      <p class="status" role="status">{{ status() }}</p>
+    </section>
+    <section id="multiple">
+      <h2>Multiple</h2>
+      <p>Allow several root panels to stay open at the same time.</p>
+      <div class="example-card">
+        <av-panel-menu
+          inputId="multiple-panel-menu"
+          [model]="multipleItems"
+          [multiple]="true"
+          ariaLabel="Multiple panels"
+        />
+      </div>
+    </section>
+    <section id="controlled">
+      <h2>Controlled</h2>
+      <p>
+        Use two-way model binding and update expanded on items to control the menu programmatically.
+      </p>
+      <div class="controls">
+        <button avButton (click)="setAll(true)">Expand all</button
+        ><button avButton (click)="setAll(false)">Collapse all</button>
+      </div>
+      <div class="example-card">
+        <av-panel-menu
+          inputId="controlled-panel-menu"
+          [(model)]="controlled"
+          [multiple]="true"
+          ariaLabel="Controlled panels"
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>
+        Customize item content, badges and displayed shortcuts. Arrow icons stay aligned with the
+        label.
+      </p>
+      <div class="example-card">
+        <av-panel-menu inputId="template-panel-menu" [model]="mail" ariaLabel="Account navigation">
+          <ng-template #item let-item let-root="root"
+            ><span class="custom-label" [class.root-label]="root">{{ item.label }}</span>
+            @if (item.badge != null) {
+              <span class="count">{{ item.badge }}</span>
+            }
+            @if (item.shortcut) {
+              <small>{{ item.shortcut }}</small>
+            }
+          </ng-template>
+        </av-panel-menu>
+      </div>
+    </section>
+    <section id="router">
+      <h2>Router and commands</h2>
+      <p>Navigate to component pages, open an external link or select Help to run a command.</p>
+      <div class="example-card">
+        <av-panel-menu inputId="router-panel-menu" [model]="navigation" ariaLabel="Documentation" />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: model, multiple (false by default), inputId, ariaLabel and ariaLabelledBy. Outputs:
+        modelChange, onItemClick, onExpand and onCollapse. Event payloads contain originalEvent and
+        item.
+      </p>
+      <p>
+        AvPanelMenuItem supports label, icon (CSS class), badge, shortcut (display only), expanded,
+        disabled, visible, separator, nested items, command, routerLink, queryParams, fragment, url
+        and target. The component updates its model immutably; bind [(model)] to receive updates.
+        Replace the model or its items when changing state programmatically. Single mode displays
+        only the first expanded root if multiple roots are marked expanded.
+      </p>
+      <p>
+        The #item template receives the item, root and expanded context. Use non-interactive
+        template content; the component supplies the button or link. Give every item a meaningful
+        label.
+      </p>
+      <p>
+        Root buttons expose aria-expanded and aria-controls with labeled regions. Nested entries use
+        tree, treeitem and group roles. One Tab stop enters the menu; Tab exits. Up/Down traverses
+        visible enabled entries, Home/End jumps to the first/last header or tree entry, Right
+        expands or enters a branch, and Left collapses or returns to its parent. Enter/Space
+        activates. Typing finds labels. Hidden and disabled entries are skipped.
+      </p>
+      <p>
+        Theme variables: --av-panel-menu-background, --av-panel-menu-color, --av-panel-menu-border,
+        --av-panel-menu-radius, --av-panel-menu-hover and --av-panel-menu-focus.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="multiple">Multiple</a>
+    <a [routerLink]="[]" fragment="controlled">Controlled</a
+    ><a [routerLink]="[]" fragment="template">Template</a>
+    <a [routerLink]="[]" fragment="router">Router</a><a [routerLink]="[]" fragment="usage">Usage</a
+    ><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>

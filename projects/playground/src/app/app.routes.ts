@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'panel-menu', loadComponent: () => import('./panel-menu-demo').then((module) => module.PanelMenuDemo) },
   { path: 'mega-menu', loadComponent: () => import('./mega-menu-demo').then((module) => module.MegaMenuDemo) },
   { path: 'menubar', loadComponent: () => import('./menubar-demo').then((module) => module.MenubarDemo) },
   { path: 'menu', loadComponent: () => import('./menu-demo').then((module) => module.MenuDemo) },
