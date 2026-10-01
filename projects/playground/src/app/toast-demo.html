@@ -1,0 +1,114 @@
+<av-toast [position]="position()" />
+<av-toast key="custom" position="bottom-center"
+  ><ng-template #message let-message let-close="closeFn"
+    ><strong>{{ message.summary }}</strong>
+    <p>{{ message.detail }}</p>
+    <button avButton avSize="sm" (click)="result.set('Draft kept.'); close()">
+      Keep draft
+    </button></ng-template
+  ></av-toast
+>
+<av-toast key="headless" position="top-center"
+  ><ng-template #headless let-message let-close="closeFn"
+    ><div class="custom-toast">
+      <strong>{{ message.summary }}</strong>
+      <p>{{ message.detail }}</p>
+      <button avButton variant="secondary" avSize="sm" (click)="close()">Done</button>
+    </div></ng-template
+  ></av-toast
+>
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Messages <span>/</span> <strong>Toast</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Toast</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Brief updates without interrupting your workflow. Show notifications anywhere in your
+        application through a shared service.
+      </p>
+      <div class="tags">
+        <span>Seven positions</span><span>Timed or sticky</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Severity</h2>
+      <p>
+        Notifications disappear after five seconds. Hover over a toast or focus its controls to
+        pause the timer.
+      </p>
+      <div class="example-card actions">
+        @for (severity of severities; track severity) {
+          <button avButton variant="secondary" (click)="show(severity)">{{ severity }}</button>
+        }
+      </div>
+    </section>
+    <section id="position">
+      <h2>Position</h2>
+      <div class="example-card actions">
+        @for (place of positions; track place) {
+          <button avButton variant="secondary" (click)="at(place)">{{ place }}</button>
+        }
+      </div>
+    </section>
+    <section id="multiple">
+      <h2>Multiple and sticky</h2>
+      <div class="example-card actions">
+        <button avButton (click)="multiple()">Show multiple</button
+        ><button avButton variant="secondary" (click)="show('info', true)">Show sticky</button
+        ><button avButton variant="ghost" (click)="service.clear()">Clear all</button>
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template and headless</h2>
+      <p>
+        Use #message to replace the content or #headless for a fully custom card. Both receive the
+        message and a closeFn callback.
+      </p>
+      <div class="example-card actions">
+        <button avButton (click)="custom()">Show custom message</button
+        ><button avButton variant="secondary" (click)="showHeadless()">Show headless</button>
+      </div>
+      <p role="status">{{ result() }}</p>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        AvToast inputs: key (empty by default), position (top-right), life (5000 ms) and
+        closeAriaLabel. onClose emits the message and a reason: close, timeout or clear.
+      </p>
+      <p>
+        Messages accept key, severity, summary, detail, life, sticky, closable and data. addAll
+        preserves message order. clear() clears all outlets; clear(key) clears one channel. A
+        message is shown only by mounted outlets whose key matches; messages are not queued before
+        an outlet exists. Use one outlet per key and the same service instance for the outlet and
+        its callers.
+      </p>
+      <p>
+        Errors use role="alert"; other messages use role="status". Opening does not move focus.
+        Close buttons support Enter and Space. Focus and hover independently pause expiry; important
+        information should use sticky messages. Headless templates must supply their own accessible
+        close action.
+      </p>
+      <p>
+        The outlet uses the native popover top layer where available and a fixed-position fallback.
+        Width adapts to the viewport; long stacks scroll. Reduced motion is respected. Configure
+        --av-toast-width and --av-toast-z-index (fallback); standard cards also use Message theme
+        variables.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Severity</a
+    ><a [routerLink]="[]" fragment="position">Position</a
+    ><a [routerLink]="[]" fragment="multiple">Multiple and sticky</a
+    ><a [routerLink]="[]" fragment="template">Templates</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

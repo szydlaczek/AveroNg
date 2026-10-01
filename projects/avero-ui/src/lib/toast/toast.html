@@ -1,0 +1,60 @@
+<div
+  #panel
+  popover="manual"
+  class="outlet"
+  [class.open]="entries().length"
+  [attr.data-position]="position()"
+>
+  @for (entry of entries(); track entry.id) {
+    <div
+      class="card"
+      [attr.data-toast-id]="entry.id"
+      (mouseenter)="pause(entry, 'hover')"
+      (mouseleave)="resume(entry, 'hover')"
+      (focusin)="pause(entry, 'focus')"
+      (focusout)="resume(entry, 'focus', $event)"
+    >
+      @if (headlessTemplate(); as template) {
+        <div
+          [attr.role]="entry.message.severity === 'error' ? 'alert' : 'status'"
+          aria-atomic="true"
+        >
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{ $implicit: entry.message, closeFn: entry.close }"
+          />
+        </div>
+      } @else {
+        <av-message [severity]="entry.message.severity ?? 'info'">
+          <div class="body">
+            @if (messageTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ $implicit: entry.message, closeFn: entry.close }"
+              />
+            } @else {
+              @if (entry.message.summary) {
+                <strong>{{ entry.message.summary }}</strong>
+              }
+              @if (entry.message.detail) {
+                <p>{{ entry.message.detail }}</p>
+              }
+            }
+          </div>
+        </av-message>
+        @if (entry.message.closable !== false) {
+          <button
+            class="close"
+            type="button"
+            [attr.aria-label]="
+              closeAriaLabel() + (entry.message.summary ? ': ' + entry.message.summary : '')
+            "
+            (click)="entry.close()"
+          >
+            ×
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

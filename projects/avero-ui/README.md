@@ -774,3 +774,33 @@ for static content or within an existing live region. Put meaning in the message
 text, and use aria-describedby on inputs to associate validation feedback.
 Theme with --av-message-color, --av-message-background, --av-message-border and
 --av-message-radius.
+
+## Toast
+
+Mount AvToast in your application shell and inject AvToastService into callers.
+
+```html
+<av-toast position="top-right" />
+```
+
+```typescript
+toast.add({ severity: 'success', summary: 'Saved', detail: 'Changes saved.', life: 5000 });
+toast.addAll([{ summary: 'One' }, { summary: 'Two', sticky: true }]);
+toast.clear();
+```
+
+Use one mounted outlet per key and the same service instance for callers and
+outlets. Messages sent before mounting are not queued. Inputs: key, position,
+life, closeAriaLabel. Position supports top-left/center/right, bottom-left/center/right
+and center. Message fields: key, severity, summary, detail, life, sticky,
+closable and data. clear(key) clears one channel; clear() clears all.
+onClose emits { message, reason } with close, timeout or clear.
+
+#message and #headless templates receive the message and closeFn callback.
+Headless templates supply their own accessible close action. Hover and focus
+independently pause the remaining lifetime. Use sticky for important content.
+Errors use alert; other severities use status. Opening does not steal focus.
+Timers and subscriptions are removed on destruction; notifications run only
+in the browser. The native popover top layer avoids clipping where supported,
+with a fixed-position fallback. Reduced motion is respected.
+Theme using --av-toast-width, --av-toast-z-index (fallback), and Message variables.

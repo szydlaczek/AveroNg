@@ -1,0 +1,14 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.custom-toast {
+  padding: 20px;
+  border-radius: 10px;
+  background: #134e4a;
+  color: white;
+  p {
+    color: inherit;
+  }
+}
