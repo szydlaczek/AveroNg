@@ -1,0 +1,116 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Menu <span>/</span> <strong>TieredMenu</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>TieredMenu</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Explore multiple levels of actions in compact menus with cascading submenus.</p>
+      <div class="tags">
+        <span>Nested overlays</span><span>Popup mode</span><span>Keyboard support</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Hover or select File, then New to open a second level of actions.</p>
+      <div class="example-card">
+        <av-tiered-menu inputId="basic-tiered-menu" [model]="items" ariaLabel="File actions" />
+      </div>
+      <p class="status" role="status">{{ status() }}</p>
+    </section>
+    <section id="popup">
+      <h2>Popup</h2>
+      <p>
+        Open a menu anchored to its trigger. Escape returns focus; clicking outside dismisses it.
+      </p>
+      <div class="example-card">
+        <button avButton (click)="popupMenu.toggle($event)">Toggle menu</button>
+        <av-tiered-menu
+          #popupMenu
+          inputId="popup-tiered-menu"
+          [model]="items"
+          [popup]="true"
+          ariaLabel="Popup actions"
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>Customize item content with badges and displayed shortcuts.</p>
+      <div class="example-card">
+        <av-tiered-menu inputId="template-tiered-menu" [model]="items" ariaLabel="Custom actions">
+          <ng-template #item let-item let-hasSubmenu="hasSubmenu">
+            <span class="custom-label" [class.branch]="hasSubmenu">{{ item.label }}</span>
+            @if (item.badge != null) {
+              <span class="count">{{ item.badge }}</span>
+            }
+            @if (item.shortcut) {
+              <small>{{ item.shortcut }}</small>
+            }
+          </ng-template>
+        </av-tiered-menu>
+      </div>
+    </section>
+    <section id="router">
+      <h2>Router and commands</h2>
+      <p>
+        Navigate to component pages, open an external resource, or select Help to run a command.
+      </p>
+      <div class="example-card">
+        <av-tiered-menu
+          inputId="router-tiered-menu"
+          [model]="navigation"
+          ariaLabel="Documentation actions"
+        />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage</h2>
+      <pre><code>{{ snippet }}</code></pre>
+    </section>
+    <section id="api">
+      <h2>API and accessibility</h2>
+      <p>
+        Inputs: model, popup (false by default), inputId, ariaLabel and ariaLabelledBy. Methods:
+        toggle(event), show(event) and hide(). Outputs: onShow, onHide and onItemClick. Item events
+        contain originalEvent and item.
+      </p>
+      <p>
+        AvTieredMenuItem supports label, icon (CSS class), badge, shortcut (display only), disabled,
+        visible, separator, nested items, command, routerLink, queryParams, fragment, url and
+        target. Replace the model or item objects when updating data. Commands run on leaf
+        activation; branches open submenus.
+      </p>
+      <p>
+        The #item template receives the item and hasSubmenu. Use non-interactive content; the
+        component supplies the button or link and submenu arrow.
+      </p>
+      <p>
+        The inline root uses a vertical menubar; popup and nested lists use menu roles. Items expose
+        disabled and expanded state, and submenus are labelled by their parent. Popup triggers
+        receive ARIA attributes while open and regain their original attributes on close.
+      </p>
+      <p>
+        Up/Down moves between enabled siblings; Home/End moves to the first/last sibling. Right
+        opens a submenu; Left or Escape returns to its parent. Enter/Space toggles a branch or
+        activates a leaf. Typing finds labels. Tab leaves the menu and closes overlays. Escape at
+        the popup root restores trigger focus.
+      </p>
+      <p>
+        Submenus flip and stay within the viewport. Theme variables: --av-tiered-menu-background,
+        --av-tiered-menu-color, --av-tiered-menu-border, --av-tiered-menu-radius and
+        --av-tiered-menu-hover.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="popup">Popup</a>
+    <a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="router">Router</a>
+    <a [routerLink]="[]" fragment="usage">Usage</a><a [routerLink]="[]" fragment="api">API</a>
+  </nav>
+</div>
