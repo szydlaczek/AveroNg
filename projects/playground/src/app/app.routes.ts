@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'carousel', loadComponent: () => import('./carousel-demo').then((module) => module.CarouselDemo) },
   { path: 'toast', loadComponent: () => import('./toast-demo').then((module) => module.ToastDemo) },
   { path: 'message', loadComponent: () => import('./message-demo').then((module) => module.MessageDemo) },
   { path: 'chart', loadComponent: () => import('./chart-demo').then((module) => module.ChartDemo) },

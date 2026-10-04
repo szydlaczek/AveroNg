@@ -1,0 +1,169 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Media <span>/</span> <strong>Carousel</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Carousel</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Give your content room to move. A flexible carousel for products, galleries and featured
+        collections.
+      </p>
+      <div class="tags">
+        <span>Responsive</span><span>Touch navigation</span><span>Custom templates</span>
+      </div>
+    </header>
+    <ng-template #productCard let-product>
+      <div class="product">
+        <div class="photo">
+          <img
+            [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + product.image"
+            [alt]="product.name"
+            loading="lazy"
+            width="400"
+            height="280"
+          />
+          <span
+            class="stock"
+            [class.low]="product.status === 'Low stock'"
+            [class.out]="product.status === 'Out of stock'"
+            >{{ product.status }}</span
+          >
+        </div>
+        <h3>{{ product.name }}</h3>
+        <strong class="price">${{ product.price }}</strong>
+      </div>
+    </ng-template>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Browse a collection in groups. Navigation stops at the first and last page.</p>
+      <div class="example-card carousel-preview">
+        <av-carousel
+          [value]="products"
+          [numVisible]="3"
+          [numScroll]="3"
+          [responsiveOptions]="responsive"
+          ariaLabel="Product collection"
+        >
+          <ng-template #item let-product
+            ><ng-container
+              [ngTemplateOutlet]="productCard"
+              [ngTemplateOutletContext]="{ $implicit: product }"
+          /></ng-template>
+        </av-carousel>
+      </div>
+    </section>
+    <section id="circular">
+      <h2>Circular and autoplay</h2>
+      <p>
+        Advance every three seconds and loop back to the beginning. Hover, keyboard focus and
+        reduced motion preferences pause automatic playback.
+      </p>
+      <div class="example-card carousel-preview">
+        <av-carousel
+          [value]="products"
+          [numVisible]="3"
+          [numScroll]="1"
+          circular
+          [autoplayInterval]="3000"
+          [responsiveOptions]="responsive"
+          ariaLabel="Featured products"
+        >
+          <ng-template #item let-product
+            ><ng-container
+              [ngTemplateOutlet]="productCard"
+              [ngTemplateOutletContext]="{ $implicit: product }"
+          /></ng-template>
+        </av-carousel>
+      </div>
+    </section>
+    <section id="responsive">
+      <h2>Responsive</h2>
+      <p>
+        Three cards on wide screens, two below 1200px and one below 768px. Resize the window to see
+        the layout adapt.
+      </p>
+      <div class="example-card carousel-preview">
+        <av-carousel
+          [value]="products"
+          [numVisible]="3"
+          [numScroll]="1"
+          [responsiveOptions]="responsive"
+          ariaLabel="Responsive collection"
+        >
+          <ng-template #item let-product
+            ><ng-container
+              [ngTemplateOutlet]="productCard"
+              [ngTemplateOutletContext]="{ $implicit: product }"
+          /></ng-template>
+        </av-carousel>
+      </div>
+    </section>
+    <section id="vertical">
+      <h2>Vertical</h2>
+      <p>Use a fixed viewport height to browse content vertically.</p>
+      <div class="example-card carousel-preview">
+        <av-carousel
+          class="vertical-demo"
+          [value]="products"
+          orientation="vertical"
+          verticalViewPortHeight="320px"
+          circular
+          ariaLabel="Vertical collection"
+        >
+          <ng-template #item let-product
+            ><ng-container
+              [ngTemplateOutlet]="productCard"
+              [ngTemplateOutletContext]="{ $implicit: product }"
+          /></ng-template>
+        </av-carousel>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvCarousel and supply value with an #item template. The template receives the item
+        and its index. numVisible and numScroll default to 1; scrolling is capped at the visible
+        count to keep every item reachable.
+      </p>
+      <p>
+        Use responsiveOptions with pixel breakpoints, numVisible and numScroll. The smallest
+        matching breakpoint wins. orientation accepts horizontal or vertical; verticalViewPortHeight
+        defaults to 360px.
+      </p>
+      <p>
+        Bind [(page)] to control the zero-based page. onPage emits &#123; page &#125; after
+        navigation. circular wraps navigation; autoplayInterval (milliseconds, default 0) also
+        enables looping. showNavigators and showIndicators default to true.
+      </p>
+      <p>
+        Set ariaLabel to describe the collection. Use Tab to reach controls and the viewport, arrow
+        keys to navigate, and Home / End to jump to the first / last page. Hidden slides cannot
+        receive focus. Swipe along the carousel direction on touch screens.
+      </p>
+      <p>
+        Autoplay pauses while hovered, focused or in a hidden tab. A pause control is available, and
+        reduced motion disables autoplay and transitions. Customize the accent with
+        --av-carousel-color.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/carousel" target="_blank" rel="noopener noreferrer"
+          >PrimeNG Carousel</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="circular">Circular</a>
+    <a [routerLink]="[]" fragment="responsive">Responsive</a
+    ><a [routerLink]="[]" fragment="vertical">Vertical</a>
+    <a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

@@ -1,0 +1,110 @@
+<div
+  class="carousel"
+  role="region"
+  aria-roledescription="carousel"
+  [attr.aria-label]="ariaLabel()"
+  [class.vertical]="orientation() === 'vertical'"
+  (mouseenter)="hovered.set(true)"
+  (mouseleave)="hovered.set(false)"
+  (focusin)="focused.set(true)"
+  (focusout)="blur($event)"
+>
+  @if (autoplayInterval() > 0 && pages().length > 1) {
+    <button
+      class="playback"
+      type="button"
+      (click)="paused.set(!paused())"
+      [attr.aria-pressed]="paused()"
+    >
+      {{ paused() ? 'Resume autoplay' : 'Pause autoplay' }}
+    </button>
+  }
+  <div class="content">
+    @if (showNavigators()) {
+      <button
+        class="navigator"
+        type="button"
+        aria-label="Previous page"
+        (click)="move(-1)"
+        [disabled]="pages().length < 2 || (!looping() && currentPage() === 0)"
+      >
+        <span aria-hidden="true">{{ orientation() === 'vertical' ? '↑' : '‹' }}</span>
+      </button>
+    }
+    <div
+      class="viewport"
+      tabindex="0"
+      role="group"
+      aria-label="Slides"
+      (keydown)="key($event)"
+      [style.height]="orientation() === 'vertical' ? verticalViewPortHeight() : null"
+      (touchstart)="touchStart($event)"
+      (touchend)="touchEnd($event)"
+      (touchcancel)="pointer = null"
+    >
+      <div class="track" [style.transform]="transform()">
+        @for (item of value(); track $index; let i = $index) {
+          <div
+            class="slide"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="i + 1 + ' of ' + value().length"
+            [attr.aria-hidden]="!visible(i)"
+            [inert]="!visible(i)"
+            [style.flex-basis.%]="100 / sizes().visible"
+          >
+            @if (itemTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+              />
+            } @else {
+              {{ item }}
+            }
+          </div>
+        } @empty {
+          <p class="empty">No items to display.</p>
+        }
+      </div>
+    </div>
+    @if (showNavigators()) {
+      <button
+        class="navigator"
+        type="button"
+        aria-label="Next page"
+        (click)="move(1)"
+        [disabled]="pages().length < 2 || (!looping() && currentPage() === pages().length - 1)"
+      >
+        <span aria-hidden="true">{{ orientation() === 'vertical' ? '↓' : '›' }}</span>
+      </button>
+    }
+  </div>
+  @if (showIndicators() && pages().length > 1) {
+    <div class="indicators" role="group" aria-label="Choose page">
+      @for (index of pages(); track index) {
+        <button
+          type="button"
+          class="indicator"
+          [class.active]="index === currentPage()"
+          [attr.aria-label]="'Page ' + (index + 1)"
+          [attr.aria-current]="index === currentPage() ? 'page' : null"
+          (click)="go(index)"
+        >
+          <span></span>
+        </button>
+      }
+    </div>
+  }
+  <span class="sr-only" [attr.aria-live]="playing() ? 'off' : 'polite'" aria-atomic="true">
+    {{
+      value().length
+        ? 'Items ' +
+          (start() + 1) +
+          ' to ' +
+          Math.min(start() + sizes().visible, value().length) +
+          ' of ' +
+          value().length
+        : 'No items'
+    }}
+  </span>
+</div>

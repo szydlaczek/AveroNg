@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  touch-action: pan-y;
+}
+.track {
+  display: flex;
+  transition: transform 350ms ease;
+}
+.slide {
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 8px;
+}
+.vertical .content {
+  flex-direction: column;
+}
+.vertical .viewport {
+  width: 100%;
+  flex: none;
+  touch-action: pan-x;
+}
+.vertical .track {
+  flex-direction: column;
+  height: 100%;
+}
+.vertical .slide {
+  min-height: 0;
+  overflow: auto;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  color: var(--av-carousel-color, #0f766e);
+}
+button:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid var(--av-carousel-color, #0f766e);
+  outline-offset: -2px;
+}
+.navigator {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f6f3;
+  font-size: 25px;
+}
+.navigator:hover:not(:disabled),
+.playback:hover {
+  background: #e1efe8;
+}
+.navigator:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.indicators {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+.indicator {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 5px;
+  background: transparent;
+  border-radius: 4px;
+}
+.indicator span {
+  width: 22px;
+  height: 5px;
+  border-radius: 4px;
+  background: #dce7e1;
+}
+.indicator.active span {
+  background: var(--av-carousel-color, #0f766e);
+}
+.playback {
+  display: block;
+  margin: 0 0 12px auto;
+  background: #f1f6f3;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.empty {
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+  color: #62746f;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
