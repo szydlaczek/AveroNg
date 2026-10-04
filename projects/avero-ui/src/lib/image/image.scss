@@ -1,0 +1,147 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  --av-dialog-background: #101b18;
+  --av-dialog-color: white;
+  --av-dialog-padding: 0;
+  --av-dialog-border: transparent;
+}
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--av-image-radius, 8px);
+}
+.trigger {
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  max-width: 100%;
+  border-radius: var(--av-image-radius, 8px);
+  overflow: hidden;
+}
+.indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10251d80;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.trigger:hover .indicator,
+.trigger:focus-visible .indicator {
+  opacity: 1;
+}
+button:focus-visible,
+.viewport:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: -3px;
+}
+.viewer {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  flex-shrink: 0;
+}
+.toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  background: #ffffff12;
+  cursor: pointer;
+  font: inherit;
+  font-size: 25px;
+}
+.toolbar button:hover:not(:disabled) {
+  background: #ffffff26;
+}
+.toolbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.toolbar .close {
+  order: 1;
+  margin-left: 12px;
+}
+.toolbar .reset {
+  font-size: 13px;
+}
+.zoom {
+  min-width: 48px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.viewport {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+.canvas {
+  position: relative;
+  margin: auto;
+}
+.transformed {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+.preview-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.viewport p {
+  text-align: center;
+  padding: 40px;
+}
+@media (hover: none) {
+  .indicator {
+    opacity: 1;
+    background: linear-gradient(transparent 65%, #10251d80);
+    align-items: flex-end;
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .toolbar {
+    padding: 8px;
+    gap: 3px;
+  }
+  .toolbar button {
+    min-width: 34px;
+    padding: 0 6px;
+  }
+  .toolbar .close {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}

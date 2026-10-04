@@ -1,0 +1,115 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Media <span>/</span> <strong>Image</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Image</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A closer look, one image at a time. Display an image or open an immersive preview with zoom
+        and rotation controls.
+      </p>
+      <div class="tags">
+        <span>Image preview</span><span>Zoom and rotate</span><span>Custom templates</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>A responsive image with native alternative text, dimensions and loading behavior.</p>
+      <div class="example-card image-preview">
+        <av-image
+          [src]="coast"
+          alt="Forested coastline beneath a sunset sky"
+          width="360"
+          height="240"
+        />
+      </div>
+    </section>
+    <section id="preview">
+      <h2>Preview</h2>
+      <p>
+        Click the image or focus it and press Enter to open the preview. Zoom, rotate or reset the
+        view using the toolbar.
+      </p>
+      <div class="example-card image-preview">
+        <av-image
+          [src]="palms"
+          alt="Basketball hoop and palm trees silhouetted at sunset"
+          width="360"
+          preview
+        />
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2>
+      <p>
+        Customize the hover indicator, thumbnail and preview content. The viewer applies zoom and
+        rotation around your preview template.
+      </p>
+      <div class="example-card image-preview">
+        <av-image [src]="coast" alt="Forested coastline beneath a sunset sky" preview>
+          <ng-template #image
+            ><img
+              class="custom-thumbnail"
+              [src]="coast"
+              alt="Forested coastline beneath a sunset sky"
+              width="360"
+              height="240"
+              loading="lazy"
+          /></ng-template>
+          <ng-template #indicator
+            ><span class="custom-indicator">⌕ <span>Explore the coast</span></span></ng-template
+          >
+          <ng-template #preview
+            ><figure class="custom-preview">
+              <img [src]="coast" alt="Forested coastline beneath a sunset sky" />
+              <figcaption>The quiet coast · Golden hour</figcaption>
+            </figure></ng-template
+          >
+        </av-image>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvImage. Inputs: src, alt, width, height, srcSet, sizes and loading (eager or lazy).
+        Images shrink to fit their container. Use meaningful alt text, or an empty string for
+        decorative images.
+      </p>
+      <p>
+        Enable preview to show an accessible trigger. previewSrc and previewAlt optionally provide a
+        different full-size source and description. previewLabel names the trigger and dialog.
+        #image, #indicator and #preview replace their respective content; keep custom images
+        responsive and avoid interactive elements inside the thumbnail button.
+      </p>
+      <p>
+        Access the component with #imageRef="avImage" to call open() or close(). onShow and onHide
+        report viewer visibility; onImageError reports native image loading failures. Custom
+        templates handle their own loading and errors.
+      </p>
+      <p>
+        The preview supports zoom from 50% to 300%, 90° rotation and Reset. Scroll to explore
+        enlarged images. Every new opening starts at 100% with no rotation. Tab moves through
+        controls, Enter or Space activates buttons, and Escape closes the viewer and restores focus.
+      </p>
+      <p>
+        Customize thumbnail corners with --av-image-radius. For collections, use
+        <a routerLink="/galleria">Galleria</a>. Reference:
+        <a href="https://v20.primeng.org/image" target="_blank" rel="noopener noreferrer"
+          >PrimeNG Image</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="preview">Preview</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

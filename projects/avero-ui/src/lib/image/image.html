@@ -1,0 +1,138 @@
+<ng-template #thumbnail>
+  @if (imageTemplate(); as template) {
+    <ng-container [ngTemplateOutlet]="template" />
+  } @else {
+    <img
+      class="image"
+      [src]="src()"
+      [alt]="alt()"
+      [attr.width]="width()"
+      [attr.height]="height()"
+      [attr.srcset]="srcSet()"
+      [attr.sizes]="sizes()"
+      [loading]="loading()"
+      (error)="onImageError.emit($event)"
+    />
+  }
+</ng-template>
+@if (preview()) {
+  <button
+    type="button"
+    class="trigger"
+    [attr.aria-label]="previewLabel() + (alt() ? ': ' + alt() : '')"
+    aria-haspopup="dialog"
+    (click)="open()"
+  >
+    <ng-container [ngTemplateOutlet]="thumbnail" />
+    <span class="indicator" aria-hidden="true">
+      @if (indicatorTemplate(); as template) {
+        <ng-container [ngTemplateOutlet]="template" />
+      } @else {
+        <svg
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      }
+    </span>
+  </button>
+} @else {
+  <ng-container [ngTemplateOutlet]="thumbnail" />
+}
+<av-dialog
+  [visible]="visible()"
+  (visibleChange)="visible.set($event)"
+  [modal]="true"
+  [maximized]="visible()"
+  [ariaLabel]="previewLabel()"
+  (onShow)="onShow.emit()"
+  (onHide)="onHide.emit()"
+>
+  <ng-template #headless let-close="close">
+    <div class="viewer">
+      <div class="toolbar" role="group" aria-label="Image controls">
+        <button
+          class="close"
+          type="button"
+          aria-label="Close preview"
+          title="Close preview"
+          data-default-focus
+          (click)="close()"
+        >
+          ×
+        </button>
+        <button type="button" aria-label="Rotate left" title="Rotate left" (click)="rotate(-90)">
+          ↶
+        </button>
+        <button type="button" aria-label="Rotate right" title="Rotate right" (click)="rotate(90)">
+          ↷
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom out"
+          title="Zoom out"
+          [disabled]="zoom() <= 0.5"
+          (click)="scale(-0.25)"
+        >
+          −
+        </button>
+        <span class="zoom" role="status">{{ percent() }}%</span>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          title="Zoom in"
+          [disabled]="zoom() >= 3"
+          (click)="scale(0.25)"
+        >
+          +
+        </button>
+        <button type="button" class="reset" aria-label="Reset image" (click)="reset()">
+          Reset
+        </button>
+      </div>
+      <div
+        class="viewport"
+        tabindex="0"
+        role="group"
+        aria-label="Image preview. Scroll to explore a zoomed image."
+      >
+        @if (visible()) {
+          @if (failed()) {
+            <p role="status">The image could not be loaded.</p>
+          } @else {
+            <div
+              class="canvas"
+              [style.width.px]="canvas().width"
+              [style.height.px]="canvas().height"
+            >
+              <div
+                class="transformed"
+                [style.width.px]="fit().width"
+                [style.height.px]="fit().height"
+                [style.transform]="transform()"
+              >
+                @if (previewTemplate(); as template) {
+                  <ng-container [ngTemplateOutlet]="template" />
+                } @else {
+                  <img
+                    class="preview-image"
+                    [src]="previewSrc() || src()"
+                    [alt]="previewAlt() ?? alt()"
+                    (load)="loaded($event)"
+                    (error)="error($event)"
+                  />
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </ng-template>
+</av-dialog>

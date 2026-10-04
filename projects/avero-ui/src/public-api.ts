@@ -58,4 +58,6 @@ export * from './lib/toast/toast';
 export * from './lib/toast/toast-service';
 export * from './lib/carousel/carousel';
 export * from './lib/galleria/galleria';
+export * from './lib/image/image';
+export * from './lib/image/image';
 export * from './lib/galleria/galleria';

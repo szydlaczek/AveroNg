@@ -4,6 +4,8 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'image', loadComponent: () => import('./image-demo').then((module) => module.ImageDemo) },
+  { path: 'image', loadComponent: () => import('./image-demo').then((module) => module.ImageDemo) },
   { path: 'galleria', loadComponent: () => import('./galleria-demo').then((module) => module.GalleriaDemo) },
   { path: 'galleria', loadComponent: () => import('./galleria-demo').then((module) => module.GalleriaDemo) },
   { path: 'carousel', loadComponent: () => import('./carousel-demo').then((module) => module.CarouselDemo) },
