@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'image-compare': { name: 'ImageCompare', description: 'Responsive Angular image comparison with before and after templates, a draggable divider, controlled value and accessible keyboard navigation.' },
   image: { name: 'Image', description: 'Angular image component with accessible modal preview, zoom, rotation, responsive images and custom templates.' },
   galleria: { name: 'Galleria', description: 'Angular image gallery with responsive thumbnails, captions, indicators, autoplay and an accessible full-screen viewer.' },
   carousel: { name: 'Carousel', description: 'Responsive Angular carousel with custom templates, circular navigation, autoplay, vertical layout and accessible keyboard and touch controls.' },

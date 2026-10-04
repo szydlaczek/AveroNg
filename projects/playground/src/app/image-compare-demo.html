@@ -1,0 +1,137 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Media <span>/</span> <strong>ImageCompare</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ImageCompare</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        See the difference. Slide between two images to reveal edits, transformations and
+        before-and-after details.
+      </p>
+      <div class="tags">
+        <span>Before and after</span><span>Responsive</span><span>Keyboard accessible</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Drag the divider or click anywhere on the image to move the comparison point.</p>
+      <div class="example-card compare-preview">
+        <av-image-compare ariaLabel="Compare island before and after editing">
+          <ng-template #left
+            ><img [src]="before" alt="Island before editing" draggable="false"
+          /></ng-template>
+          <ng-template #right
+            ><img [src]="after" alt="Island after editing" draggable="false"
+          /></ng-template>
+        </av-image-compare>
+      </div>
+    </section>
+    <section id="responsive">
+      <h2>Responsive</h2>
+      <p>
+        The comparison scales with its container. Both images keep the same size and alignment while
+        the divider moves.
+      </p>
+      <div class="example-card compare-preview">
+        <av-image-compare
+          class="compact"
+          aspectRatio="4 / 3"
+          [value]="35"
+          ariaLabel="Compact island comparison"
+        >
+          <ng-template #left
+            ><img [src]="before" alt="Original island image" loading="lazy" draggable="false"
+          /></ng-template>
+          <ng-template #right
+            ><img [src]="after" alt="Edited island image" loading="lazy" draggable="false"
+          /></ng-template>
+        </av-image-compare>
+      </div>
+    </section>
+    <section id="controlled">
+      <h2>Controlled</h2>
+      <p>Bind the revealed percentage, jump to a position or disable interaction.</p>
+      <div class="controls">
+        @for (value of [0, 25, 50, 75, 100]; track value) {
+          <button
+            avButton
+            variant="secondary"
+            [disabled]="disabled()"
+            [attr.aria-pressed]="position() === value"
+            (click)="position.set(value)"
+          >
+            {{ value }}%
+          </button>
+        }
+        <label
+          ><input
+            type="checkbox"
+            [checked]="disabled()"
+            (change)="disabled.set($any($event.target).checked)"
+          />
+          Disabled</label
+        >
+      </div>
+      <div class="example-card compare-preview">
+        <av-image-compare
+          [(value)]="position"
+          [disabled]="disabled()"
+          leftLabel="Original"
+          rightLabel="Edited"
+          ariaLabel="Controlled island comparison"
+        >
+          <ng-template #left
+            ><img [src]="before" alt="Original island image" loading="lazy" draggable="false"
+          /></ng-template>
+          <ng-template #right
+            ><img [src]="after" alt="Edited island image" loading="lazy" draggable="false"
+          /></ng-template>
+        </av-image-compare>
+      </div>
+      <p class="readout">Original revealed: {{ position() }}%</p>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvImageCompare and provide #left and #right templates. Use images with matching
+        dimensions and meaningful alternative text. The left image is clipped over the right image,
+        preserving alignment.
+      </p>
+      <p>
+        [(value)] is the percentage of the left image revealed (0–100, default 50). Values are
+        rounded and bounded; non-finite values display at 50%. aspectRatio defaults to 16 / 9. Style
+        the host width to fit your layout.
+      </p>
+      <p>
+        Inputs include disabled, leftLabel, rightLabel, ariaLabel, ariaLabelledBy and
+        ariaDescribedBy. Empty labels hide the badges. onChange emits &#123; value, originalEvent
+        &#125; while moving; onSlideEnd emits when a pointer change is committed or a navigation key
+        is pressed.
+      </p>
+      <p>
+        Tab focuses the native range control. Left / Up decrease the value, Right / Down increase
+        it, Home / End select 0% / 100%, and Page Up / Page Down move by 10%. The accessible value
+        describes the revealed proportions.
+      </p>
+      <p>
+        Customize --av-image-compare-radius, --av-image-compare-divider and
+        --av-image-compare-handle. Reference:
+        <a href="https://v20.primeng.org/imagecompare" target="_blank" rel="noopener noreferrer"
+          >PrimeNG ImageCompare</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="responsive">Responsive</a
+    ><a [routerLink]="[]" fragment="controlled">Controlled</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

@@ -1,0 +1,37 @@
+<div class="comparison" [class.disabled]="disabled()" [style.aspect-ratio]="aspectRatio()">
+  <div class="layer right">
+    @if (rightTemplate(); as template) {
+      <ng-container [ngTemplateOutlet]="template" />
+    }
+  </div>
+  <div class="layer left" [style.clip-path]="'inset(0 ' + (100 - position()) + '% 0 0)'">
+    @if (leftTemplate(); as template) {
+      <ng-container [ngTemplateOutlet]="template" />
+    }
+  </div>
+  @if (leftLabel()) {
+    <span class="label before" aria-hidden="true">{{ leftLabel() }}</span>
+  }
+  @if (rightLabel()) {
+    <span class="label after" aria-hidden="true">{{ rightLabel() }}</span>
+  }
+  <div class="divider" [style.left.%]="position()" aria-hidden="true">
+    <span class="handle">‹<span class="grip"></span>›</span>
+  </div>
+  <input
+    class="range"
+    type="range"
+    min="0"
+    max="100"
+    step="1"
+    [value]="position()"
+    [disabled]="disabled()"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+    [attr.aria-describedby]="ariaDescribedBy()"
+    [attr.aria-valuetext]="valueText()"
+    (input)="change($event)"
+    (change)="finish($event)"
+    (keydown)="key($event)"
+  />
+</div>
