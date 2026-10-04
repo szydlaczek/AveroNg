@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  galleria: { name: 'Galleria', description: 'Angular image gallery with responsive thumbnails, captions, indicators, autoplay and an accessible full-screen viewer.' },
   carousel: { name: 'Carousel', description: 'Responsive Angular carousel with custom templates, circular navigation, autoplay, vertical layout and accessible keyboard and touch controls.' },
   toast: { name: 'Toast', description: 'Angular toast notifications with a shared service, seven positions, timed and sticky messages, accessible controls and custom templates.' },
   message: { name: 'Message', description: 'Angular inline messages with six severities, filled, outlined and simple variants, custom icons and accessible form validation feedback.' },

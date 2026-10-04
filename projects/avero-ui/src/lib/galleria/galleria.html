@@ -1,0 +1,171 @@
+<ng-template #gallery>
+  <div
+    class="galleria"
+    role="region"
+    aria-roledescription="carousel"
+    [attr.aria-label]="ariaLabel()"
+    [class.fullscreen]="fullScreen()"
+    (mouseenter)="hovered.set(true)"
+    (mouseleave)="hovered.set(false)"
+    (focusin)="focused.set(true)"
+    (focusout)="blur($event)"
+  >
+    @if (autoPlay() && value().length > 1) {
+      <button
+        class="playback"
+        type="button"
+        [attr.aria-pressed]="paused()"
+        (click)="paused.set(!paused())"
+      >
+        {{ paused() ? 'Resume slideshow' : 'Pause slideshow' }}
+      </button>
+    }
+    <div class="gallery-layout" [attr.data-position]="thumbnailsPosition()">
+      <div class="main-layout" [attr.data-position]="indicatorsPosition()">
+        <div
+          class="stage"
+          tabindex="0"
+          role="group"
+          [attr.aria-label]="
+            value().length ? 'Image ' + (index() + 1) + ' of ' + value().length : 'No images'
+          "
+          (keydown)="key($event)"
+          [class.hover-nav]="showItemNavigatorsOnHover()"
+        >
+          @if (value().length) {
+            @if (itemTemplate(); as template) {
+              <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context()" />
+            } @else {
+              <div class="fallback">{{ context().$implicit }}</div>
+            }
+            @if (captionTemplate(); as template) {
+              <div class="caption">
+                <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="context()" />
+              </div>
+            }
+            @if (showItemNavigators() && value().length > 1) {
+              <button
+                type="button"
+                class="item-nav previous"
+                aria-label="Previous image"
+                [disabled]="!circular() && index() === 0"
+                (click)="move(-1)"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                class="item-nav next"
+                aria-label="Next image"
+                [disabled]="!circular() && index() === value().length - 1"
+                (click)="move(1)"
+              >
+                ›
+              </button>
+            }
+          } @else {
+            <p class="empty">No images to display.</p>
+          }
+        </div>
+        @if (showIndicators() && value().length > 1) {
+          <div
+            class="indicators"
+            role="group"
+            aria-label="Choose image"
+            (keydown)="key($event, true)"
+          >
+            @for (item of value(); track $index; let i = $index) {
+              <button
+                class="indicator"
+                type="button"
+                [attr.data-index]="i"
+                [attr.aria-label]="'Image ' + (i + 1)"
+                [attr.aria-current]="index() === i ? 'true' : null"
+                [tabIndex]="index() === i ? 0 : -1"
+                (click)="select(i)"
+                (mouseenter)="changeItemOnIndicatorHover() && select(i)"
+              >
+                @if (indicatorTemplate(); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: i }"
+                  />
+                } @else {
+                  <span class="dot"></span>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+      @if (showThumbnails() && value().length) {
+        <div
+          class="thumbnails"
+          role="group"
+          aria-label="Image thumbnails"
+          (keydown)="key($event, true)"
+        >
+          <button
+            type="button"
+            class="thumb-nav"
+            aria-label="Previous thumbnail"
+            [disabled]="!circular() && index() === 0"
+            (click)="move(-1)"
+          >
+            ‹
+          </button>
+          <div class="thumb-window" [style.--thumb-count]="count()">
+            @for (item of value(); track $index; let i = $index) {
+              <button
+                type="button"
+                class="thumbnail"
+                [hidden]="i < thumbStart() || i >= thumbStart() + count()"
+                [attr.data-index]="i"
+                [attr.aria-label]="'Show image ' + (i + 1)"
+                [attr.aria-current]="index() === i ? 'true' : null"
+                [tabIndex]="index() === i ? 0 : -1"
+                (click)="select(i)"
+              >
+                @if (thumbnailTemplate(); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: item, index: i }"
+                  />
+                } @else {
+                  {{ i + 1 }}
+                }
+              </button>
+            }
+          </div>
+          <button
+            type="button"
+            class="thumb-nav"
+            aria-label="Next thumbnail"
+            [disabled]="!circular() && index() === value().length - 1"
+            (click)="move(1)"
+          >
+            ›
+          </button>
+        </div>
+      }
+    </div>
+    <span class="sr-only" [attr.aria-live]="playing() ? 'off' : 'polite'" aria-atomic="true">{{
+      value().length ? 'Image ' + (index() + 1) + ' of ' + value().length : 'No images'
+    }}</span>
+  </div>
+</ng-template>
+@if (fullScreen()) {
+  <av-dialog
+    [visible]="visible()"
+    (visibleChange)="visible.set($event); focused.set(false); hovered.set(false)"
+    [modal]="true"
+    [maximized]="visible()"
+    [header]="ariaLabel()"
+  >
+    @if (visible()) {
+      <ng-container [ngTemplateOutlet]="gallery" />
+    }
+  </av-dialog>
+} @else {
+  <ng-container [ngTemplateOutlet]="gallery" />
+}

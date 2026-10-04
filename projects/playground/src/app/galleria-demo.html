@@ -1,0 +1,215 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Media <span>/</span> <strong>Galleria</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Galleria</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A closer look at every detail. Explore images with thumbnails, captions and a full-screen
+        viewer.
+      </p>
+      <div class="tags">
+        <span>Responsive thumbnails</span><span>Full screen</span><span>Keyboard navigation</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Select a thumbnail or use the arrows to explore the collection.</p>
+      <div class="example-card gallery-preview">
+        <av-galleria
+          [value]="images"
+          [responsiveOptions]="responsive"
+          showItemNavigators
+          ariaLabel="Travel photographs"
+        >
+          <ng-template #item let-image
+            ><img class="hero" [src]="image.itemImageSrc" [alt]="image.alt"
+          /></ng-template>
+          <ng-template #thumbnail let-image
+            ><img class="thumb" [src]="image.thumbnailImageSrc" alt="" loading="lazy"
+          /></ng-template>
+        </av-galleria>
+      </div>
+    </section>
+    <section id="controlled">
+      <h2>Controlled and thumbnail positions</h2>
+      <p>
+        Choose a thumbnail position or select an image from the external control. Resize the window
+        to see the thumbnail count adapt.
+      </p>
+      <div class="controls">
+        @for (side of positions; track side) {
+          <button
+            avButton
+            variant="secondary"
+            [attr.aria-pressed]="position() === side"
+            (click)="position.set(side)"
+          >
+            {{ side }}
+          </button>
+        }
+        <label
+          >Image
+          <select [value]="active()" (change)="active.set(+$any($event.target).value)">
+            @for (image of images; track $index) {
+              <option [value]="$index">{{ $index + 1 }}</option>
+            }
+          </select></label
+        >
+      </div>
+      <div class="example-card gallery-preview">
+        <av-galleria
+          [value]="images"
+          [(activeIndex)]="active"
+          [thumbnailsPosition]="position()"
+          [responsiveOptions]="responsive"
+          showItemNavigators
+          circular
+          ariaLabel="Controlled gallery"
+        >
+          <ng-template #item let-image
+            ><img class="hero" [src]="image.itemImageSrc" [alt]="image.alt" loading="lazy"
+          /></ng-template>
+          <ng-template #thumbnail let-image
+            ><img class="thumb" [src]="image.thumbnailImageSrc" alt="" loading="lazy"
+          /></ng-template>
+          <ng-template #caption let-image
+            ><strong>{{ image.title }}</strong
+            ><span class="caption-detail">A moment worth a second look.</span></ng-template
+          >
+        </av-galleria>
+      </div>
+    </section>
+    <section id="indicators">
+      <h2>Indicators</h2>
+      <p>
+        Use numbered indicators instead of thumbnails. Arrow keys move between images; Home and End
+        jump to the first and last.
+      </p>
+      <div class="example-card gallery-preview">
+        <av-galleria
+          [value]="images"
+          [showThumbnails]="false"
+          showIndicators
+          showItemNavigators
+          showItemNavigatorsOnHover
+          circular
+          ariaLabel="Gallery with indicators"
+        >
+          <ng-template #item let-image
+            ><img class="hero" [src]="image.itemImageSrc" [alt]="image.alt" loading="lazy"
+          /></ng-template>
+          <ng-template #indicator let-index>{{ index + 1 }}</ng-template>
+        </av-galleria>
+      </div>
+    </section>
+    <section id="autoplay">
+      <h2>Autoplay</h2>
+      <p>
+        A slideshow that advances every four seconds. Playback pauses on hover, keyboard focus,
+        hidden tabs and reduced motion preferences.
+      </p>
+      <div class="example-card gallery-preview">
+        <av-galleria
+          [value]="images"
+          [showThumbnails]="false"
+          showIndicators
+          showItemNavigators
+          circular
+          autoPlay
+          ariaLabel="Travel slideshow"
+        >
+          <ng-template #item let-image
+            ><img class="hero" [src]="image.itemImageSrc" [alt]="image.alt" loading="lazy"
+          /></ng-template>
+          <ng-template #caption let-image
+            ><strong>{{ image.title }}</strong></ng-template
+          >
+        </av-galleria>
+      </div>
+    </section>
+    <section id="fullscreen">
+      <h2>Full screen</h2>
+      <p>
+        Open any image in a full-screen gallery. Press Escape or use the close button to return.
+      </p>
+      <div class="image-grid">
+        @for (image of images; track $index) {
+          <button
+            type="button"
+            (click)="open($index)"
+            [attr.aria-label]="'Open photograph ' + ($index + 1)"
+          >
+            <img [src]="image.thumbnailImageSrc" [alt]="image.alt" loading="lazy" /><span>{{
+              $index + 1
+            }}</span>
+          </button>
+        }
+      </div>
+      <av-galleria
+        [value]="images"
+        fullScreen
+        [(visible)]="fullscreen"
+        [(activeIndex)]="selected"
+        [responsiveOptions]="responsive"
+        circular
+        showItemNavigators
+        ariaLabel="Travel photographs — full screen"
+      >
+        <ng-template #item let-image
+          ><img class="hero full-image" [src]="image.itemImageSrc" [alt]="image.alt"
+        /></ng-template>
+        <ng-template #thumbnail let-image
+          ><img class="thumb" [src]="image.thumbnailImageSrc" alt=""
+        /></ng-template>
+        <ng-template #caption let-image
+          ><strong>{{ image.title }}</strong></ng-template
+        >
+      </av-galleria>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Supply value and #item / #thumbnail templates. Both receive the item and index. #caption
+        receives the same context; #indicator receives the index. Provide meaningful alt text on
+        your main images.
+      </p>
+      <p>
+        [(activeIndex)] controls the zero-based selection. numVisible defaults to 5;
+        responsiveOptions accepts pixel breakpoints and numVisible. thumbnailsPosition and
+        indicatorsPosition accept top, bottom, left or right.
+      </p>
+      <p>
+        showThumbnails defaults to true. showIndicators, showItemNavigators,
+        showItemNavigatorsOnHover and changeItemOnIndicatorHover default to false. circular wraps
+        navigation; autoPlay enables playback with transitionInterval in milliseconds (4000 by
+        default).
+      </p>
+      <p>
+        Set fullScreen and bind [(visible)] to open the modal viewer. Focus returns to its trigger
+        when closed. Inline galleries are always visible. ariaLabel names the gallery;
+        --av-galleria-color customizes the accent.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/galleria" target="_blank" rel="noopener noreferrer"
+          >PrimeNG Galleria</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="controlled">Controlled</a
+    ><a [routerLink]="[]" fragment="indicators">Indicators</a
+    ><a [routerLink]="[]" fragment="autoplay">Autoplay</a
+    ><a [routerLink]="[]" fragment="fullscreen">Full screen</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

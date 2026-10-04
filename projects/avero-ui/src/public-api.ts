@@ -57,3 +57,5 @@ export * from './lib/message/message';
 export * from './lib/toast/toast';
 export * from './lib/toast/toast-service';
 export * from './lib/carousel/carousel';
+export * from './lib/galleria/galleria';
+export * from './lib/galleria/galleria';
