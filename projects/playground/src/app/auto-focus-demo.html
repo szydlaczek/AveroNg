@@ -1,0 +1,132 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>AutoFocus</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>AutoFocus</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Start in the right place. Automatically focus an input, button or another focusable element
+        after it is rendered.
+      </p>
+      <div class="tags">
+        <span>Native focus</span><span>Conditional content</span><span>SSR safe</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        This input receives focus when the page loads. Use Tab to continue through the examples.
+      </p>
+      <div class="example-card focus-preview">
+        <div class="field">
+          <label for="autofocus-search">Search</label
+          ><input
+            avInput
+            avAutoFocus
+            id="autofocus-search"
+            type="text"
+            placeholder="Automatically focused"
+            autocomplete="off"
+          /><span class="hint">Ready for your first keystroke.</span>
+        </div>
+      </div>
+    </section>
+    <section id="conditional">
+      <h2>Conditional content</h2>
+      <p>
+        Open the editor to create an input and focus it. Close and reopen it to repeat the example.
+      </p>
+      <div class="example-card focus-preview stack">
+        <button
+          #editorTrigger
+          avButton
+          variant="secondary"
+          [attr.aria-expanded]="visible()"
+          (click)="visible.set(!visible())"
+        >
+          {{ visible() ? 'Close editor' : 'Open editor' }}
+        </button>
+        @if (visible()) {
+          <div class="editor">
+            <div class="field">
+              <label for="autofocus-project">Project name</label
+              ><input avInput avAutoFocus id="autofocus-project" placeholder="Your next project" />
+            </div>
+            <button avButton variant="ghost" (click)="closeEditor()">
+              Done
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="controlled">
+      <h2>Controlled</h2>
+      <p>
+        Turn automatic focus on to move to the input. Turn it off and on again to repeat. Typing and
+        other page updates do not recapture focus.
+      </p>
+      <div class="example-card focus-preview stack">
+        <label class="toggle"
+          ><input
+            type="checkbox"
+            [checked]="enabled()"
+            (change)="enabled.set($any($event.target).checked)"
+          />
+          Enable automatic focus</label
+        >
+        <div class="field">
+          <label for="autofocus-controlled">Controlled field</label
+          ><input
+            avInput
+            id="autofocus-controlled"
+            [avAutoFocus]="enabled()"
+            placeholder="Enable focus above"
+          />
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvAutoFocus and apply avAutoFocus to a native focusable element. The boolean input
+        defaults to true; [avAutoFocus]="false" disables it. It runs after the initial render and
+        whenever the input changes from false to true.
+      </p>
+      <p>
+        preventScroll defaults to true to preserve the current scroll position. Set it to false to
+        allow the browser to scroll the focused element into view. Changing this option alone does
+        not refocus the element.
+      </p>
+      <p>
+        Disabled, hidden and inert elements are not focused. The directive does not poll for
+        visibility or change tabindex. To focus content that appears later, create it with &#64;if
+        or enable avAutoFocus after showing it. For dialogs, use the dialog's focus handling or
+        enable the directive after the dialog opens.
+      </p>
+      <p>
+        Server rendering does not move focus. Choose one autofocus target per view, keep a visible
+        label, and use automatic focus only where it helps users continue their task. Focus remains
+        free to move with Tab.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/autofocus" target="_blank" rel="noopener noreferrer"
+          >PrimeNG AutoFocus</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="conditional">Conditional</a
+    ><a [routerLink]="[]" fragment="controlled">Controlled</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
+

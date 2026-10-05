@@ -2,6 +2,8 @@
  * Public API Surface of avero-ui
  */
 export * from './lib/animate-on-scroll/animate-on-scroll';
+export * from './lib/auto-focus/auto-focus';
+export * from './lib/auto-focus/auto-focus';
 export * from './lib/animate-on-scroll/animate-on-scroll';
 
 export * from './lib/avero-ui';

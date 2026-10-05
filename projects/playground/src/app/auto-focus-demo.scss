@@ -1,0 +1,46 @@
+.focus-preview {
+  padding: 32px;
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  background: #fafcfb;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+.field label {
+  margin: 0;
+}
+.field input {
+  width: 100%;
+}
+.hint {
+  color: #73857f;
+  font-size: 12px;
+}
+.stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.editor {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .focus-preview {
+    padding: 20px;
+  }
+}

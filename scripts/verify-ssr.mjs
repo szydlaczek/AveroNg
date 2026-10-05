@@ -27,7 +27,8 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 53);
+  assert.equal(paths.length, 54);
+  assert.ok(paths.includes('/auto-focus'));
   assert.ok(paths.includes('/animate-on-scroll'));
   assert.ok(paths.includes('/image-compare'));
   assert.ok(paths.includes('/image'));
