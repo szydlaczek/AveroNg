@@ -4,6 +4,8 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'avatar', loadComponent: () => import('./avatar-demo').then((module) => module.AvatarDemo) },
+  { path: 'avatar', loadComponent: () => import('./avatar-demo').then((module) => module.AvatarDemo) },
   { path: 'auto-focus', loadComponent: () => import('./auto-focus-demo').then((module) => module.AutoFocusDemo) },
   { path: 'auto-focus', loadComponent: () => import('./auto-focus-demo').then((module) => module.AutoFocusDemo) },
   { path: 'animate-on-scroll', loadComponent: () => import('./animate-on-scroll-demo').then((module) => module.AnimateOnScrollDemo) },

@@ -1,0 +1,193 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>Avatar</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Avatar</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A familiar face for every person. Use initials, icons or images to represent people and
+        teams.
+      </p>
+      <div class="tags">
+        <span>Three sizes</span><span>Square or circle</span><span>Avatar groups</span>
+      </div>
+    </header>
+    <section id="label">
+      <h2>Label</h2>
+      <p>Initials in three sizes, with square and circular shapes.</p>
+      <div class="example-card variants">
+        <div>
+          <h3>Square</h3>
+          <div class="avatar-row">
+            @for (size of sizes; track size; let i = $index) {
+              <av-avatar
+                [label]="people[i].initials"
+                [ariaLabel]="people[i].name"
+                [size]="size"
+                [class.lilac]="i === 1"
+                [class.blue]="i === 2"
+              />
+            }
+          </div>
+        </div>
+        <div>
+          <h3>Circle</h3>
+          <div class="avatar-row">
+            @for (size of sizes; track size; let i = $index) {
+              <av-avatar
+                [label]="people[i].initials"
+                [ariaLabel]="people[i].name"
+                [size]="size"
+                shape="circle"
+                [class.lilac]="i === 1"
+                [class.blue]="i === 2"
+              />
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="icon">
+      <h2>Icon</h2>
+      <p>Use the built-in person symbol, an application icon class or an #icon template.</p>
+      <div class="example-card variants">
+        <div>
+          <h3>Person</h3>
+          <div class="avatar-row">
+            @for (size of sizes; track size) {
+              <av-avatar [size]="size" ariaLabel="User profile" />
+            }
+          </div>
+        </div>
+        <div>
+          <h3>Custom icon</h3>
+          <div class="avatar-row">
+            @for (size of sizes; track size) {
+              <av-avatar [size]="size" shape="circle" class="lilac" ariaLabel="Team"
+                ><ng-template #icon><span>◎</span></ng-template></av-avatar
+              >
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="image">
+      <h2>Image</h2>
+      <p>Photos fill the avatar. Supply a label as a fallback if the image cannot load.</p>
+      <div class="example-card avatar-row preview">
+        @for (size of sizes; track size; let i = $index) {
+          <av-avatar
+            [image]="imageRoot + people[i].image"
+            [label]="people[i].initials"
+            [ariaLabel]="people[i].name"
+            [size]="size"
+            shape="circle"
+          />
+        }
+      </div>
+    </section>
+    <section id="group">
+      <h2>AvatarGroup</h2>
+      <p>Group related people with overlapping avatars and an optional overflow count.</p>
+      <div class="example-card preview team-preview">
+        <av-avatar-group ariaLabel="Design team">
+          @for (person of people; track person.name) {
+            <av-avatar
+              [image]="imageRoot + person.image"
+              [label]="person.initials"
+              [ariaLabel]="person.name"
+              size="large"
+              shape="circle"
+            />
+          }
+          <av-avatar
+            label="+2"
+            ariaLabel="2 more team members"
+            size="large"
+            shape="circle"
+            class="lilac"
+        /></av-avatar-group>
+        <div class="team-caption">
+          <strong>Better together</strong><span>7 people on the design team</span>
+        </div>
+      </div>
+    </section>
+    <section id="badge">
+      <h2>Badge and status</h2>
+      <p>Compose an avatar with a count or presence indicator.</p>
+      <div class="example-card avatar-row preview">
+        <span class="badged" role="img" aria-label="Amy Elsner, 4 unread notifications"
+          ><av-avatar
+            [image]="imageRoot + people[0].image"
+            label="AE"
+            size="xlarge"
+            shape="circle"
+            aria-hidden="true"
+          /><span class="count" aria-hidden="true">4</span></span
+        >
+        <span class="badged" role="img" aria-label="Asiya Javayant, online"
+          ><av-avatar
+            label="AJ"
+            class="lilac"
+            size="xlarge"
+            shape="circle"
+            aria-hidden="true" /><span class="online" aria-hidden="true"></span
+        ></span>
+      </div>
+    </section>
+    <section id="template">
+      <h2>Custom content</h2>
+      <p>Project your own non-interactive content when no image, label or icon is set.</p>
+      <div class="example-card avatar-row preview">
+        <av-avatar size="xlarge" shape="circle" class="blue" ariaLabel="Avero workspace"
+          ><span class="brand-letter">a</span></av-avatar
+        ><av-avatar size="xlarge" ariaLabel="Design workspace"
+          ><span class="custom-text">Design</span></av-avatar
+        >
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvAvatar and optionally AvAvatarGroup. Inputs: label, icon (an application CSS
+        class), image, imageAlt, ariaLabel, size (normal, large, xlarge) and shape (square, circle).
+        Defaults are normal and square.
+      </p>
+      <p>
+        Content priority is image, label, #icon template, icon class, then projected content or the
+        default person symbol. An image error emits onImageError and falls back to the remaining
+        content. Changing the image source allows a new loading attempt.
+      </p>
+      <p>
+        Set ariaLabel for initials and icons, or imageAlt for a standalone image. Decorative avatars
+        beside a visible name can use aria-hidden="true". Avatars are not interactive; use a named
+        button or link around an avatar for an action.
+      </p>
+      <p>
+        Theme with --av-avatar-background, --av-avatar-color, --av-avatar-size and
+        --av-avatar-radius. Group direct avatar children with AvAvatarGroup; customize
+        --av-avatar-group-overlap and --av-avatar-group-border to suit the surrounding surface.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/avatar" target="_blank" rel="noopener noreferrer"
+          >PrimeNG Avatar</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="label">Label</a><a [routerLink]="[]" fragment="icon">Icon</a
+    ><a [routerLink]="[]" fragment="image">Image</a
+    ><a [routerLink]="[]" fragment="group">AvatarGroup</a
+    ><a [routerLink]="[]" fragment="badge">Badge</a
+    ><a [routerLink]="[]" fragment="template">Template</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
