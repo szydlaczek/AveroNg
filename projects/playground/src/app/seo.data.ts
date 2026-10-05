@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'animate-on-scroll': { name: 'AnimateOnScroll', description: 'Angular scroll animation directive with entry and exit classes, viewport thresholds, one-time or repeated animations and reduced motion support.' },
   'image-compare': { name: 'ImageCompare', description: 'Responsive Angular image comparison with before and after templates, a draggable divider, controlled value and accessible keyboard navigation.' },
   image: { name: 'Image', description: 'Angular image component with accessible modal preview, zoom, rotation, responsive images and custom templates.' },
   galleria: { name: 'Galleria', description: 'Angular image gallery with responsive thumbnails, captions, indicators, autoplay and an accessible full-screen viewer.' },

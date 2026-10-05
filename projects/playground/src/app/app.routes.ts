@@ -4,6 +4,8 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'animate-on-scroll', loadComponent: () => import('./animate-on-scroll-demo').then((module) => module.AnimateOnScrollDemo) },
+  { path: 'animate-on-scroll', loadComponent: () => import('./animate-on-scroll-demo').then((module) => module.AnimateOnScrollDemo) },
   { path: 'image-compare', loadComponent: () => import('./image-compare-demo').then((module) => module.ImageCompareDemo) },
   { path: 'image-compare', loadComponent: () => import('./image-compare-demo').then((module) => module.ImageCompareDemo) },
   { path: 'image', loadComponent: () => import('./image-demo').then((module) => module.ImageDemo) },

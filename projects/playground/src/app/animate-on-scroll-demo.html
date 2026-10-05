@@ -1,0 +1,170 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>AnimateOnScroll</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>AnimateOnScroll</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Let content arrive with purpose. Apply your own CSS animations when an element enters or
+        leaves the viewport.
+      </p>
+      <div class="tags">
+        <span>CSS animations</span><span>Viewport detection</span><span>Reduced motion</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Scroll inside the example to reveal the cards. Scroll back up and down to replay their
+        entrance and exit animations.
+      </p>
+      <div
+        class="example-card scroll-demo"
+        tabindex="0"
+        role="region"
+        aria-label="Scrollable animation examples"
+      >
+        <div class="scroll-intro">
+          <span class="eyebrow">MADE TO MOVE</span>
+          <h3>A little motion.<br />A clearer story.</h3>
+          <p>Scroll down to bring the cards into view.</p>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </div>
+        <div class="card-row">
+          @for (card of cards; track card.title) {
+            <div
+              class="motion-card"
+              avAnimateOnScroll
+              [enterClass]="card.animation"
+              leaveClass="leave-fade"
+              [once]="false"
+              [threshold]="0.15"
+            >
+              <span class="card-icon" aria-hidden="true">{{ card.icon }}</span>
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.text }}</p>
+            </div>
+          }
+        </div>
+        <div class="scroll-gap"><span>Keep going ↓</span></div>
+        <div class="stat-row">
+          @for (stat of ['Build', 'Share', 'Grow']; track stat; let i = $index) {
+            <div
+              class="stat-card"
+              avAnimateOnScroll
+              enterClass="enter-scale"
+              leaveClass="leave-fade"
+              [once]="false"
+              [style.animation-delay.ms]="i * 100"
+            >
+              <span>0{{ i + 1 }}</span>
+              <h3>{{ stat }}</h3>
+              <p>One step at a time.</p>
+            </div>
+          }
+        </div>
+        <div class="scroll-end">Scroll up to see the sequence again ↑</div>
+      </div>
+    </section>
+    <section id="once">
+      <h2>Once</h2>
+      <p>
+        By default the observer disconnects after the first entrance. Use Replay to create a fresh
+        example.
+      </p>
+      <button avButton variant="secondary" (click)="cycle.set(cycle() + 1)">Replay entrance</button>
+      <div class="example-card once-preview">
+        @for (key of [cycle()]; track key) {
+          <div class="once-card" avAnimateOnScroll enterClass="enter-up">
+            <span aria-hidden="true">✦</span>
+            <div>
+              <h3>One thoughtful entrance</h3>
+              <p>Animate once, then let the content speak.</p>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="controlled">
+      <h2>Events and disabled state</h2>
+      <p>
+        Scroll the card in and out of view to count crossings. Disabling the directive removes its
+        animation classes.
+      </p>
+      <div class="controls">
+        <label
+          ><input
+            type="checkbox"
+            [checked]="disabled()"
+            (change)="disabled.set($any($event.target).checked)"
+          />
+          Disable animations</label
+        ><span>Entered: {{ enters() }} · Left: {{ leaves() }}</span>
+      </div>
+      <div
+        class="example-card scroll-demo compact"
+        tabindex="0"
+        role="region"
+        aria-label="Scroll to test animation events"
+      >
+        <div class="event-spacer">Scroll down ↓</div>
+        <div
+          class="event-card"
+          avAnimateOnScroll
+          enterClass="enter-up"
+          leaveClass="leave-fade"
+          [once]="false"
+          [disabled]="disabled()"
+          [threshold]="0.25"
+          (onEnter)="enters.set(enters() + 1)"
+          (onLeave)="leaves.set(leaves() + 1)"
+        >
+          <h3>Now you see it</h3>
+          <p>Events report viewport threshold crossings.</p>
+        </div>
+        <div class="event-spacer">Scroll back up ↑</div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvAnimateOnScroll and add avAnimateOnScroll to an element. enterClass and leaveClass
+        accept space-separated CSS classes. Define animations in your application; no animation
+        package is required.
+      </p>
+      <p>
+        once defaults to true. Set it to false for repeated entry and exit. threshold is a visible
+        fraction from 0 to 1 (default 0); rootMargin accepts up to four px or % values (default
+        0px). Invalid margins fall back to 0px. Changes to configuration restart observation.
+      </p>
+      <p>
+        onEnter and onLeave emit the matching IntersectionObserverEntry. The initial offscreen state
+        does not emit a leave event. disabled stops observation and removes only classes added by
+        the directive, preserving existing host classes.
+      </p>
+      <p>
+        Reduced motion preferences disable observation and animation classes, including when the
+        preference changes. Server rendering and browsers without IntersectionObserver keep content
+        visible. Avoid hiding essential content in your base CSS, and provide a reduced-motion
+        fallback for your own animation styles.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/animateonscroll" target="_blank" rel="noopener noreferrer"
+          >PrimeNG AnimateOnScroll</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="once">Once</a
+    ><a [routerLink]="[]" fragment="controlled">Events</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
