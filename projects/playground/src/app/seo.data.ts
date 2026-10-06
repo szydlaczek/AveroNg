@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  badge: { name: 'Badge', description: 'Angular badges with seven colors, four sizes, notification dots, overlay positioning and dynamic counts.' },
   avatar: { name: 'Avatar', description: 'Angular avatars with initials, icons, images, three sizes, circular and square shapes, image fallbacks and overlapping avatar groups.' },
   'auto-focus': { name: 'AutoFocus', description: 'Angular autofocus directive for native elements with controlled focus, conditional content and server rendering support.' },
   'animate-on-scroll': { name: 'AnimateOnScroll', description: 'Angular scroll animation directive with entry and exit classes, viewport thresholds, one-time or repeated animations and reduced motion support.' },

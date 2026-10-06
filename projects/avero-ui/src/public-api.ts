@@ -1,6 +1,8 @@
 /*
  * Public API Surface of avero-ui
  */
+export * from './lib/badge/badge';
+export * from './lib/badge/badge';
 export * from './lib/avatar/avatar';
 export * from './lib/avatar/avatar';
 export * from './lib/animate-on-scroll/animate-on-scroll';

@@ -4,6 +4,8 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'badge', loadComponent: () => import('./badge-demo').then((module) => module.BadgeDemo) },
+  { path: 'badge', loadComponent: () => import('./badge-demo').then((module) => module.BadgeDemo) },
   { path: 'avatar', loadComponent: () => import('./avatar-demo').then((module) => module.AvatarDemo) },
   { path: 'avatar', loadComponent: () => import('./avatar-demo').then((module) => module.AvatarDemo) },
   { path: 'auto-focus', loadComponent: () => import('./auto-focus-demo').then((module) => module.AutoFocusDemo) },

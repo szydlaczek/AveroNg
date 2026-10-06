@@ -1,0 +1,145 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>Badge</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Badge</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        A small detail with something to say. Add counts, status indicators and notification dots to
+        your interface.
+      </p>
+      <div class="tags">
+        <span>Seven colors</span><span>Four sizes</span><span>Overlay badges</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Display a number, short text or a dot when no value is provided. Zero remains visible.</p>
+      <div class="example-card badge-preview">
+        <av-badge [value]="2" /><av-badge [value]="0" severity="secondary" /><av-badge
+          value="99+"
+          severity="info"
+        /><av-badge value="New" severity="success" /><av-badge
+          severity="danger"
+          role="img"
+          aria-label="New activity"
+        />
+      </div>
+    </section>
+    <section id="severity">
+      <h2>Severity</h2>
+      <p>Choose a color for the context and use text to communicate its meaning.</p>
+      <div class="example-card badge-preview">
+        @for (severity of severities; track severity; let i = $index) {
+          <div class="sample">
+            <av-badge [value]="i + 2" [severity]="severity" /><span>{{ severity }}</span>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="size">
+      <h2>Size</h2>
+      <p>Four sizes for different densities. Empty badges use a compact dot.</p>
+      <div class="example-card badge-preview">
+        @for (size of sizes; track size) {
+          <div class="sample">
+            <av-badge value="8" [badgeSize]="size" severity="success" /><span>{{ size }}</span>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="overlay">
+      <h2>Overlay</h2>
+      <p>Wrap content in an overlay badge to position a count or dot at its top corner.</p>
+      <div class="example-card badge-preview overlays">
+        <av-overlay-badge value="2" badgeLabel="2 unread messages"
+          ><span class="demo-icon" role="img" aria-label="Mail">✉</span></av-overlay-badge
+        >
+        <av-overlay-badge value="4" severity="danger" badgeLabel="4 notifications"
+          ><av-avatar label="AE" ariaLabel="Amy Elsner" size="large" shape="circle"
+        /></av-overlay-badge>
+        <av-overlay-badge severity="success" badgeLabel="Online"
+          ><av-avatar label="AJ" ariaLabel="Asiya Javayant" size="large" shape="circle"
+        /></av-overlay-badge>
+      </div>
+    </section>
+    <section id="button">
+      <h2>Button and live updates</h2>
+      <p>Change the count or hide the badge. The notification button marks all messages as read.</p>
+      <div class="example-card live-preview">
+        <button avButton (click)="count.set(0)">
+          Notifications
+          <av-badge [value]="count()" severity="secondary" [badgeDisabled]="hidden()" />
+        </button>
+        <div class="controls">
+          <button
+            avButton
+            variant="secondary"
+            aria-label="Decrease notification count"
+            [disabled]="count() === 0"
+            (click)="count.set(count() - 1)"
+          >
+            −</button
+          ><button
+            avButton
+            variant="secondary"
+            aria-label="Increase notification count"
+            (click)="count.set(count() + 1)"
+          >
+            +</button
+          ><label
+            ><input
+              type="checkbox"
+              [checked]="hidden()"
+              (change)="hidden.set($any($event.target).checked)"
+            />
+            Hide badge</label
+          >
+        </div>
+        <p class="count-status" role="status" aria-live="polite" aria-atomic="true">
+          {{ count() }} unread notifications
+        </p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvBadge for inline badges or AvOverlayBadge to wrap another element. Both accept
+        value (string or number), severity (primary, secondary, success, info, warn, danger,
+        contrast), badgeSize (small, normal, large, xlarge) and badgeDisabled. Defaults are primary
+        and normal.
+      </p>
+      <p>
+        Null, undefined or an empty string displays a dot. Numeric zero displays 0. Values are
+        rendered as text; supply an abbreviated string such as 99+ when needed. badgeDisabled hides
+        only the badge, preserving overlay content.
+      </p>
+      <p>
+        Badges are non-interactive and do not announce changes automatically. Provide meaningful
+        surrounding text, use role="img" with aria-label for a standalone dot, or add a live status
+        region for dynamic counts. OverlayBadge also accepts badgeLabel to describe its badge
+        separately from the wrapped content.
+      </p>
+      <p>
+        Customize --av-badge-background, --av-badge-color, --av-badge-radius and
+        --av-overlay-badge-border. Reference:
+        <a href="https://v20.primeng.org/badge" target="_blank" rel="noopener noreferrer"
+          >PrimeNG Badge</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="severity">Severity</a
+    ><a [routerLink]="[]" fragment="size">Size</a><a [routerLink]="[]" fragment="overlay">Overlay</a
+    ><a [routerLink]="[]" fragment="button">Button</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

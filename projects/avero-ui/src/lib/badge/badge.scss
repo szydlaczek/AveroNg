@@ -1,0 +1,68 @@
+:host {
+  --_background: #0f766e;
+  --_color: white;
+  --_size: 20px;
+  --_font: 11px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: var(--_size);
+  height: var(--_size);
+  padding: 0 6px;
+  border-radius: var(--av-badge-radius, 999px);
+  background: var(--av-badge-background, var(--_background));
+  color: var(--av-badge-color, var(--_color));
+  font-family: inherit;
+  font-size: var(--_font);
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+:host([data-severity='secondary']) {
+  --_background: #e2e8f0;
+  --_color: #334155;
+}
+:host([data-severity='success']) {
+  --_background: #15803d;
+}
+:host([data-severity='info']) {
+  --_background: #0369a1;
+}
+:host([data-severity='warn']) {
+  --_background: #fbbf24;
+  --_color: #422006;
+}
+:host([data-severity='danger']) {
+  --_background: #b91c1c;
+}
+:host([data-severity='contrast']) {
+  --_background: #172b29;
+}
+:host([data-size='small']) {
+  --_size: 16px;
+  --_font: 10px;
+  padding-inline: 4px;
+}
+:host([data-size='large']) {
+  --_size: 28px;
+  --_font: 14px;
+  padding-inline: 8px;
+}
+:host([data-size='xlarge']) {
+  --_size: 36px;
+  --_font: 18px;
+  padding-inline: 10px;
+}
+:host(.dot) {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}
+:host(.badge-disabled),
+:host([hidden]) {
+  display: none;
+}

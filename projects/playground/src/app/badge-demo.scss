@@ -1,0 +1,60 @@
+.badge-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 32px;
+  margin-top: 18px;
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 60px;
+}
+.sample > span {
+  font-size: 11px;
+  color: #73857f;
+}
+.overlays {
+  gap: 48px;
+  padding: 40px;
+}
+.demo-icon {
+  font-size: 38px;
+  line-height: 1;
+  color: #315c50;
+}
+.live-preview {
+  padding: 32px;
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.count-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .badge-preview,
+  .live-preview {
+    padding: 24px;
+    gap: 20px;
+  }
+}
