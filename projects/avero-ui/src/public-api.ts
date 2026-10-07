@@ -73,3 +73,4 @@ export * from './lib/image/image';
 export * from './lib/galleria/galleria';
 export * from './lib/block-ui/block-ui';
 export * from './lib/chip/chip';
+export * from './lib/progress-bar/progress-bar';

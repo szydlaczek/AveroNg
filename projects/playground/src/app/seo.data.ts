@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
   'block-ui': { name: 'BlockUI', description: 'Angular blocking overlays for individual panels and the whole document, with custom loading content, keyboard blocking and accessible busy states.' },
+  'progress-bar': { name: 'ProgressBar', description: 'Angular progress bars with dynamic percentage values, custom labels, indeterminate animation, accessible status and reduced motion support.' },
   chip: { name: 'Chip', description: 'Angular chips for labels, categories and people, with icons, avatar images, custom content and accessible keyboard removal.' },
   badge: { name: 'Badge', description: 'Angular badges with seven colors, four sizes, notification dots, overlay positioning and dynamic counts.' },
   avatar: { name: 'Avatar', description: 'Angular avatars with initials, icons, images, three sizes, circular and square shapes, image fallbacks and overlapping avatar groups.' },

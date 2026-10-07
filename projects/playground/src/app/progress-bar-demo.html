@@ -1,0 +1,35 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Misc <span>/</span> <strong>ProgressBar</strong></div>
+    <header class="page-heading">
+      <div class="title-row"><h1>ProgressBar</h1><span class="badge">New</span></div>
+      <p>Keep people informed while work is in progress. Show a percentage or an animated indicator when the duration is unknown.</p>
+      <div class="tags"><span>Determinate</span><span>Indeterminate</span><span>Custom content</span></div>
+    </header>
+    <section id="basic"><h2>Basic</h2><p>Set a value between 0 and 100 to display the completed percentage.</p>
+      <div class="example-card progress-preview"><av-progress-bar [value]="50" aria-label="Upload progress" /></div>
+    </section>
+    <section id="dynamic"><h2>Dynamic</h2><p>Start a simulated export. Pause and resume it, or reset to begin again.</p>
+      <div class="example-card progress-preview">
+        <av-progress-bar [value]="value()" aria-label="Export progress" />
+        <div class="controls"><button avButton [disabled]="running()" (click)="start()">{{ value() === 100 ? 'Restart' : value() > 0 ? 'Resume' : 'Start' }}</button><button avButton variant="secondary" [disabled]="!running()" (click)="pause()">Pause</button><button avButton variant="ghost" (click)="reset()">Reset</button></div>
+        <p class="status" role="status">{{ value() === 100 ? 'Export complete.' : running() ? 'Exporting files…' : value() > 0 ? 'Export paused.' : 'Ready to export.' }}</p>
+      </div>
+    </section>
+    <section id="template"><h2>Template</h2><p>Use a content template to replace the percentage with your own text.</p>
+      <div class="example-card progress-preview"><av-progress-bar [value]="50" aria-label="Items processed" aria-valuetext="50 of 100 items"><ng-template #content let-value><span>{{ value }}/100</span></ng-template></av-progress-bar></div>
+    </section>
+    <section id="indeterminate"><h2>Indeterminate</h2><p>Use an animated bar when the amount of remaining work is unknown. Animation respects reduced motion preferences.</p>
+      <div class="example-card progress-preview"><av-progress-bar mode="indeterminate" style="height: 6px" aria-label="Loading resources" /></div>
+    </section>
+    <section id="appearance"><h2>Appearance</h2><p>Hide the label for a compact indicator, or customize the color and height.</p>
+      <div class="example-card progress-preview"><av-progress-bar [value]="75" [showValue]="false" style="height: 8px" aria-label="Storage usage" /><av-progress-bar [value]="65" color="#5b4cb7" style="--av-progress-bar-height: 30px; --av-progress-bar-radius: 15px" aria-label="Project completion" /></div>
+    </section>
+    <section id="usage"><h2>Usage and API</h2><pre><code>{{ example }}</code></pre>
+      <p>Import AvProgressBar. Inputs are value (default 0), mode (determinate or indeterminate), showValue (default true), unit (default %) and color. Values are clamped to 0–100; null, undefined and non-finite numbers become 0. The #content template receives the normalized value.</p>
+      <p>The component exposes the progressbar role with minimum and maximum values. Indeterminate mode omits aria-valuenow and hides the label. Supply aria-label or aria-labelledby and, when useful, aria-valuetext for a custom description. Progress indicators do not receive keyboard focus.</p>
+      <p>Customize --av-progress-bar-height, --av-progress-bar-radius, --av-progress-bar-background, --av-progress-bar-fill and --av-progress-bar-label-color. Reference: <a href="https://v20.primeng.org/progressbar" target="_blank" rel="noopener noreferrer">PrimeNG ProgressBar</a>.</p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="dynamic">Dynamic</a><a [routerLink]="[]" fragment="template">Template</a><a [routerLink]="[]" fragment="indeterminate">Indeterminate</a><a [routerLink]="[]" fragment="appearance">Appearance</a><a [routerLink]="[]" fragment="usage">Usage and API</a></nav>
+</div>

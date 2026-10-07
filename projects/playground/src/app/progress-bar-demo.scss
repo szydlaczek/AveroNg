@@ -1,0 +1,4 @@
+.progress-preview { display: grid; gap: 24px; padding: 32px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.status { margin: 0; font-size: 13px; }
+@media (max-width: 600px) { .progress-preview { padding: 20px; } }
