@@ -1,0 +1,37 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Misc <span>/</span> <strong>ProgressSpinner</strong></div>
+    <header class="page-heading">
+      <div class="title-row"><h1>ProgressSpinner</h1><span class="badge">New</span></div>
+      <p>A circular loading indicator for work with an unknown duration. Keep the interface clear while your application prepares the next step.</p>
+      <div class="tags"><span>SVG animation</span><span>Custom appearance</span><span>Reduced motion</span></div>
+    </header>
+    <section id="basic"><h2>Basic</h2><p>An infinite rotation indicates that work is in progress.</p>
+      <div class="example-card spinner-preview"><av-progress-spinner ariaLabel="Loading" /></div>
+    </section>
+    <section id="custom"><h2>Custom</h2><p>Adjust stroke width, fill, color and rotation duration to fit your interface.</p>
+      <div class="example-card spinner-preview">
+        <div class="sample"><av-progress-spinner strokeWidth="8" animationDuration=".5s" style="width: 50px; height: 50px" ariaLabel="Loading, compact spinner" /><span>Compact · 0.5s</span></div>
+        <div class="sample"><av-progress-spinner strokeWidth="4" fill="#edeaf9" animationDuration="1s" style="--av-progress-spinner-size: 70px; --av-progress-spinner-color: #5b4cb7" ariaLabel="Loading, filled spinner" /><span>Filled · 1s</span></div>
+        <div class="sample"><av-progress-spinner strokeWidth="2" animationDuration="3s" style="--av-progress-spinner-color: #b05c13" ariaLabel="Loading, thin spinner" /><span>Thin · 3s</span></div>
+      </div>
+    </section>
+    <section id="loading"><h2>Loading state</h2><p>Show the spinner only while a task runs. This example finishes after 2.5 seconds.</p>
+      <div class="example-card loading-preview">
+        <button avButton [disabled]="loading()" (click)="load()">{{ loading() ? 'Loading…' : complete() ? 'Load again' : 'Load results' }}</button>
+        <div class="result" [attr.aria-busy]="loading()">
+          @if (loading()) { <av-progress-spinner style="--av-progress-spinner-size: 32px" strokeWidth="4" ariaLabel="Loading results" /><span>Fetching your results…</span> }
+          @else { <span>{{ complete() ? 'Your results are ready.' : 'Start loading to preview the indicator.' }}</span> }
+        </div>
+        <span class="status" role="status">{{ complete() ? 'Loading complete.' : loading() ? 'Loading started.' : '' }}</span>
+      </div>
+    </section>
+    <section id="usage"><h2>Usage and API</h2><pre><code>{{ example }}</code></pre>
+      <p>Import AvProgressSpinner. Inputs are strokeWidth (default 2, clamped to 1–10), fill (default transparent), animationDuration (default 2s) and ariaLabel. Numeric stroke widths can be supplied as numbers or strings. Invalid widths use 2; invalid or non-positive durations use 2s. Durations accept seconds or milliseconds.</p>
+      <p>Set width and height with CSS, or use --av-progress-spinner-size (default 100px) and --av-progress-spinner-color. Animation stops when the user prefers reduced motion, leaving a visible static indicator.</p>
+      <p>The component exposes the progressbar role without a numeric value. Provide ariaLabel, aria-label or aria-labelledby to describe the operation. It has no keyboard interaction. Set aria-busy on the region being loaded and announce completion separately when needed.</p>
+      <p>Reference: <a href="https://v20.primeng.org/progressspinner" target="_blank" rel="noopener noreferrer">PrimeNG ProgressSpinner</a>.</p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="custom">Custom</a><a [routerLink]="[]" fragment="loading">Loading state</a><a [routerLink]="[]" fragment="usage">Usage and API</a></nav>
+</div>
