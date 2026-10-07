@@ -71,3 +71,4 @@ export * from './lib/image-compare/image-compare';
 export * from './lib/image-compare/image-compare';
 export * from './lib/image/image';
 export * from './lib/galleria/galleria';
+export * from './lib/block-ui/block-ui';

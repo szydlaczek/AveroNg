@@ -1,0 +1,36 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Misc <span>/</span> <strong>BlockUI</strong></div>
+    <header class="page-heading">
+      <div class="title-row"><h1>BlockUI</h1><span class="badge">New</span></div>
+      <p>Pause interaction while work is in progress. Block a specific area or the whole page with a customizable overlay.</p>
+      <div class="tags"><span>Area blocking</span><span>Document blocking</span><span>Custom content</span></div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2><p>Block the panel while keeping the surrounding controls available.</p>
+      <div class="example-card">
+        <div class="controls"><button avButton [disabled]="blockedPanel()" (click)="blockedPanel.set(true)">Block</button><button avButton variant="secondary" [disabled]="!blockedPanel()" (click)="blockedPanel.set(false)">Unblock</button></div>
+        <section #panel class="sample-panel">
+          <h3>Profile details</h3><p>Update your display name. Blocking preserves the form values.</p>
+          <label for="block-name">Display name</label><input avInput id="block-name" value="Amy Elsner" />
+          <button avButton (click)="saved.set(true)">Save profile</button>
+          @if (saved()) { <p role="status">Profile saved.</p> }
+        </section>
+        <av-block-ui [target]="panel" [blocked]="blockedPanel()" ariaLabel="Profile temporarily locked"><span class="lock" aria-hidden="true">▣</span><strong>Panel locked</strong></av-block-ui>
+      </div>
+    </section>
+    <section id="document">
+      <h2>Document</h2><p>Without a target, the overlay blocks the whole document. This example automatically unblocks after three seconds.</p>
+      <div class="example-card"><button avButton (click)="blockDocument()">Block document</button></div>
+      <av-block-ui [blocked]="blockedDocument()" ariaLabel="Processing, please wait"><div class="loading"><span class="spinner" aria-hidden="true"></span><strong>Processing…</strong><span>Resuming in three seconds</span></div></av-block-ui>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2><pre><code>{{ example }}</code></pre>
+      <p>Import AvBlockUI. Set blocked to activate it. The optional target accepts an HTMLElement or ElementRef; omit it to block the document. Place the blocker outside its target and project any loading indicator or message inside it.</p>
+      <p>The target receives aria-busy and becomes inert, preventing pointer and keyboard interaction. Document mode uses a native modal dialog. Escape does not dismiss a block: your application controls blocked and must clear it when the operation completes or fails. ariaLabel describes the overlay.</p>
+      <p>Original busy and inert states are restored on unblock or destruction. Customize --av-block-ui-background, --av-block-ui-color and --av-block-ui-z-index. Keep local targets in a normal page layout; use document mode for a full-page operation.</p>
+      <p>Reference: <a href="https://v20.primeng.org/blockui" target="_blank" rel="noopener noreferrer">PrimeNG BlockUI</a>.</p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="document">Document</a><a [routerLink]="[]" fragment="usage">Usage and API</a></nav>
+</div>

@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'block-ui': { name: 'BlockUI', description: 'Angular blocking overlays for individual panels and the whole document, with custom loading content, keyboard blocking and accessible busy states.' },
   badge: { name: 'Badge', description: 'Angular badges with seven colors, four sizes, notification dots, overlay positioning and dynamic counts.' },
   avatar: { name: 'Avatar', description: 'Angular avatars with initials, icons, images, three sizes, circular and square shapes, image fallbacks and overlapping avatar groups.' },
   'auto-focus': { name: 'AutoFocus', description: 'Angular autofocus directive for native elements with controlled focus, conditional content and server rendering support.' },
