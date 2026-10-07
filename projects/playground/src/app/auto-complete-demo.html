@@ -1,0 +1,30 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Form <span>/</span> <strong>AutoComplete</strong></div>
+    <header class="page-heading"><div class="title-row"><h1>AutoComplete</h1><span class="badge">New</span></div><p>Help people find the right value as they type. Search suggestions, select objects or build a list of choices.</p><div class="tags"><span>Live suggestions</span><span>Multiple selection</span><span>Angular forms</span></div></header>
+    <section id="basic"><h2>Basic</h2><p>Type a country name to search. This field also accepts your own text.</p>
+      <div class="example-card field-preview"><label for="ac-basic">Country name</label><av-auto-complete inputId="ac-basic" [(ngModel)]="basic" [suggestions]="names()" (completeMethod)="searchNames($event)" placeholder="Try Pol or Can" showClear /><p class="value">Value: {{ basic || 'None' }}</p></div>
+    </section>
+    <section id="objects"><h2>Dropdown, objects and templates</h2><p>Open the full list with the dropdown button. This example requires a country from the list and retains the selected object.</p>
+      <div class="example-card field-preview"><label for="ac-object">Destination country</label><av-auto-complete inputId="ac-object" [(ngModel)]="country" [suggestions]="matches()" (completeMethod)="search($event, 'single')" optionLabel="name" dropdown forceSelection showClear placeholder="Choose a country"><ng-template #item let-item><span class="country-code">{{ item.code }}</span>{{ item.name }}</ng-template></av-auto-complete><p class="value">Selected: {{ country ? country.name + ' (' + country.code + ')' : 'None' }}</p></div>
+    </section>
+    <section id="multiple"><h2>Multiple</h2><p>Select several destinations. Already selected options are excluded; remove a chip to make it available again.</p>
+      <div class="example-card field-preview"><label for="ac-multiple">Travel wishlist</label><av-auto-complete inputId="ac-multiple" [(ngModel)]="destinations" [suggestions]="multiMatches()" (completeMethod)="search($event, 'multiple')" optionLabel="name" dataKey="code" multiple dropdown showClear fluid placeholder="Add a destination" /><p class="value">{{ destinations.length }} destinations selected</p></div>
+    </section>
+    <section id="forms"><h2>Reactive forms and states</h2><p>Use a FormControl for validation, reset and disabled state.</p>
+      <div class="example-card field-preview"><label for="ac-required">Country (required)</label><av-auto-complete inputId="ac-required" [formControl]="requiredCountry" [suggestions]="formMatches()" (completeMethod)="search($event, 'form')" optionLabel="name" forceSelection dropdown required [invalid]="requiredCountry.touched && requiredCountry.invalid" [describedBy]="requiredCountry.touched && requiredCountry.invalid ? 'ac-error' : null" />
+        @if (requiredCountry.touched && requiredCountry.invalid) { <p id="ac-error" class="error">Select a country.</p> }
+        <div class="controls"><button avButton variant="secondary" (click)="requiredCountry.markAsTouched()">Validate</button><button avButton variant="ghost" (click)="requiredCountry.reset()">Reset</button><button avButton variant="ghost" (click)="requiredCountry.disabled ? requiredCountry.enable() : requiredCountry.disable()">{{ requiredCountry.disabled ? 'Enable' : 'Disable' }}</button></div>
+        <label for="ac-disabled">Disabled</label><av-auto-complete inputId="ac-disabled" disabled placeholder="Unavailable" />
+      </div>
+    </section>
+    <section id="usage"><h2>Usage and API</h2><pre><code>{{ example }}</code></pre>
+      <p>Import AvAutoComplete with FormsModule for ngModel or ReactiveFormsModule for formControl. Provide suggestions and update them in completeMethod, which emits query and originalEvent. Searches use a 200ms delay and a minimum length of 1 by default; configure delay and minLength as needed. For remote data, cancel outdated requests in your data layer and bind loading while waiting.</p>
+      <p>optionLabel accepts a property name or function. Selection retains the original object. multiple uses an array; dataKey compares object identities by a unique property. forceSelection clears unmatched text on blur. The dropdown requests either a blank query (default) or the current text with dropdownMode="current". Use #item to customize suggestions.</p>
+      <p>Other inputs include inputId, ariaLabel, describedBy, placeholder, disabled, readonly, required, invalid, fluid, showClear and emptyMessage. Events onSelect and onUnselect provide value and originalEvent; onClear emits the triggering event. This implementation supports flat suggestion lists.</p>
+      <p>Label the input with inputId or ariaLabel. Arrow keys navigate suggestions, Enter selects, Escape closes and Tab moves on. Backspace in an empty multiple input removes the last chip. The combobox exposes its expanded state and active option to assistive technology.</p>
+      <p>Reference: <a href="https://v20.primeng.org/autocomplete" target="_blank" rel="noopener noreferrer">PrimeNG AutoComplete</a>.</p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="objects">Dropdown and objects</a><a [routerLink]="[]" fragment="multiple">Multiple</a><a [routerLink]="[]" fragment="forms">Forms and states</a><a [routerLink]="[]" fragment="usage">Usage and API</a></nav>
+</div>

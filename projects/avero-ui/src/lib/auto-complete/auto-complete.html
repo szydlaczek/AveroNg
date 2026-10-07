@@ -1,0 +1,28 @@
+<div class="control">
+  @if (multiple()) {
+    @for (option of selected(); track $index) {
+      <span class="chip">{{ label(option) }}<button type="button" [disabled]="isDisabled() || readonly()" [attr.aria-label]="'Remove ' + label(option)" (click)="remove($index, $event)">×</button></span>
+    }
+  }
+  <input #field [id]="inputId()" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-haspopup="listbox"
+    [value]="text()" [placeholder]="placeholder()" [disabled]="isDisabled()" [readOnly]="readonly()" [required]="required() && !selected().length"
+    [attr.aria-label]="ariaLabel() || null" [attr.aria-describedby]="describedBy()" [attr.aria-invalid]="invalid() || null"
+    [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? inputId() + '-list' : null" [attr.aria-activedescendant]="activeId()"
+    (input)="edit($event)" (compositionend)="edit($event)" (keydown)="key($event)" />
+  @if (loading()) { <span class="loading" aria-hidden="true">◌</span> }
+  @if (showClear() && (text() || selected().length)) { <button class="action" type="button" aria-label="Clear selection" [disabled]="isDisabled() || readonly()" (click)="clear($event)">×</button> }
+  @if (dropdown()) { <button class="action dropdown" type="button" aria-label="Show suggestions" [attr.aria-expanded]="open()" [disabled]="isDisabled() || readonly()" (click)="toggle($event)">⌄</button> }
+</div>
+@if (open()) {
+  <div class="panel">
+    <ul [id]="inputId() + '-list'" role="listbox" [attr.aria-label]="ariaLabel() || 'Suggestions'" [attr.aria-busy]="loading()">
+      @for (option of options(); track $index) {
+        <li role="option" [id]="inputId() + '-option-' + $index" [attr.aria-selected]="active() === $index" [class.active]="active() === $index" (pointerdown)="$event.preventDefault()" (click)="choose(option, $event)">
+          @if (itemTemplate(); as template) { <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: option }" /> }
+          @else { {{ label(option) }} }
+        </li>
+      }
+    </ul>
+    @if (loading() || !options().length) { <p class="empty" role="status">{{ loading() ? 'Loading…' : emptyMessage() }}</p> }
+  </div>
+}

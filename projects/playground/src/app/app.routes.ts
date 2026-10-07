@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'auto-complete', loadComponent: () => import('./auto-complete-demo').then((module) => module.AutoCompleteDemo) },
   { path: 'progress-spinner', loadComponent: () => import('./progress-spinner-demo').then((module) => module.ProgressSpinnerDemo) },
   { path: 'progress-bar', loadComponent: () => import('./progress-bar-demo').then((module) => module.ProgressBarDemo) },
   { path: 'chip', loadComponent: () => import('./chip-demo').then((module) => module.ChipDemo) },
