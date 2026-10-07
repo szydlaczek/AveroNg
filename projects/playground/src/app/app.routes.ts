@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'chip', loadComponent: () => import('./chip-demo').then((module) => module.ChipDemo) },
   { path: 'block-ui', loadComponent: () => import('./block-ui-demo').then((module) => module.BlockUIDemo) },
   { path: 'badge', loadComponent: () => import('./badge-demo').then((module) => module.BadgeDemo) },
   { path: 'badge', loadComponent: () => import('./badge-demo').then((module) => module.BadgeDemo) },

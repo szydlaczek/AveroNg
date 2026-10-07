@@ -1,0 +1,46 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Misc <span>/</span> <strong>Chip</strong></div>
+    <header class="page-heading">
+      <div class="title-row"><h1>Chip</h1><span class="badge">New</span></div>
+      <p>Small, expressive labels for people, categories and selected items. Combine text, icons and images in a compact pill.</p>
+      <div class="tags"><span>Labels and icons</span><span>Avatar images</span><span>Removable</span></div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2><p>Use a label for simple categories. Removable chips include an accessible remove button.</p>
+      <div class="example-card chip-preview"><av-chip label="Action" /><av-chip label="Comedy" /><av-chip label="Mystery" /><av-chip label="Thriller" removable [(visible)]="thrillerVisible" (onRemove)="message.set('Thriller removed.')" />
+        @if (!thrillerVisible()) { <button avButton variant="ghost" (click)="thrillerVisible.set(true); message.set('Thriller restored.')">Restore Thriller</button> }
+      </div>
+      <p class="status" role="status">{{ message() }}</p>
+    </section>
+    <section id="icon">
+      <h2>Icon</h2><p>Use an icon class from your application or supply an icon template.</p>
+      <div class="example-card chip-preview">
+        <av-chip label="Favorite"><ng-template #icon>★</ng-template></av-chip>
+        <av-chip label="Music"><ng-template #icon>♫</ng-template></av-chip>
+        <av-chip label="Work"><ng-template #icon>▣</ng-template></av-chip>
+        <av-chip label="Travel"><ng-template #icon>✈</ng-template></av-chip>
+      </div>
+    </section>
+    <section id="image">
+      <h2>Image</h2><p>Pair a person's name with an avatar. The name remains visible if the image cannot load.</p>
+      <div class="example-card chip-preview">
+        @for (person of people; track person.name) { <av-chip [label]="person.name" [image]="imageRoot + person.image" /> }
+        <av-chip label="Xue Feng" [image]="imageRoot + 'xuxuefeng.png'" removable [(visible)]="personVisible" (onRemove)="message.set('Xue Feng removed.')" />
+        @if (!personVisible()) { <button avButton variant="ghost" (click)="personVisible.set(true); message.set('Xue Feng restored.')">Restore Xue Feng</button> }
+      </div>
+    </section>
+    <section id="template">
+      <h2>Template</h2><p>Project custom content to create a chip that matches your product.</p>
+      <div class="example-card chip-preview"><av-chip class="brand-chip"><span class="brand-mark">A</span><strong>AVERO</strong></av-chip><av-chip><span class="online" aria-hidden="true"></span><span>Available for work</span></av-chip></div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2><pre><code>{{ example }}</code></pre>
+      <p>AvChip accepts label, icon (CSS classes), image, alt, removable and removeAriaLabel. Image takes precedence over the icon. Images are decorative by default; use alt when the image adds meaning beyond the label. onImageError emits the native error event.</p>
+      <p>Removal sets visible to false and emits onRemove with the triggering event. Bind visible in both directions to restore a chip, or update your collection in onRemove. When removing items from a list, move focus to the next item or an appropriate control.</p>
+      <p>Tab focuses the remove button. Enter, Space, Backspace and Delete remove the chip. Set removeAriaLabel for custom content or a translated button label. Static chips do not add tab stops.</p>
+      <p>Customize --av-chip-background, --av-chip-color, --av-chip-radius, --av-chip-remove-hover-background and --av-chip-focus-color. Reference: <a href="https://v20.primeng.org/chip" target="_blank" rel="noopener noreferrer">PrimeNG Chip</a>.</p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p><a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="icon">Icon</a><a [routerLink]="[]" fragment="image">Image</a><a [routerLink]="[]" fragment="template">Template</a><a [routerLink]="[]" fragment="usage">Usage and API</a></nav>
+</div>
