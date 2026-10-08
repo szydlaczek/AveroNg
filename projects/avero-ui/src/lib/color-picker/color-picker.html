@@ -1,0 +1,117 @@
+<div class="label" [id]="inputId() + '-label'">{{ label() }}</div>
+<div
+  class="picker"
+  [attr.data-size]="avSize()"
+  [class.is-disabled]="isDisabled()"
+  [class.is-invalid]="invalid()"
+>
+  @if (!inline()) {
+    <button
+      #trigger
+      class="trigger"
+      type="button"
+      [id]="inputId()"
+      [disabled]="isDisabled()"
+      [attr.aria-disabled]="readonly() || null"
+      [attr.aria-labelledby]="inputId() + '-label ' + inputId() + '-value'"
+      [attr.aria-expanded]="opened()"
+      aria-haspopup="dialog"
+      [attr.aria-controls]="opened() ? inputId() + '-panel' : null"
+      [attr.aria-invalid]="invalid()"
+      [attr.aria-describedby]="describedBy()"
+      (click)="toggle()"
+    >
+      <span
+        class="swatch"
+        [class.empty]="!hasValue()"
+        [style.background-color]="'#' + hex()"
+        aria-hidden="true"
+      ></span>
+      <span [id]="inputId() + '-value'">{{ hasValue() ? '#' + hex() : '—' }}</span
+      ><span aria-hidden="true">▾</span>
+    </button>
+  }
+  @if (inline() || opened()) {
+    <div
+      class="panel"
+      (keydown.enter)="enter($event)"
+      [class.inline]="inline()"
+      [class.above]="above()"
+      [id]="inputId() + '-panel'"
+      [attr.role]="inline() ? 'group' : 'dialog'"
+      [attr.aria-labelledby]="inputId() + '-label'"
+      [attr.aria-describedby]="describedBy()"
+      [style.max-height.px]="inline() ? null : panelMaxHeight()"
+      [style.width.px]="inline() ? null : panelMaxWidth()"
+    >
+      <div
+        #plane
+        class="plane"
+        aria-hidden="true"
+        [style.background-color]="hueColor()"
+        (pointerdown)="startDrag($event)"
+        (pointermove)="drag($event)"
+        (pointerup)="finishDrag($event)"
+        (pointercancel)="finishDrag($event)"
+        (lostpointercapture)="finishDrag($event)"
+      >
+        <span class="cursor" [style.left.%]="color().s" [style.top.%]="100 - color().b"></span>
+      </div>
+      <label class="channel-label" [for]="inputId() + '-hue'"
+        >{{ hueLabel() }} <span>{{ rounded(color().h) }}°</span></label
+      >
+      <input
+        #hueInput
+        class="hue"
+        type="range"
+        min="0"
+        max="360"
+        step="1"
+        [id]="inputId() + '-hue'"
+        [value]="color().h"
+        [disabled]="locked()"
+        (input)="channel($event, 'h')"
+        (change)="markTouched()"
+      />
+      @for (channelName of channels; track channelName) {
+        <label class="channel-label" [for]="inputId() + '-' + channelName"
+          >{{ channelName === 's' ? saturationLabel() : brightnessLabel() }}
+          <span>{{ rounded(color()[channelName]) }}%</span></label
+        >
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          [id]="inputId() + '-' + channelName"
+          [value]="color()[channelName]"
+          [disabled]="locked()"
+          (input)="channel($event, channelName)"
+          (change)="markTouched()"
+        />
+      }
+      <label class="channel-label" [for]="inputId() + '-hex'">{{ hexLabel() }}</label>
+      <div class="hex-row">
+        <span class="swatch" [style.background-color]="'#' + hex()" aria-hidden="true"></span
+        ><input
+          class="hex"
+          type="text"
+          maxlength="7"
+          spellcheck="false"
+          autocomplete="off"
+          [id]="inputId() + '-hex'"
+          [value]="'#' + hex()"
+          [disabled]="isDisabled()"
+          [readOnly]="readonly()"
+          [required]="required()"
+          [attr.aria-invalid]="invalid()"
+          [attr.aria-describedby]="describedBy()"
+          (change)="editHex($event)"
+        />
+      </div>
+      @if (!inline()) {
+        <button class="done" type="button" (click)="accept($event)">{{ closeLabel() }}</button>
+      }
+    </div>
+  }
+</div>

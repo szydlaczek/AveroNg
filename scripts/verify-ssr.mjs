@@ -27,7 +27,8 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 62);
+  assert.equal(paths.length, 63);
+  assert.ok(paths.includes('/color-picker'));
   assert.ok(paths.includes('/cascade-select'));
   assert.ok(paths.includes('/auto-complete'));
   assert.ok(paths.includes('/progress-spinner'));

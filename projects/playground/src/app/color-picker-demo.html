@@ -1,0 +1,148 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>ColorPicker</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ColorPicker</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Bring a little color to your interface. Explore the spectrum, fine-tune a shade and use the
+        value in your preferred format.
+      </p>
+      <div class="tags">
+        <span>Popup & inline</span><span>HEX · RGB · HSB</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Open the swatch to choose a color. The preview updates as you make changes.</p>
+      <div class="example-card basic-preview">
+        <div>
+          <av-color-picker inputId="cp-basic" label="Brand color" [(ngModel)]="color" />
+          <p class="value">HEX: #{{ color }}</p>
+        </div>
+        <div class="color-preview" [style.background-color]="'#' + color">
+          <span>Make it yours.</span><small>{{ '#' + color }}</small>
+        </div>
+      </div>
+    </section>
+    <section id="inline">
+      <h2>Inline</h2>
+      <p>Keep the palette visible. Drag across the color area or adjust the labeled sliders.</p>
+      <div class="example-card field-preview">
+        <av-color-picker
+          inputId="cp-inline"
+          label="Accent color"
+          [(ngModel)]="inlineColor"
+          inline
+        />
+        <p class="value">Selected: #{{ inlineColor }}</p>
+      </div>
+    </section>
+    <section id="formats">
+      <h2>Formats</h2>
+      <p>HEX uses a six-digit string. RGB and HSB return objects with numeric channels.</p>
+      <div class="example-card format-preview">
+        <div>
+          <av-color-picker inputId="cp-rgb" label="RGB" format="rgb" [(ngModel)]="rgb" />
+          <pre class="format-value">{{ rgb | json }}</pre>
+        </div>
+        <div>
+          <av-color-picker inputId="cp-hsb" label="HSB" format="hsb" [(ngModel)]="hsb" />
+          <pre class="format-value">{{ hsb | json }}</pre>
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms</h2>
+      <p>
+        Choose a color or confirm the default with Done. Reset returns the control to its empty
+        state.
+      </p>
+      <div class="example-card field-preview">
+        <av-color-picker
+          inputId="cp-required"
+          label="Color (required)"
+          [formControl]="requiredColor"
+          required
+          defaultColor="989898"
+          [invalid]="requiredColor.touched && requiredColor.invalid"
+          [describedBy]="requiredColor.touched && requiredColor.invalid ? 'cp-error' : null"
+        />
+        @if (requiredColor.touched && requiredColor.invalid) {
+          <p class="error" id="cp-error">Choose a color.</p>
+        }
+        <p class="value">Value: {{ requiredColor.value || 'None' }}</p>
+        <div class="controls">
+          <button avButton variant="secondary" (click)="requiredColor.markAsTouched()">
+            Validate</button
+          ><button avButton variant="ghost" (click)="requiredColor.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="requiredColor.disabled ? requiredColor.enable() : requiredColor.disable()"
+          >
+            {{ requiredColor.disabled ? 'Enable' : 'Disable' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Disabled and read-only</h2>
+      <div class="example-card format-preview">
+        <av-color-picker
+          inputId="cp-disabled"
+          label="Disabled"
+          [ngModel]="'64748b'"
+          disabled
+        /><av-color-picker inputId="cp-readonly" label="Read-only" [ngModel]="'0f766e'" readonly />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvColorPicker with FormsModule or ReactiveFormsModule. Provide inputId and label.
+        format accepts hex (default), rgb or hsb. HEX values are emitted without #; writes accept #
+        and three-digit shorthand. RGB channels range from 0 to 255; HSB uses hue 0–360 and
+        saturation/brightness 0–100.
+      </p>
+      <p>
+        inline keeps the panel visible. Other inputs include disabled, readonly, required, invalid,
+        describedBy, defaultColor and avSize (sm, md, lg). Null or malformed values display an empty
+        swatch; defaultColor only sets the editing palette until a user chooses or confirms a color.
+        Invalid hex text restores the previous color. Use Angular validators for required fields.
+      </p>
+      <p>
+        onChange emits value and originalEvent for user edits, onShow and onHide report popup
+        visibility. Form writes do not emit onChange. Changes apply immediately; Escape closes
+        without reverting edits. The popup is local to the component; ancestors must allow visible
+        overflow.
+      </p>
+      <p>
+        Enter or Space opens the popup and focuses Hue. Native sliders support arrows, Home and End;
+        the HEX field supports exact entry. Enter in a field or Done confirms and closes; Escape
+        restores trigger focus and Tab follows normal focus order. Customize hueLabel,
+        saturationLabel, brightnessLabel, hexLabel and closeLabel for localization. The pointer
+        color area has equivalent keyboard controls below it.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/colorpicker" target="_blank" rel="noopener noreferrer"
+          >PrimeNG ColorPicker</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a><a [routerLink]="[]" fragment="inline">Inline</a
+    ><a [routerLink]="[]" fragment="formats">Formats</a
+    ><a [routerLink]="[]" fragment="forms">Reactive forms</a
+    ><a [routerLink]="[]" fragment="states">Disabled and read-only</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

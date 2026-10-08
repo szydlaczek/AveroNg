@@ -1,5 +1,40 @@
 # AveroUi
 
+## ColorPicker
+
+Import `AvColorPicker` with `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-color-picker inputId="brand" label="Brand color" [(ngModel)]="color" />
+<av-color-picker inputId="accent" label="Accent color" [formControl]="accent" inline />
+```
+
+`format` accepts `hex` (default, six digits without #), `rgb` (`{ r, g, b }`,
+0–255), or `hsb` (`{ h, s, b }`, hue 0–360 and percentages 0–100). Exported types:
+`AvColorPickerFormat`, `AvColorPickerValue`, `AvColorPickerRGB`, `AvColorPickerHSB`
+and `AvColorPickerChangeEvent`. Writes accept HEX with/without #, shorthand HEX,
+RGB or HSB objects. Finite channels are clamped; malformed values behave as empty.
+Null/reset leaves the form empty; `defaultColor` (default `ff0000`) only supplies
+the initial palette until a user edits it or confirms with Done/Enter.
+
+Provide unique `inputId` and `label`. Supports `inline`, `disabled`, `readonly`,
+`required`, `invalid`, `describedBy` and `avSize` (`sm`, `md`, `lg`). Required
+validation belongs to Angular forms. `onChange` emits `{ value, originalEvent }`
+for user edits; form writes emit nothing. `onShow` and `onHide` report popup state.
+Changing `format` affects subsequent user emissions, not the existing form value.
+
+The pointer palette has equivalent labeled hue, saturation and brightness native
+sliders and an editable HEX field. Invalid HEX edits restore the previous color.
+Popup opening focuses Hue; arrows and Home/End adjust sliders, Enter/Done confirms,
+Escape closes and restores focus, and Tab follows normal focus order. Edits apply
+immediately; Escape does not revert them. Localize using `hueLabel`,
+`saturationLabel`, `brightnessLabel`, `hexLabel` and `closeLabel`.
+
+The local popup opens above when appropriate; allow visible overflow on ancestors.
+Input theme tokens apply, plus `--av-color-picker-background`,
+`--av-color-picker-accent`, `--av-color-picker-button-color`, and
+`--av-color-picker-invalid`. See `/color-picker` for examples.
+
 ## CascadeSelect
 
 Import `AvCascadeSelect` with `FormsModule` or `ReactiveFormsModule`.

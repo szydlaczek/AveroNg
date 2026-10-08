@@ -77,3 +77,4 @@ export * from './lib/progress-bar/progress-bar';
 export * from './lib/progress-spinner/progress-spinner';
 export * from './lib/auto-complete/auto-complete';
 export * from './lib/cascade-select/cascade-select';
+export * from './lib/color-picker/color-picker';
