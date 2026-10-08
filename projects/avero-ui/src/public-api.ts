@@ -76,3 +76,4 @@ export * from './lib/chip/chip';
 export * from './lib/progress-bar/progress-bar';
 export * from './lib/progress-spinner/progress-spinner';
 export * from './lib/auto-complete/auto-complete';
+export * from './lib/cascade-select/cascade-select';

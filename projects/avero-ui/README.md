@@ -1,5 +1,43 @@
 # AveroUi
 
+## CascadeSelect
+
+Import `AvCascadeSelect` with `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-cascade-select inputId="city" label="City" [options]="countries"
+  optionLabel="cname" optionGroupLabel="name"
+  [optionGroupChildren]="['states', 'cities']" [(ngModel)]="city" showClear />
+```
+
+Options can use arbitrary nested objects; list child property names in hierarchy
+order. Only leaves are selectable, including when a group has an empty array.
+The value is the leaf object by default; `optionValue="code"` stores its property
+instead. `dataKey` compares object values by a unique property. Null/undefined are
+reserved for no selection. Property names support dot paths. `optionDisabled`
+defaults to `disabled`; disabled groups also disable their descendants.
+
+Provide a unique `inputId` and `label`. Inputs include `placeholder`, `showClear`,
+`clearLabel`, `disabled`, `loading`, `required`, `invalid`, `describedBy`, `fluid`,
+`avSize` (`sm`, `md`, `lg`), `variant` (`outlined`, `filled`) and `emptyMessage`.
+Use Angular validators for required fields. Programmatic writes and asynchronous
+option changes do not emit selection events. `onChange` emits `{ value,
+originalEvent }`, `onSelectedElement` emits the original leaf (null on clear), and
+`onClear` emits the clear event.
+
+Templates: `#option` and `#value` receive the original option as `$implicit`;
+`#header`, `#footer`, `#dropdownicon`, `#loadingicon`, `#optiongroupicon` customize
+the panel and icons. Keep option/value templates presentational. Up/Down and
+Home/End navigate siblings, Right enters a group, Left returns (reversed in RTL),
+Enter/Space selects, Escape closes, and Tab leaves. Typing an initial finds a sibling.
+The combobox uses an accessible tree popup with level, position and active item.
+
+The locally positioned panel opens above if needed and scrolls on narrow screens.
+Ancestors must allow visible overflow. Input theme tokens apply, plus
+`--av-cascade-select-option-hover`, `--av-cascade-select-option-selected`,
+`--av-cascade-select-accent`, `--av-cascade-select-filled-background` and
+`--av-cascade-select-invalid`. See `/cascade-select` for working examples.
+
 ## ScrollPanel
 
 Import `AvScrollPanel` from `avero-ui`.

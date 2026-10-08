@@ -1,0 +1,134 @@
+<label [id]="inputId() + '-label'" [for]="inputId()">{{ label() }}</label>
+<div
+  class="dropdown"
+  [class.is-open]="opened()"
+  [attr.data-size]="avSize()"
+  [class.filled]="variant() === 'filled'"
+>
+  <button
+    #trigger
+    type="button"
+    class="trigger"
+    role="combobox"
+    [id]="inputId()"
+    [disabled]="isDisabled()"
+    [attr.aria-busy]="loading()"
+    [attr.aria-labelledby]="inputId() + '-label ' + inputId() + '-value'"
+    aria-haspopup="tree"
+    [attr.aria-expanded]="opened()"
+    [attr.aria-controls]="opened() ? inputId() + '-tree' : null"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.aria-invalid]="invalid()"
+    [attr.aria-required]="required()"
+    [attr.aria-describedby]="describedBy()"
+    [class.clearable]="showClear() && hasValue()"
+    (click)="toggle()"
+    (keydown)="key($event)"
+  >
+    <span class="value" [class.placeholder]="!selected()" [id]="inputId() + '-value'">
+      @if (selected(); as selection) {
+        @if (valueTemplate(); as template) {
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{ $implicit: selection.option }"
+          />
+        } @else {
+          {{ selection.label }}
+        }
+      } @else {
+        {{ placeholder() }}
+      }
+    </span>
+    <span aria-hidden="true">
+      @if (loading()) {
+        @if (loadingTemplate(); as template) {
+          <ng-container [ngTemplateOutlet]="template" />
+        } @else {
+          <span class="spinner"></span>
+        }
+      } @else {
+        @if (dropdownTemplate(); as template) {
+          <ng-container [ngTemplateOutlet]="template" />
+        } @else {
+          ▾
+        }
+      }
+    </span>
+  </button>
+  @if (showClear() && hasValue()) {
+    <button
+      type="button"
+      class="clear"
+      [disabled]="blocked()"
+      [attr.aria-label]="clearLabel()"
+      (click)="clear($event)"
+    >
+      ×
+    </button>
+  }
+  @if (opened()) {
+    <div
+      class="panel"
+      [class.above]="above()"
+      [style.max-height.px]="panelHeight()"
+      [style.max-width.px]="panelWidth()"
+    >
+      @if (headerTemplate(); as template) {
+        <div class="slot"><ng-container [ngTemplateOutlet]="template" /></div>
+      }
+      <div
+        class="options"
+        role="tree"
+        [id]="inputId() + '-tree'"
+        [attr.aria-labelledby]="inputId() + '-label'"
+        [style.grid-template-columns]="'repeat(' + columns() + ', minmax(160px, 1fr))'"
+      >
+        @for (node of visible(); track node.key) {
+          <div
+            class="option"
+            role="treeitem"
+            [id]="inputId() + '-option-' + node.key"
+            [style.grid-column]="node.depth + 1"
+            [style.grid-row]="node.index + 1"
+            [class.active]="active() === node.key"
+            [attr.aria-level]="node.depth + 1"
+            [attr.aria-posinset]="node.index + 1"
+            [attr.aria-setsize]="node.count"
+            [attr.aria-label]="node.label"
+            [attr.aria-expanded]="node.group ? isExpanded(node) : null"
+            [attr.aria-selected]="node.group ? null : isSelected(node)"
+            [attr.aria-disabled]="node.disabled"
+            (pointerdown)="$event.preventDefault()"
+            (click)="choose(node, $event)"
+          >
+            @if (optionTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ $implicit: node.option }"
+              />
+            } @else {
+              <span>{{ node.label }}</span>
+            }
+            <span aria-hidden="true">
+              @if (node.group) {
+                @if (groupTemplate(); as template) {
+                  <ng-container [ngTemplateOutlet]="template" />
+                } @else {
+                  <span class="group-icon">›</span>
+                }
+              } @else if (isSelected(node)) {
+                ✓
+              }
+            </span>
+          </div>
+        }
+      </div>
+      @if (!visible().length) {
+        <p class="empty" role="status">{{ emptyMessage() }}</p>
+      }
+      @if (footerTemplate(); as template) {
+        <div class="slot"><ng-container [ngTemplateOutlet]="template" /></div>
+      }
+    </div>
+  }
+</div>

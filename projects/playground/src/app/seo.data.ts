@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'cascade-select': { name: 'CascadeSelect', description: 'Angular cascading selection with nested options, custom templates, keyboard navigation and reactive forms.' },
   'block-ui': { name: 'BlockUI', description: 'Angular blocking overlays for individual panels and the whole document, with custom loading content, keyboard blocking and accessible busy states.' },
   'progress-bar': { name: 'ProgressBar', description: 'Angular progress bars with dynamic percentage values, custom labels, indeterminate animation, accessible status and reduced motion support.' },
   'progress-spinner': { name: 'ProgressSpinner', description: 'Angular loading spinners with customizable size, stroke width, fill and rotation speed, accessible labels and reduced motion support.' },

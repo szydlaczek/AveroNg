@@ -1,0 +1,182 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>CascadeSelect</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>CascadeSelect</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Find a destination one level at a time. Browse countries, regions and cities in a cascading
+        selection panel.
+      </p>
+      <div class="tags">
+        <span>Nested options</span><span>Keyboard accessible</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Choose a country, a region and then a city. Only a final option changes the value.</p>
+      <div class="example-card field-preview">
+        <av-cascade-select
+          inputId="cs-basic"
+          label="Destination"
+          [options]="countries"
+          optionLabel="cname"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['states', 'cities']"
+          [(ngModel)]="city"
+          placeholder="Select a city"
+          showClear
+        />
+        <p class="value">Selected: {{ city ? city.cname + ' (' + city.code + ')' : 'None' }}</p>
+      </div>
+    </section>
+    <section id="templates">
+      <h2>Templates</h2>
+      <p>Customize options, the selected value, icons, header and footer.</p>
+      <div class="example-card field-preview">
+        <av-cascade-select
+          inputId="cs-template"
+          label="Travel destination"
+          [options]="countries"
+          optionLabel="cname"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['states', 'cities']"
+          [(ngModel)]="custom"
+          showClear
+        >
+          <ng-template #option let-option
+            ><span>{{ option.cname || option.name }}</span
+            ><small>{{ option.code || '' }}</small></ng-template
+          >
+          <ng-template #value let-option>{{ option.cname }} · {{ option.code }}</ng-template>
+          <ng-template #header><strong>Available destinations</strong></ng-template>
+          <ng-template #footer>Choose a city to confirm your destination.</ng-template>
+          <ng-template #dropdownicon>⌖</ng-template>
+        </av-cascade-select>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card field-preview">
+        @for (size of sizes; track size) {
+          <av-cascade-select
+            [inputId]="'cs-' + size"
+            [label]="'Size: ' + size"
+            [avSize]="size"
+            [options]="countries"
+            optionLabel="cname"
+            optionGroupLabel="name"
+            [optionGroupChildren]="['states', 'cities']"
+          />
+        }
+        <av-cascade-select
+          inputId="cs-loading"
+          label="Loading"
+          loading
+          placeholder="Loading destinations…"
+        />
+        <av-cascade-select
+          inputId="cs-disabled"
+          label="Disabled"
+          disabled
+          placeholder="Unavailable"
+        />
+        <av-cascade-select
+          inputId="cs-filled"
+          label="Filled and fluid"
+          variant="filled"
+          fluid
+          [options]="countries"
+          optionLabel="cname"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['states', 'cities']"
+        />
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms</h2>
+      <p>
+        Store a city code with optionValue. Validation, reset and disabled state are managed by the
+        form.
+      </p>
+      <div class="example-card field-preview">
+        <av-cascade-select
+          inputId="cs-form"
+          label="City (required)"
+          [formControl]="destination"
+          [options]="countries"
+          optionLabel="cname"
+          optionValue="code"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['states', 'cities']"
+          showClear
+          required
+          [invalid]="destination.touched && destination.invalid"
+          [describedBy]="destination.touched && destination.invalid ? 'cs-error' : null"
+        />
+        @if (destination.touched && destination.invalid) {
+          <p id="cs-error" class="error">Select a city.</p>
+        }
+        <p class="value">City code: {{ destination.value || 'None' }}</p>
+        <div class="controls">
+          <button avButton variant="secondary" (click)="destination.markAsTouched()">
+            Validate</button
+          ><button avButton variant="ghost" (click)="destination.reset()">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="destination.disabled ? destination.enable() : destination.disable()"
+          >
+            {{ destination.disabled ? 'Enable' : 'Disable' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvCascadeSelect and FormsModule or ReactiveFormsModule. Provide a unique inputId and
+        label. optionGroupChildren lists child properties in hierarchy order. optionGroupLabel
+        labels groups and optionLabel labels leaves. Property paths may contain dots. Empty groups
+        cannot be selected.
+      </p>
+      <p>
+        Use optionValue to store a primitive ID, or dataKey to compare object values by a unique
+        property. Null and undefined represent no selection. optionDisabled defaults to disabled and
+        also disables descendants. Async option updates preserve the form value.
+      </p>
+      <p>
+        onChange emits value and originalEvent for user selections and clearing; onSelectedElement
+        emits the original leaf or null; onClear emits the clear event. Programmatic writes do not
+        emit these outputs. Slots: #option, #value, #header, #footer, #dropdownicon, #loadingicon
+        and #optiongroupicon.
+      </p>
+      <p>
+        Enter or Space opens and selects; Up/Down, Home/End navigate a level; Right enters a group
+        and Left returns (reversed in RTL). Type an initial to find an option. Escape closes without
+        changing the value; Tab leaves. Keep option and value templates presentational. The panel
+        scrolls on small screens and is positioned inside the component; ancestors must allow
+        visible overflow.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/cascadeselect" target="_blank" rel="noopener noreferrer"
+          >PrimeNG CascadeSelect</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="templates">Templates</a
+    ><a [routerLink]="[]" fragment="states">Sizes and states</a
+    ><a [routerLink]="[]" fragment="forms">Reactive forms</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>
