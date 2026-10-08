@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'icon-field', loadComponent: () => import('./icon-field-demo').then((module) => module.IconFieldDemo) },
   { path: 'color-picker', loadComponent: () => import('./color-picker-demo').then((module) => module.ColorPickerDemo) },
   { path: 'cascade-select', loadComponent: () => import('./cascade-select-demo').then((module) => module.CascadeSelectDemo) },
   { path: 'auto-complete', loadComponent: () => import('./auto-complete-demo').then((module) => module.AutoCompleteDemo) },

@@ -1,5 +1,32 @@
 # AveroUi
 
+## IconField
+
+Import `AvIconField`, `AvInputIcon` and `AvInput`.
+
+```html
+<label for="search">Search</label>
+<av-icon-field>
+  <av-input-icon>⌕</av-input-icon>
+  <input avInput id="search" [(ngModel)]="query" />
+</av-icon-field>
+```
+
+Use one native `avInput` and one or two direct-child `av-input-icon` elements.
+Default `iconPosition="auto"` follows element order: an icon before the input is
+leading, after it is trailing. For one icon, `left` or `right` overrides its side;
+positions use logical start/end in RTL. SVGs and icon-font classes are supported.
+Size and padding follow the input's `avSize` (`sm`, `md`, `lg`). Native values,
+events, validation and disabled state remain on the input.
+
+Icons are decorative (`aria-hidden`) and do not intercept pointer events. Do not
+put interactive controls inside them. Label the input and expose meaningful
+status in separate accessible text. `AvFloatLabel` can wrap `av-icon-field`;
+keep `placeholder=" "` on the input to enable native empty-state detection.
+
+Customize `--av-icon-field-color`, `--av-icon-field-size`, `--av-icon-field-inset`
+and `--av-icon-field-gap` on the wrapper. See `/icon-field` for examples.
+
 ## ColorPicker
 
 Import `AvColorPicker` with `FormsModule` or `ReactiveFormsModule`.

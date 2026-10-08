@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   standalone: true,
   template: `
     <label class="field">
-      <ng-content select="input[avInput], textarea[avTextarea]" />
+      <ng-content select="input[avInput], textarea[avTextarea], av-icon-field" />
       <span class="label">{{ label() }}</span>
     </label>
   `,

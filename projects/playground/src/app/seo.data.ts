@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'icon-field': { name: 'IconField', description: 'Angular input fields with leading and trailing icons, custom SVGs, floating labels, multiple sizes and native form integration.' },
   'color-picker': { name: 'ColorPicker', description: 'Angular color picker with popup and inline palettes, HEX, RGB and HSB formats, keyboard controls and reactive forms.' },
   'cascade-select': { name: 'CascadeSelect', description: 'Angular cascading selection with nested options, custom templates, keyboard navigation and reactive forms.' },
   'block-ui': { name: 'BlockUI', description: 'Angular blocking overlays for individual panels and the whole document, with custom loading content, keyboard blocking and accessible busy states.' },

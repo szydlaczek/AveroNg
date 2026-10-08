@@ -1,0 +1,70 @@
+// Global rules are deliberately scoped to direct children of this wrapper.
+av-icon-field {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  --av-icon-field-size: 16px;
+  --av-icon-field-inset: 12px;
+  --av-icon-field-gap: 8px;
+}
+av-icon-field:has(> input[data-av-size='sm']) {
+  --av-icon-field-size: 14px;
+  --av-icon-field-inset: 10px;
+}
+av-icon-field:has(> input[data-av-size='lg']) {
+  --av-icon-field-size: 20px;
+  --av-icon-field-inset: 16px;
+}
+av-icon-field > av-input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--av-icon-field-size);
+  height: var(--av-icon-field-size);
+  font-size: var(--av-icon-field-size);
+  line-height: 1;
+  color: var(--av-icon-field-color, var(--av-input-placeholder, #64748b));
+  pointer-events: none;
+  z-index: 1;
+}
+av-icon-field > av-input-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+av-icon-field[data-icon-position='auto'] > av-input-icon:first-child,
+av-icon-field[data-icon-position='left'] > av-input-icon {
+  inset-inline-start: var(--av-icon-field-inset);
+}
+av-icon-field[data-icon-position='auto'] > av-input-icon:last-child,
+av-icon-field[data-icon-position='right'] > av-input-icon {
+  inset-inline-end: var(--av-icon-field-inset);
+}
+av-icon-field[data-icon-position='auto']:has(> av-input-icon:first-child) > input.av-input,
+av-icon-field[data-icon-position='left']:has(> av-input-icon) > input.av-input {
+  padding-inline-start: calc(
+    var(--av-icon-field-inset) + var(--av-icon-field-size) + var(--av-icon-field-gap)
+  );
+}
+av-icon-field[data-icon-position='auto']:has(> av-input-icon:last-child) > input.av-input,
+av-icon-field[data-icon-position='right']:has(> av-input-icon) > input.av-input {
+  padding-inline-end: calc(
+    var(--av-icon-field-inset) + var(--av-icon-field-size) + var(--av-icon-field-gap)
+  );
+}
+av-icon-field:has(> input:disabled) > av-input-icon {
+  color: var(--av-input-disabled-color, #64748b);
+  opacity: 0.65;
+}
+@media (forced-colors: active) {
+  av-icon-field > av-input-icon {
+    color: CanvasText;
+  }
+  av-icon-field:has(> input:disabled) > av-input-icon {
+    color: GrayText;
+  }
+}

@@ -1,0 +1,224 @@
+<ng-template #search
+  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="m16 16 4.5 4.5" /></svg
+></ng-template>
+<ng-template #mail
+  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 6 9 7 9-7" /></svg
+></ng-template>
+<ng-template #check
+  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="m5 12 4 4L19 6" /></svg
+></ng-template>
+<ng-template #spinner
+  ><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="9" opacity=".2" />
+    <path d="M12 3a9 9 0 0 1 9 9" /></svg
+></ng-template>
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>IconField</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>IconField</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Give inputs a visual cue. Place a search icon, a custom SVG or a status indicator beside the
+        text.
+      </p>
+      <div class="tags">
+        <span>Leading & trailing icons</span><span>Custom SVG</span><span>Native inputs</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Place the icon before or after the input. Padding adapts automatically.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="if-search">Search</label
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="search" /></av-input-icon
+            ><input avInput id="if-search" placeholder="Search projects" [(ngModel)]="query"
+          /></av-icon-field>
+          <p class="value">Query: {{ query || 'None' }}</p>
+        </div>
+        <div class="field">
+          <label for="if-loading">Loading indicator</label
+          ><av-icon-field
+            ><input
+              avInput
+              id="if-loading"
+              placeholder="Loading results…"
+              aria-describedby="if-loading-status"
+              readonly /><av-input-icon><ng-container [ngTemplateOutlet]="spinner" /></av-input-icon
+          ></av-icon-field>
+          <p class="value" id="if-loading-status">Example loading state</p>
+        </div>
+      </div>
+    </section>
+    <section id="custom">
+      <h2>Custom icons and both sides</h2>
+      <p>
+        Use your own SVGs or icon font. Icons remain decorative; labels and help text describe the
+        field.
+      </p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="if-email">Email address</label
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="mail" /></av-input-icon
+            ><input avInput id="if-email" type="email" value="hello@example.com" /><av-input-icon
+              class="success"
+              ><ng-container [ngTemplateOutlet]="check" /></av-input-icon
+          ></av-icon-field>
+        </div>
+        <div class="field">
+          <label for="if-custom">Workspace</label
+          ><av-icon-field
+            ><av-input-icon
+              ><svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="m12 2 10 6-10 6L2 8z" />
+                <path d="m2 12 10 6 10-6v4l-10 6-10-6z" opacity=".5" /></svg></av-input-icon
+            ><input avInput id="if-custom" placeholder="Your workspace"
+          /></av-icon-field>
+        </div>
+      </div>
+    </section>
+    <section id="float-label">
+      <h2>Float label</h2>
+      <p>The label stays clear of the icon and moves above the field when focused or filled.</p>
+      <div class="example-card field-grid">
+        <av-float-label label="Find a project"
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="search" /></av-input-icon
+            ><input
+              avInput
+              id="if-floating"
+              placeholder=" "
+              [(ngModel)]="floating" /></av-icon-field
+        ></av-float-label>
+        <av-float-label label="Email"
+          ><av-icon-field
+            ><input avInput id="if-floating-email" type="email" placeholder=" " /><av-input-icon
+              ><ng-container [ngTemplateOutlet]="mail" /></av-input-icon></av-icon-field
+        ></av-float-label>
+      </div>
+    </section>
+    <section id="sizes">
+      <h2>Sizes</h2>
+      <p>Set avSize on the input. Icon dimensions and spacing follow the input size.</p>
+      <div class="example-card field-grid">
+        @for (size of sizes; track size) {
+          <div class="field">
+            <label [for]="'if-' + size">Size: {{ size }}</label
+            ><av-icon-field
+              ><av-input-icon><ng-container [ngTemplateOutlet]="search" /></av-input-icon
+              ><input
+                avInput
+                [id]="'if-' + size"
+                [avSize]="size"
+                placeholder="Search" /><av-input-icon
+                ><ng-container [ngTemplateOutlet]="check" /></av-input-icon
+            ></av-icon-field>
+          </div>
+        }
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Forms and states</h2>
+      <p>The native input keeps its form binding, validation and disabled state.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="if-form">Contact email (required)</label
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="mail" /></av-input-icon
+            ><input
+              avInput
+              id="if-form"
+              type="email"
+              [formControl]="email"
+              required
+              [attr.aria-invalid]="email.touched && email.invalid"
+              [attr.aria-describedby]="email.touched && email.invalid ? 'if-error' : null"
+          /></av-icon-field>
+          @if (email.touched && email.invalid) {
+            <p class="error" id="if-error">Enter a valid email address.</p>
+          }
+          <div class="controls">
+            <button avButton variant="secondary" (click)="email.markAsTouched()">Validate</button
+            ><button avButton variant="ghost" (click)="email.reset()">Reset</button
+            ><button
+              avButton
+              variant="ghost"
+              (click)="email.disabled ? email.enable() : email.disable()"
+            >
+              {{ email.disabled ? 'Enable' : 'Disable' }}
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="if-disabled">Disabled</label
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="search" /></av-input-icon
+            ><input avInput id="if-disabled" placeholder="Unavailable" disabled
+          /></av-icon-field>
+        </div>
+      </div>
+    </section>
+    <section id="rtl">
+      <h2>Right-to-left</h2>
+      <p>Leading and trailing positions follow the text direction.</p>
+      <div class="example-card field-grid" dir="rtl">
+        <div class="field">
+          <label for="if-rtl">بحث</label
+          ><av-icon-field
+            ><av-input-icon><ng-container [ngTemplateOutlet]="search" /></av-input-icon
+            ><input avInput id="if-rtl" placeholder="ابحث هنا"
+          /></av-icon-field>
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvIconField, AvInputIcon and AvInput. Put one native input and one or two icon
+        components directly inside av-icon-field. With iconPosition="auto" (default), an icon before
+        the input is leading and an icon after it is trailing. For a single icon, left or right
+        overrides placement; these map to logical start/end in RTL.
+      </p>
+      <p>
+        Icons are hidden from assistive technology and ignore pointer events. Do not put buttons or
+        links inside av-input-icon. Provide a visible label or aria-label for the input and separate
+        accessible text for meaningful status. The wrapper adds no keyboard behavior and does not
+        replace the native form control.
+      </p>
+      <p>
+        Customize --av-icon-field-color, --av-icon-field-size, --av-icon-field-inset and
+        --av-icon-field-gap on the wrapper. Use AvFloatLabel with placeholder=" " for a floating
+        label.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/iconfield" target="_blank" rel="noopener noreferrer"
+          >PrimeNG IconField</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="custom">Custom icons</a
+    ><a [routerLink]="[]" fragment="float-label">Float label</a
+    ><a [routerLink]="[]" fragment="sizes">Sizes</a
+    ><a [routerLink]="[]" fragment="forms">Forms and states</a
+    ><a [routerLink]="[]" fragment="rtl">Right-to-left</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

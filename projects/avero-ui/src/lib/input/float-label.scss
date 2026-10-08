@@ -2,6 +2,7 @@
   display: block;
   --av-floating-label-inset: 12px;
   --av-floating-label-font-size: 14px;
+  --av-floating-icon-size: 16px;
 }
 
 .field {
@@ -35,11 +36,13 @@
 .field:has(:is(input, textarea)[data-av-size='sm']) {
   --av-floating-label-inset: 10px;
   --av-floating-label-font-size: 12px;
+  --av-floating-icon-size: 14px;
 }
 
 .field:has(:is(input, textarea)[data-av-size='lg']) {
   --av-floating-label-inset: 16px;
   --av-floating-label-font-size: 16px;
+  --av-floating-icon-size: 20px;
 }
 
 .field:has(:is(input, textarea):focus, :is(input, textarea):not(:placeholder-shown), input:autofill)
@@ -66,4 +69,18 @@
 
 .field:has(textarea:placeholder-shown:not(:focus)) .label {
   top: 20px;
+}
+
+// Keep a resting label clear of a leading icon; floated labels use the usual inset.
+.field:has(
+    av-icon-field[data-icon-position='auto'] > av-input-icon:first-child,
+    av-icon-field[data-icon-position='left'] > av-input-icon
+  ):has(input:placeholder-shown:not(:focus))
+  .label {
+  inset-inline-start: calc(
+    var(--av-floating-label-inset) + var(--av-floating-icon-size) + 4px
+  );
+  max-width: calc(
+    100% - 2 * (var(--av-floating-label-inset) + var(--av-floating-label-font-size) + 10px)
+  );
 }
