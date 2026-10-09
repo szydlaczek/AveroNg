@@ -1,5 +1,34 @@
 # AveroUi
 
+## InputGroup
+
+Import `AvInputGroup` and `AvInputGroupAddon` with the controls you use.
+
+```html
+<label for="price">Price</label>
+<av-input-group>
+  <av-input-group-addon id="currency">USD</av-input-group-addon>
+  <input avInput id="price" type="number" aria-describedby="currency" [formControl]="price" />
+  <button avButton type="button" (click)="save()">Save</button>
+</av-input-group>
+```
+
+Layout components with no inputs/outputs or form accessor. Supported segments:
+direct native `avInput` fields, `avButton` buttons/links, `AvIconField`,
+`AvFloatLabel` and `AvInputGroupAddon`. Addons accept text, SVGs, buttons and
+independently labeled checkbox/radio controls. Dropdown/InputNumber composite
+controls are not styled by this implementation. Use consistent `avSize` on
+inputs and buttons; addons follow the input height. Logical corners support RTL.
+
+Label each input and interactive addon. Connect meaningful units/prefixes with
+`aria-describedby`; set `aria-hidden` only on decorative content. Focus, form
+binding, validation and disabled state remain on each control. The group adds
+no focus stops or ARIA roles. Groups remain on one line, so keep addons concise.
+
+Tokens: `--av-input-group-radius`, `--av-input-group-border`,
+`--av-input-group-addon-background`, `--av-input-group-addon-color`,
+`--av-input-group-addon-padding`. See `/input-group` for working examples.
+
 ## IconField
 
 Import `AvIconField`, `AvInputIcon` and `AvInput`.

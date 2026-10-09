@@ -1,0 +1,299 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>InputGroup</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>InputGroup</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Put related controls together. Add context with a prefix, show a unit or place an action
+        right beside the field.
+      </p>
+      <div class="tags">
+        <span>Text & icon addons</span><span>Buttons & controls</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>Combine an input with a prefix or suffix. Each addon forms a separate segment.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="ig-user">Username</label
+          ><av-input-group
+            ><av-input-group-addon aria-hidden="true"
+              ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg></av-input-group-addon
+            ><input avInput id="ig-user" [(ngModel)]="username" placeholder="Username"
+          /></av-input-group>
+          <p class="value">Value: {{ username || 'None' }}</p>
+        </div>
+        <div class="field">
+          <label for="ig-site">Website</label
+          ><av-input-group
+            ><av-input-group-addon id="ig-protocol">https://</av-input-group-addon
+            ><input
+              avInput
+              id="ig-site"
+              placeholder="example"
+              aria-describedby="ig-protocol ig-domain"
+            /><av-input-group-addon id="ig-domain">.com</av-input-group-addon></av-input-group
+          >
+        </div>
+      </div>
+    </section>
+    <section id="multiple">
+      <h2>Multiple addons</h2>
+      <p>Use several segments for currency, units and other context.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="ig-amount">Amount</label
+          ><av-input-group
+            ><av-input-group-addon aria-hidden="true">¤</av-input-group-addon
+            ><av-input-group-addon id="ig-usd">USD</av-input-group-addon
+            ><input
+              avInput
+              id="ig-amount"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="0"
+              aria-describedby="ig-usd ig-decimals"
+            /><av-input-group-addon id="ig-decimals">.00</av-input-group-addon></av-input-group
+          >
+        </div>
+      </div>
+    </section>
+    <section id="buttons">
+      <h2>Buttons</h2>
+      <p>Place actions before or after the input, directly in the group or inside an addon.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="ig-search">Search projects</label
+          ><av-input-group
+            ><input
+              avInput
+              id="ig-search"
+              [(ngModel)]="query"
+              (keydown.enter)="search()"
+              placeholder="Keyword"
+            /><button avButton type="button" (click)="search()">Search</button></av-input-group
+          >
+          <p class="value" role="status">{{ result || 'Enter a keyword and press Search.' }}</p>
+        </div>
+        <div class="field">
+          <label for="ig-clear">Editable note</label
+          ><av-input-group
+            ><button
+              avButton
+              type="button"
+              variant="secondary"
+              (click)="noteText = ''; focusNote()"
+            >
+              Clear</button
+            ><input
+              #note
+              avInput
+              id="ig-clear"
+              [(ngModel)]="noteText"
+              placeholder="Write a note"
+            /><av-input-group-addon
+              ><button
+                avButton
+                type="button"
+                variant="ghost"
+                aria-label="Focus note"
+                (click)="focusNote()"
+              >
+                ✎
+              </button></av-input-group-addon
+            ></av-input-group
+          >
+        </div>
+      </div>
+    </section>
+    <section id="selection">
+      <h2>Checkbox and radio</h2>
+      <p>Interactive addons keep their own accessible name and keyboard behavior.</p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="ig-optional">Optional reference</label
+          ><av-input-group
+            ><av-input-group-addon
+              ><input
+                type="checkbox"
+                aria-label="Enable reference"
+                [(ngModel)]="enabled" /></av-input-group-addon
+            ><input avInput id="ig-optional" [disabled]="!enabled" placeholder="Reference number"
+          /></av-input-group>
+        </div>
+        <div class="field">
+          <label for="ig-email">Email destination</label
+          ><av-input-group
+            ><av-input-group-addon
+              ><input
+                type="radio"
+                name="ig-channel"
+                value="email"
+                aria-label="Use email"
+                [(ngModel)]="channel" /></av-input-group-addon
+            ><input
+              avInput
+              id="ig-email"
+              type="email"
+              placeholder="Email address" /></av-input-group
+          ><label for="ig-phone">Phone destination</label
+          ><av-input-group
+            ><av-input-group-addon
+              ><input
+                type="radio"
+                name="ig-channel"
+                value="phone"
+                aria-label="Use phone"
+                [(ngModel)]="channel" /></av-input-group-addon
+            ><input avInput id="ig-phone" type="tel" placeholder="Phone number"
+          /></av-input-group>
+          <p class="value">Selected channel: {{ channel }}</p>
+        </div>
+      </div>
+    </section>
+    <section id="compositions">
+      <h2>Float label and IconField</h2>
+      <p>Place a floating label or an icon field between the addons.</p>
+      <div class="example-card field-grid">
+        <av-input-group
+          ><av-input-group-addon id="ig-float-currency">USD</av-input-group-addon
+          ><av-float-label label="Budget"
+            ><input
+              avInput
+              id="ig-budget"
+              placeholder=" "
+              type="number"
+              aria-describedby="ig-float-currency" /></av-float-label
+          ><av-input-group-addon aria-hidden="true">.00</av-input-group-addon></av-input-group
+        >
+        <div class="field">
+          <label for="ig-icon">Project name</label
+          ><av-input-group
+            ><av-icon-field
+              ><av-input-icon
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m15 15 5 5" /></svg></av-input-icon
+              ><input avInput id="ig-icon" placeholder="Find a project" /></av-icon-field
+            ><av-input-group-addon id="ig-scope">All projects</av-input-group-addon></av-input-group
+          >
+        </div>
+      </div>
+    </section>
+    <section id="sizes">
+      <h2>Sizes and direction</h2>
+      <p>
+        Set avSize on each input and button. Addons follow the input height; corners follow text
+        direction.
+      </p>
+      <div class="example-card field-grid">
+        @for (size of sizes; track size) {
+          <div class="field">
+            <label [for]="'ig-' + size">Size: {{ size }}</label
+            ><av-input-group
+              ><av-input-group-addon aria-hidden="true">@</av-input-group-addon
+              ><input avInput [id]="'ig-' + size" [avSize]="size" placeholder="Username"
+            /></av-input-group>
+          </div>
+        }
+        <div class="field" dir="rtl">
+          <label for="ig-rtl">الموقع</label
+          ><av-input-group
+            ><av-input-group-addon>www</av-input-group-addon
+            ><input avInput id="ig-rtl" placeholder="الموقع" /><av-input-group-addon
+              >.com</av-input-group-addon
+            ></av-input-group
+          >
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms</h2>
+      <p>
+        Form state belongs to the input. Validation and reset work without a group-specific value
+        API.
+      </p>
+      <div class="example-card field-grid">
+        <div class="field">
+          <label for="ig-price">Price (required)</label
+          ><av-input-group
+            ><av-input-group-addon id="ig-price-unit">USD</av-input-group-addon
+            ><input
+              avInput
+              id="ig-price"
+              type="number"
+              min="0"
+              required
+              [formControl]="price"
+              [attr.aria-invalid]="price.touched && price.invalid"
+              [attr.aria-describedby]="
+                price.touched && price.invalid ? 'ig-price-unit ig-error' : 'ig-price-unit'
+              "
+          /></av-input-group>
+          @if (price.touched && price.invalid) {
+            <p class="error" id="ig-error">Enter a price of zero or more.</p>
+          }
+          <div class="controls">
+            <button avButton variant="secondary" (click)="price.markAsTouched()">Validate</button
+            ><button avButton variant="ghost" (click)="price.reset()">Reset</button
+            ><button
+              avButton
+              variant="ghost"
+              (click)="price.disabled ? price.enable() : price.disable()"
+            >
+              {{ price.disabled ? 'Enable' : 'Disable' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvInputGroup and AvInputGroupAddon alongside the controls you use. These are layout
+        components with content projection and no inputs or outputs. Direct native avInput fields,
+        avButton buttons, AvIconField and AvFloatLabel are styled as connected segments. Use direct
+        addon children for text, icons or independently labeled controls. Composite controls such as
+        Dropdown and InputNumber are not styled by this implementation.
+      </p>
+      <p>
+        Label every input and interactive addon. Associate meaningful prefixes and units with
+        aria-describedby; hide purely decorative icons using aria-hidden. The group adds no role,
+        focus stop or form accessor. Native tab order and Angular form bindings remain unchanged.
+        Disable each control explicitly when needed.
+      </p>
+      <p>
+        Groups stay on one line; keep addon content short on small screens. Customize
+        --av-input-group-radius, --av-input-group-border, --av-input-group-addon-background,
+        --av-input-group-addon-color and --av-input-group-addon-padding.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/inputgroup" target="_blank" rel="noopener noreferrer"
+          >PrimeNG InputGroup</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="multiple">Multiple addons</a
+    ><a [routerLink]="[]" fragment="buttons">Buttons</a
+    ><a [routerLink]="[]" fragment="selection">Checkbox and radio</a
+    ><a [routerLink]="[]" fragment="compositions">Float label and icons</a
+    ><a [routerLink]="[]" fragment="sizes">Sizes and direction</a
+    ><a [routerLink]="[]" fragment="forms">Reactive forms</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

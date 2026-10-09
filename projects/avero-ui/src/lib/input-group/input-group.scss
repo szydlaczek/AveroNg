@@ -1,0 +1,101 @@
+// Scope projected-content rules to this group; never restyle unrelated controls.
+av-input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  --_av-group-height: 40px;
+  --_av-group-font-size: 14px;
+  --_av-group-radius: var(--av-input-group-radius, var(--av-input-radius, 8px));
+}
+av-input-group:has(input.av-input[data-av-size='sm']) {
+  --_av-group-height: 32px;
+  --_av-group-font-size: 12px;
+}
+av-input-group:has(input.av-input[data-av-size='lg']) {
+  --_av-group-height: 48px;
+  --_av-group-font-size: 16px;
+}
+av-input-group > :is(input.av-input, av-icon-field, av-float-label) {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 1%;
+}
+av-input-group > av-input-group-addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: var(--_av-group-height);
+  min-height: var(--_av-group-height);
+  padding: var(--av-input-group-addon-padding, 0 12px);
+  border: 1px solid var(--av-input-group-border, var(--av-input-border, #64748b));
+  background: var(--av-input-group-addon-background, #f1f5f9);
+  color: var(--av-input-group-addon-color, #475569);
+  font: inherit;
+  font-size: var(--_av-group-font-size);
+  white-space: nowrap;
+}
+av-input-group > av-input-group-addon > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+av-input-group > av-input-group-addon > input:is([type='checkbox'], [type='radio']) {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--av-input-focus, #0f766e);
+}
+av-input-group > :is(button[avButton], a[avButton]) {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: var(--_av-group-height);
+  font-size: var(--_av-group-font-size);
+}
+av-input-group > av-input-group-addon:has(> button[avButton]) {
+  padding: 3px;
+}
+av-input-group > av-input-group-addon > button[avButton] {
+  height: auto;
+  min-height: calc(var(--_av-group-height) - 8px);
+}
+av-input-group > * {
+  position: relative;
+  --av-input-radius: 0px;
+  --av-button-radius: 0px;
+  border-radius: 0;
+}
+av-input-group > * + * {
+  margin-inline-start: -1px;
+}
+av-input-group > :is(av-icon-field, av-float-label) input.av-input {
+  border-radius: 0;
+}
+av-input-group > :first-child,
+av-input-group > :is(av-icon-field, av-float-label):first-child input.av-input {
+  border-start-start-radius: var(--_av-group-radius);
+  border-end-start-radius: var(--_av-group-radius);
+}
+av-input-group > :last-child,
+av-input-group > :is(av-icon-field, av-float-label):last-child input.av-input {
+  border-start-end-radius: var(--_av-group-radius);
+  border-end-end-radius: var(--_av-group-radius);
+}
+// Preserve the active control's border and focus ring over its neighbours.
+av-input-group > :focus-within {
+  z-index: 2;
+}
+av-input-group > input.av-input[aria-invalid='true'] {
+  z-index: 1;
+}
+@media (forced-colors: active) {
+  av-input-group > av-input-group-addon {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}

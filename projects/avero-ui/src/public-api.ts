@@ -79,3 +79,4 @@ export * from './lib/auto-complete/auto-complete';
 export * from './lib/cascade-select/cascade-select';
 export * from './lib/color-picker/color-picker';
 export * from './lib/icon-field/icon-field';
+export * from './lib/input-group/input-group';
