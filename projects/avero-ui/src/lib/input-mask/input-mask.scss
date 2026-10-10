@@ -1,0 +1,46 @@
+:host {
+  display: inline-block;
+  width: 16rem;
+  max-width: 100%;
+  font-family: inherit;
+}
+:host.fluid {
+  width: 100%;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--av-input-color, #0f172a);
+}
+.field {
+  position: relative;
+}
+.filled {
+  --av-input-background: var(--av-input-mask-filled-background, #f1f5f9);
+}
+input.clearable {
+  padding-inline-end: 36px;
+}
+button {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: var(--av-input-placeholder, #64748b);
+  font: 20px/1 system-ui;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--av-input-focus, #0f766e);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

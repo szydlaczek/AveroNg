@@ -1,5 +1,36 @@
 # AveroUi
 
+## InputMask
+
+Import `AvInputMask` with `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-input-mask inputId="phone" label="Phone" mask="(999) 999-9999"
+  [(ngModel)]="phone" showClear inputmode="tel" />
+```
+
+`9` accepts digits, `a` ASCII letters, `*` either; other characters are literals.
+Escape tokens with a backslash. All positions after `?` are optional.
+`slotChar` defaults to `_` or accepts a positional guide like `dd/mm/yyyy`.
+`unmask` emits only entered characters; otherwise values contain formatting.
+Empty values emit null. `autoClear` (true by default) clears incomplete input on
+blur. Incomplete nonempty values have an Angular `mask` validation error; use
+`Validators.required` for mandatory fields. Date masks only check structure.
+
+Typing overwrites slots; Backspace/Delete leave other positions in place.
+Selection replacement, raw/formatted paste and composition input are supported.
+`onInput` and `onComplete` emit `AvInputMaskEvent` with `value`, `unmaskedValue`
+and `originalEvent`. Completion means the required portion became complete.
+`onClear` emits its original event. Programmatic writes emit no user events.
+
+Required inputs: `inputId`, `label`, `mask`. Also supports `placeholder`,
+`disabled`, `readonly`, `required`, `invalid`, `describedBy`, `autocomplete`,
+`inputmode`, `name`, `showClear`, `clearLabel`, `avSize` (`sm`, `md`, `lg`),
+`fluid`, `variant` (`outlined`, `filled`). Changing a mask reformats the display
+without rewriting the form value; reset the model when changing its meaning.
+Input theme tokens apply, plus `--av-input-mask-filled-background`.
+See `/input-mask` for working examples.
+
 ## InputGroup
 
 Import `AvInputGroup` and `AvInputGroupAddon` with the controls you use.

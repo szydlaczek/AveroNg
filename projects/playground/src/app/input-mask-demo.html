@@ -1,0 +1,212 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>InputMask</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>InputMask</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        Guide structured input with a visible pattern. Format phone numbers, dates and reference
+        codes as people type.
+      </p>
+      <div class="tags">
+        <span>Editable masks</span><span>Optional characters</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic masks</h2>
+      <p>Enter digits for dates and phones, or combine letters and numbers for a code.</p>
+      <div class="example-card field-grid">
+        <div>
+          <av-input-mask
+            inputId="im-date"
+            label="Date (DD/MM/YYYY)"
+            mask="99/99/9999"
+            slotChar="dd/mm/yyyy"
+            placeholder="DD/MM/YYYY"
+            [(ngModel)]="date"
+            showClear
+            inputmode="numeric"
+          />
+          <p class="value">Value: {{ date || 'None' }}</p>
+        </div>
+        <div>
+          <av-input-mask
+            inputId="im-phone"
+            label="Phone"
+            mask="(999) 999-9999"
+            placeholder="(999) 999-9999"
+            [(ngModel)]="phone"
+            showClear
+            inputmode="tel"
+          />
+          <p class="value">Value: {{ phone || 'None' }}</p>
+        </div>
+        <div>
+          <av-input-mask
+            inputId="im-serial"
+            label="Serial number"
+            mask="a*-999-a999"
+            placeholder="a*-999-a999"
+            [(ngModel)]="serial"
+          />
+          <p class="value">Value: {{ serial || 'None' }}</p>
+        </div>
+      </div>
+    </section>
+    <section id="optional">
+      <h2>Optional suffix</h2>
+      <p>
+        The extension is optional. Incomplete required characters are cleared on blur by default.
+      </p>
+      <div class="example-card field-grid">
+        <div>
+          <av-input-mask
+            inputId="im-extension"
+            label="Phone with extension"
+            mask="(999) 999-9999? x9999"
+            [(ngModel)]="optional"
+            showClear
+            inputmode="tel"
+          />
+          <p class="value">Value: {{ optional || 'None' }}</p>
+        </div>
+      </div>
+    </section>
+    <section id="raw">
+      <h2>Raw values and completion</h2>
+      <p>Keep separators in the field while storing only the entered characters.</p>
+      <div class="example-card field-grid">
+        <div>
+          <av-input-mask
+            inputId="im-raw"
+            label="Phone (raw value)"
+            mask="999-999-999"
+            unmask
+            [(ngModel)]="raw"
+            showClear
+            (onComplete)="completed = $event.unmaskedValue"
+          />
+          <p class="value">Raw: {{ raw || 'None' }}</p>
+          <p class="value" role="status">Last completed: {{ completed || 'None' }}</p>
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms</h2>
+      <p>
+        This example keeps incomplete text on blur. The mask validator reports missing required
+        positions.
+      </p>
+      <div class="example-card field-grid">
+        <div>
+          <av-input-mask
+            inputId="im-required"
+            label="Reference (required)"
+            mask="99-999999"
+            [autoClear]="false"
+            [formControl]="code"
+            required
+            showClear
+            [invalid]="code.touched && code.invalid"
+            [describedBy]="code.touched && code.invalid ? 'im-error' : null"
+          />
+          @if (code.touched && code.invalid) {
+            <p class="error" id="im-error">Enter all eight digits.</p>
+          }
+          <div class="controls">
+            <button avButton variant="secondary" (click)="code.markAsTouched()">Validate</button
+            ><button avButton variant="ghost" (click)="code.reset()">Reset</button
+            ><button
+              avButton
+              variant="ghost"
+              (click)="code.disabled ? code.enable() : code.disable()"
+            >
+              {{ code.disabled ? 'Enable' : 'Disable' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="states">
+      <h2>Sizes and states</h2>
+      <div class="example-card field-grid">
+        @for (size of sizes; track size) {
+          <av-input-mask
+            [inputId]="'im-' + size"
+            [label]="'Size: ' + size"
+            [avSize]="size"
+            mask="99-999999"
+            placeholder="Reference"
+          />
+        }
+        <av-input-mask
+          inputId="im-disabled"
+          label="Disabled"
+          mask="99-999999"
+          [ngModel]="'12345678'"
+          disabled
+        /><av-input-mask
+          inputId="im-readonly"
+          label="Read-only"
+          mask="99-999999"
+          [ngModel]="'12345678'"
+          readonly
+        /><av-input-mask
+          inputId="im-filled"
+          label="Filled and fluid"
+          mask="99-999999"
+          variant="filled"
+          fluid
+        />
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvInputMask with FormsModule or ReactiveFormsModule. Provide a unique inputId, label
+        and mask. Tokens: 9 for a digit, a for an ASCII letter, * for either. Other characters are
+        literals; escape a token with a backslash to display it literally. Everything after ? is
+        optional. A mask checks structure, not calendar validity or whether a phone number exists.
+      </p>
+      <p>
+        autoClear defaults to true and clears an incomplete value on blur. unmask emits only entered
+        characters. Empty values emit null. slotChar defaults to underscore and can be a positional
+        guide such as dd/mm/yyyy. The mask validator returns a mask error for incomplete nonempty
+        values; add Validators.required for a mandatory field.
+      </p>
+      <p>
+        Typing overwrites editable positions. Backspace/Delete clear positions without moving the
+        remaining characters; selection replacement and formatted or raw paste are supported.
+        Composition input is normalized after composition ends. onInput and onComplete emit value,
+        unmaskedValue and originalEvent; onComplete fires when the required portion becomes
+        complete. onClear emits the clear event. Programmatic writes emit no user events.
+      </p>
+      <p>
+        Other inputs: placeholder, disabled, readonly, required, invalid, describedBy, autocomplete,
+        inputmode, name, showClear, clearLabel, avSize, fluid and variant. Changing the mask
+        reformats the display without rewriting the model; reset the form value when changing its
+        meaning.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/inputmask" target="_blank" rel="noopener noreferrer"
+          >PrimeNG InputMask</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic masks</a
+    ><a [routerLink]="[]" fragment="optional">Optional suffix</a
+    ><a [routerLink]="[]" fragment="raw">Raw values</a
+    ><a [routerLink]="[]" fragment="forms">Reactive forms</a
+    ><a [routerLink]="[]" fragment="states">Sizes and states</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

@@ -1,0 +1,27 @@
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 28px;
+  padding: 32px;
+}
+.value {
+  margin: 12px 0 0;
+  color: #60756b;
+  font-size: 12px;
+}
+.error {
+  color: #b52d38;
+  font-size: 12px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (max-width: 600px) {
+  .field-grid {
+    padding: 20px;
+  }
+}

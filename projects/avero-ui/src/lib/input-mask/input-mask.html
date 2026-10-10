@@ -1,0 +1,39 @@
+<label [for]="inputId()">{{ label() }}</label>
+<div class="field" [class.filled]="variant() === 'filled'">
+  <input
+    #field
+    avInput
+    type="text"
+    [id]="inputId()"
+    [attr.name]="name()"
+    [value]="display()"
+    [placeholder]="placeholder()"
+    [avSize]="avSize()"
+    [disabled]="isDisabled()"
+    [readOnly]="readonly()"
+    [required]="required()"
+    [attr.aria-invalid]="invalid()"
+    [attr.aria-describedby]="describedBy()"
+    [autocomplete]="autocomplete()"
+    [attr.inputmode]="inputmode()"
+    [class.clearable]="showClear() && hasValue()"
+    (focus)="focus()"
+    (blur)="blur($event)"
+    (beforeinput)="beforeInput($event)"
+    (input)="inputChanged($event)"
+    (paste)="paste($event)"
+    (compositionstart)="compositionStart()"
+    (compositionend)="compositionEnd($event)"
+  />
+  @if (showClear() && hasValue()) {
+    <button
+      type="button"
+      [disabled]="locked()"
+      [attr.aria-label]="clearLabel()"
+      (pointerdown)="$event.preventDefault()"
+      (click)="clear($event)"
+    >
+      ×
+    </button>
+  }
+</div>

@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'input-mask': { name: 'InputMask', description: 'Angular masked inputs for phone numbers, dates and codes, with optional characters, raw values, keyboard editing and reactive forms.' },
   'input-group': { name: 'InputGroup', description: 'Angular input groups with text and icon addons, buttons, checkbox and radio controls, floating labels and reactive forms.' },
   'icon-field': { name: 'IconField', description: 'Angular input fields with leading and trailing icons, custom SVGs, floating labels, multiple sizes and native form integration.' },
   'color-picker': { name: 'ColorPicker', description: 'Angular color picker with popup and inline palettes, HEX, RGB and HSB formats, keyboard controls and reactive forms.' },

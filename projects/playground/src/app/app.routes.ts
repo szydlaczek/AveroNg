@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'input-mask', loadComponent: () => import('./input-mask-demo').then((module) => module.InputMaskDemo) },
   { path: 'input-group', loadComponent: () => import('./input-group-demo').then((module) => module.InputGroupDemo) },
   { path: 'icon-field', loadComponent: () => import('./icon-field-demo').then((module) => module.IconFieldDemo) },
   { path: 'color-picker', loadComponent: () => import('./color-picker-demo').then((module) => module.ColorPickerDemo) },
