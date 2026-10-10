@@ -1,0 +1,171 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>InputOtp</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>InputOtp</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>
+        One code, one character at a time. Enter or paste a complete code with automatic focus
+        movement between fields.
+      </p>
+      <div class="tags">
+        <span>Paste & autofill</span><span>Numeric & masked</span><span>Angular forms</span>
+      </div>
+    </header>
+    <section id="basic">
+      <h2>Basic</h2>
+      <p>
+        Four characters by default. Letters, digits and symbols are accepted; whitespace is ignored.
+      </p>
+      <div class="example-card field-preview">
+        <av-input-otp inputId="otp-basic" label="Access code" [(ngModel)]="basic" />
+        <p class="value">Value: {{ basic || 'None' }}</p>
+      </div>
+    </section>
+    <section id="numeric">
+      <h2>Integer only</h2>
+      <p>
+        Accept digits only and show a numeric keyboard on supported mobile devices. Try pasting a
+        six-digit code.
+      </p>
+      <div class="example-card field-preview">
+        <av-input-otp
+          inputId="otp-numeric"
+          label="Six-digit code"
+          [(ngModel)]="numeric"
+          [length]="6"
+          integerOnly
+          (onChange)="completed = false"
+          (onComplete)="completed = true"
+        />
+        <p class="value">Value: {{ numeric || 'None' }}</p>
+        <p class="value" role="status">
+          {{ completed ? 'All six digits entered.' : 'Waiting for a complete code.' }}
+        </p>
+      </div>
+    </section>
+    <section id="mask">
+      <h2>Masked</h2>
+      <p>Hide the entered characters using native password fields.</p>
+      <div class="example-card field-preview">
+        <av-input-otp
+          inputId="otp-mask"
+          label="Private code"
+          [(ngModel)]="masked"
+          mask
+          integerOnly
+        />
+        <p class="value">{{ masked?.length || 0 }} characters entered</p>
+      </div>
+    </section>
+    <section id="sizes">
+      <h2>Sizes and states</h2>
+      <div class="example-card field-preview">
+        @for (size of sizes; track size) {
+          <av-input-otp [inputId]="'otp-' + size" [label]="'Size: ' + size" [avSize]="size" />
+        }
+        <av-input-otp
+          inputId="otp-disabled"
+          label="Disabled"
+          [ngModel]="'1234'"
+          disabled
+        /><av-input-otp
+          inputId="otp-readonly"
+          label="Read-only"
+          [ngModel]="'5678'"
+          readonly
+        /><av-input-otp inputId="otp-filled" label="Filled" variant="filled" />
+      </div>
+    </section>
+    <section id="forms">
+      <h2>Reactive forms and separators</h2>
+      <p>
+        Group six digits into two sets. The control validates code length; account verification
+        belongs to your application.
+      </p>
+      <div class="example-card field-preview verify-preview">
+        <h3>Enter your verification code</h3>
+        <p class="value">Use any six digits to try this local demo.</p>
+        <av-input-otp
+          inputId="otp-form"
+          label="Verification code"
+          [formControl]="code"
+          [length]="6"
+          integerOnly
+          required
+          [separatorAfter]="3"
+          [invalid]="code.touched && code.invalid"
+          [describedBy]="code.touched && code.invalid ? 'otp-error' : null"
+          (onChange)="message = ''"
+          ><ng-template #separator>·</ng-template></av-input-otp
+        >
+        @if (code.touched && code.invalid) {
+          <p class="error" id="otp-error">Enter all six digits.</p>
+        }
+        <div class="controls">
+          <button avButton (click)="submit()">Check code</button
+          ><button avButton variant="ghost" (click)="code.reset(); message = ''">Reset</button
+          ><button
+            avButton
+            variant="ghost"
+            (click)="code.disabled ? code.enable() : code.disable()"
+          >
+            {{ code.disabled ? 'Enable' : 'Disable' }}
+          </button>
+        </div>
+        <p class="value" role="status">{{ message }}</p>
+      </div>
+    </section>
+    <section id="usage">
+      <h2>Usage and API</h2>
+      <pre><code>{{ example }}</code></pre>
+      <p>
+        Import AvInputOtp with FormsModule or ReactiveFormsModule. Required inputs: inputId and
+        label. length defaults to 4 (clamped to 1–32). The form value is a string, preserving
+        leading zeros; empty values emit null. A nonempty incomplete or malformed code receives an
+        otp validation error. Add Validators.required when the code is mandatory.
+      </p>
+      <p>
+        integerOnly filters to ASCII digits. mask uses password inputs. Other inputs include
+        disabled, readonly, required, invalid, describedBy, avSize (sm, md, lg), variant (outlined,
+        filled) and characterLabel for localized per-field labels. separatorAfter inserts a visual
+        separator after that character; #separator customizes its content. Style the standard fields
+        with input tokens, --av-input-otp-width, --av-input-otp-gap, --av-input-otp-separator-color
+        and --av-input-otp-filled-background.
+      </p>
+      <p>
+        Typing replaces the focused character and advances. Left/Right, Home/End navigate; Backspace
+        clears and moves back; Delete clears in place. Tab keeps native focus order. Paste and
+        autofill distribute text; a full code replaces all fields even when pasted into a later
+        field. Partial paste starts at the focused position. Empty positions remain visible while
+        editing. The code row stays left-to-right, including in RTL pages.
+      </p>
+      <p>
+        onChange and onComplete emit value and originalEvent. Completion fires after user edits
+        leave every position filled; it does not submit a form. Form writes and resets emit no user
+        events. Changing length or integerOnly reformats the displayed code without rewriting the
+        model. Reset the value when changing its meaning. The first field uses
+        autocomplete="one-time-code"; actual autofill depends on the browser.
+      </p>
+      <p>
+        Reference:
+        <a href="https://v20.primeng.org/inputotp" target="_blank" rel="noopener noreferrer"
+          >PrimeNG InputOtp</a
+        >.
+      </p>
+    </section>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    <a [routerLink]="[]" fragment="basic">Basic</a
+    ><a [routerLink]="[]" fragment="numeric">Integer only</a
+    ><a [routerLink]="[]" fragment="mask">Masked</a
+    ><a [routerLink]="[]" fragment="sizes">Sizes and states</a
+    ><a [routerLink]="[]" fragment="forms">Forms and separators</a
+    ><a [routerLink]="[]" fragment="usage">Usage and API</a>
+  </nav>
+</div>

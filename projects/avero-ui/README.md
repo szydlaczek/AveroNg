@@ -1,5 +1,39 @@
 # AveroUi
 
+## InputOtp
+
+Import `AvInputOtp` with `FormsModule` or `ReactiveFormsModule`.
+
+```html
+<av-input-otp inputId="code" label="Verification code" [length]="6"
+  integerOnly [(ngModel)]="code" [separatorAfter]="3" />
+```
+
+`inputId` and `label` are required. `length` defaults to 4 and is clamped to 1–32.
+The value is a string (preserves leading zeros), or null when empty. Nonempty
+incomplete/malformed codes return an `otp` validation error; add
+`Validators.required` for mandatory codes. `integerOnly` accepts ASCII digits;
+otherwise non-whitespace printable characters are accepted. `mask` hides values.
+
+Supports `disabled`, `readonly`, `required`, `invalid`, `describedBy`, `avSize`
+(`sm`, `md`, `lg`), `variant` (`outlined`, `filled`) and `characterLabel` for
+localized field labels. `separatorAfter` inserts a visual separator after that
+position; `ng-template #separator` replaces its content. Standard input CSS tokens
+apply, plus `--av-input-otp-width`, `--av-input-otp-gap`,
+`--av-input-otp-separator-color`, `--av-input-otp-filled-background`.
+
+Typing overwrites and advances; arrows and Home/End navigate. Backspace clears
+and moves back; Delete clears in place. Native Tab order remains available.
+Full-code paste/autofill replaces all cells; partial paste starts at the focused
+cell. Composition text is handled on completion. The code row is always LTR.
+The first input uses `autocomplete="one-time-code"`; browser support varies.
+
+`onChange` and `onComplete` emit `AvInputOtpChangeEvent` with `value` and
+`originalEvent`. Completion fires when a user edit leaves all cells filled,
+without submitting. Form writes/reset are silent. Changing `length` or
+`integerOnly` reformats the display without rewriting the model. Reset the value
+when changing its meaning. See `/input-otp` for working examples.
+
 ## InputMask
 
 Import `AvInputMask` with `FormsModule` or `ReactiveFormsModule`.

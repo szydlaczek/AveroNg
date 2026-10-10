@@ -81,3 +81,4 @@ export * from './lib/color-picker/color-picker';
 export * from './lib/icon-field/icon-field';
 export * from './lib/input-group/input-group';
 export * from './lib/input-mask/input-mask';
+export * from './lib/input-otp/input-otp';

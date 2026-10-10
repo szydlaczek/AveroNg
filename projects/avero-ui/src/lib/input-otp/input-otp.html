@@ -1,0 +1,47 @@
+<div class="label" [id]="inputId() + '-label'">{{ label() }}</div>
+<div
+  class="fields"
+  role="group"
+  dir="ltr"
+  [attr.aria-labelledby]="inputId() + '-label'"
+  [attr.aria-describedby]="describedBy()"
+  [class.filled]="variant() === 'filled'"
+  [attr.data-size]="avSize()"
+>
+  @for (index of indices(); track index) {
+    <input
+      #field
+      avInput
+      [id]="inputId() + '-' + index"
+      [type]="mask() ? 'password' : 'text'"
+      [value]="cells()[index] || ''"
+      [avSize]="avSize()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="invalid()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-label]="label() + ' — ' + characterLabel() + ' ' + (index + 1) + ' / ' + count()"
+      [attr.inputmode]="integerOnly() ? 'numeric' : 'text'"
+      [autocomplete]="index === 0 ? 'one-time-code' : 'off'"
+      autocapitalize="off"
+      spellcheck="false"
+      (focus)="select($event)"
+      (keydown)="key($event, index)"
+      (beforeinput)="beforeInput($event, index)"
+      (input)="inputChanged($event, index)"
+      (paste)="paste($event, index)"
+      (compositionstart)="compositionStart(index)"
+      (compositionend)="compositionEnd($event, index)"
+    />
+    @if (separatorAfter() === index + 1 && index + 1 < count()) {
+      <span class="separator" aria-hidden="true">
+        @if (separatorTemplate(); as template) {
+          <ng-container [ngTemplateOutlet]="template" />
+        } @else {
+          –
+        }
+      </span>
+    }
+  }
+</div>

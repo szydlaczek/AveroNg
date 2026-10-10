@@ -1,0 +1,39 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  font-family: inherit;
+}
+.label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--av-input-color, #0f172a);
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--av-input-otp-gap, 8px);
+}
+.fields input {
+  flex: 0 0 var(--av-input-otp-width, 40px);
+  width: var(--av-input-otp-width, 40px);
+  padding: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.fields[data-size='sm'] input {
+  flex-basis: var(--av-input-otp-width, 32px);
+  width: var(--av-input-otp-width, 32px);
+}
+.fields[data-size='lg'] input {
+  flex-basis: var(--av-input-otp-width, 48px);
+  width: var(--av-input-otp-width, 48px);
+}
+.filled {
+  --av-input-background: var(--av-input-otp-filled-background, #f1f5f9);
+}
+.separator {
+  color: var(--av-input-otp-separator-color, #64748b);
+}

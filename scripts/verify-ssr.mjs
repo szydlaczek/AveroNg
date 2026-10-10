@@ -27,7 +27,8 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 66);
+  assert.equal(paths.length, 67);
+  assert.ok(paths.includes('/input-otp'));
   assert.ok(paths.includes('/input-mask'));
   assert.ok(paths.includes('/input-group'));
   assert.ok(paths.includes('/icon-field'));
