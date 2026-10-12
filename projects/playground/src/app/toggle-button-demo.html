@@ -1,0 +1,61 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">Components <span>/</span> Form <span>/</span> <strong>ToggleButton</strong></div>
+    <header class="page-heading">
+      <div class="title-row"><h1>ToggleButton</h1><span class="badge">New</span></div>
+      <p>Select a boolean value with a button. Customize its labels, icons and size to fit your interface.</p>
+      <div class="tags"><span>Angular forms</span><span>Keyboard accessible</span><span>Boolean value</span></div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Click the button or focus it and press Space or Enter to change its value.</p>
+      <div class="example-card">
+        <div class="preview"><av-toggle-button [(ngModel)]="enabled" onLabel="On" offLabel="Off" ariaLabel="Notifications" /></div>
+        <p class="event-status" role="status">Notifications {{ enabled() ? 'enabled' : 'disabled' }}.</p>
+        <div class="code-heading"><span>HTML</span><span>Two-way binding</span></div><pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="customized" aria-labelledby="customized-title">
+      <h2 id="customized-title">Customized</h2><p>Use custom labels and icon classes. Icons inherit your application's icon styles.</p>
+      <div class="example-card preview"><av-toggle-button [(ngModel)]="locked" onLabel="Locked" offLabel="Unlocked" onIcon="toggle-check" offIcon="toggle-cross" ariaLabel="Lock editing" /></div>
+    </section>
+    <section id="sizes" aria-labelledby="sizes-title">
+      <h2 id="sizes-title">Sizes</h2><p>Small, medium and large buttons use the library's avSize input.</p>
+      <div class="example-card preview">@for (size of sizes; track size) { <av-toggle-button [avSize]="size" onLabel="On" offLabel="Off" [ariaLabel]="'Toggle size ' + size" [ngModel]="false" /> }</div>
+    </section>
+    <section id="fluid" aria-labelledby="fluid-title">
+      <h2 id="fluid-title">Fluid</h2><p>Expand the button to the full width of its container.</p>
+      <div class="example-card preview"><av-toggle-button fluid [(ngModel)]="fullWidth" onLabel="Subscribed" offLabel="Subscribe" ariaLabel="Newsletter subscription" /></div>
+    </section>
+    <section id="states" aria-labelledby="states-title">
+      <h2 id="states-title">States</h2><p>Disabled controls cannot be changed. Invalid controls highlight a validation error.</p>
+      <div class="example-card preview">
+        <av-toggle-button disabled onLabel="On" offLabel="Off" ariaLabel="Disabled off" />
+        <av-toggle-button disabled [ngModel]="true" onLabel="On" offLabel="Off" ariaLabel="Disabled on" />
+        <av-toggle-button [ngModel]="false" invalid ariaLabel="Invalid example" />
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Forms</h2><p>Reactive forms support validation, reset and disabled state. Accept all terms to submit.</p>
+      <form class="example-card" (ngSubmit)="submitted.set(true); consent.markAsTouched()">
+        <div class="preview"><av-toggle-button [formControl]="consent" onLabel="Accept All" offLabel="Reject All" ariaLabel="Accept all terms" [invalid]="consent.invalid && consent.touched" [describedBy]="consent.invalid && consent.touched ? 'consent-error' : null" /></div>
+        @if (consent.invalid && consent.touched) { <p class="event-status error" id="consent-error" role="alert">Consent is required.</p> }
+        @if (submitted() && consent.valid && consent.enabled) { <p class="event-status" role="status">Consent accepted.</p> }
+        <div class="actions">
+          <button avButton type="submit" [disabled]="consent.disabled">Submit</button>
+          <button avButton type="button" variant="secondary" (click)="consent.reset(); submitted.set(false)">Reset</button>
+          <button avButton type="button" variant="ghost" (click)="consent.disabled ? consent.enable() : consent.disable()">{{ consent.disabled ? 'Enable' : 'Disable' }}</button>
+        </div>
+      </form>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2><p>Import AvToggleButton with FormsModule or ReactiveFormsModule.</p>
+      <div class="example-card"><div class="code-heading"><span>ANGULAR</span><span>Forms integration</span></div><pre><code>{{ usage }}</code></pre></div>
+      <div class="tip"><strong>Accessibility.</strong> Provide a stable ariaLabel or ariaLabelledBy when visible labels change. The native button exposes its state through aria-pressed.</div>
+      <div class="tip"><strong>Events.</strong> onChange emits &#123; checked, originalEvent &#125; only for user changes. Use iconPos="right" to place the icon after the label.</div>
+      <div class="tip"><strong>Theme.</strong> Customize --av-toggle-button-accent, --av-toggle-button-background and --av-toggle-button-focus.</div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page"><p>ON THIS PAGE</p>@for (section of sections; track section) { <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a> }</nav>
+</div>

@@ -1,0 +1,9 @@
+<button type="button" [id]="inputId()" [attr.name]="name()"
+  [disabled]="isDisabled()" [attr.aria-pressed]="checked()"
+  [attr.aria-label]="ariaLabel()" [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-describedby]="describedBy()" [attr.aria-invalid]="invalid() ? 'true' : null"
+  [attr.data-size]="avSize()" [class.icon-right]="iconPos() === 'right'"
+  (click)="toggle($event)" (blur)="onTouched()">
+  @if (icon()) { <span class="icon" [class]="'icon ' + icon()" aria-hidden="true"></span> }
+  <span>{{ checked() ? onLabel() : offLabel() }}</span>
+</button>

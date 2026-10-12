@@ -18,6 +18,7 @@ export * from './lib/password/password';
 export * from './lib/checkbox/checkbox';
 export * from './lib/dropdown/dropdown';
 export * from './lib/switch/switch';
+export * from './lib/toggle-button/toggle-button';
 export * from './lib/calendar/calendar';
 export * from './lib/textarea/textarea';
 export * from './lib/input-number/input-number';

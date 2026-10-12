@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  'toggle-button': { name: 'ToggleButton', description: 'Angular boolean toggle buttons with custom labels and icons, sizes, full-width layout, validation and reactive forms.' },
   'input-otp': { name: 'InputOtp', description: 'Angular one-time code inputs with numeric and masked modes, paste and autofill support, keyboard navigation and reactive forms.' },
   'input-mask': { name: 'InputMask', description: 'Angular masked inputs for phone numbers, dates and codes, with optional characters, raw values, keyboard editing and reactive forms.' },
   'input-group': { name: 'InputGroup', description: 'Angular input groups with text and icon addons, buttons, checkbox and radio controls, floating labels and reactive forms.' },
