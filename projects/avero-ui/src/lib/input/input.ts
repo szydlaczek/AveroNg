@@ -1,9 +1,11 @@
+import { AvFluidControl } from '../fluid/fluid';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type AvInputSize = 'sm' | 'md' | 'lg';
 
 /** Styles a native input without replacing its value, events or disabled state. */
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'input[avInput]',
   standalone: true,
   template: '',

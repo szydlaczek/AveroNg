@@ -1,3 +1,5 @@
+import { inject as injectFluid } from '@angular/core';
+import { AvFluidControl } from '../fluid/fluid';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -29,6 +31,7 @@ export interface AvInputMaskEvent {
   unmaskedValue: string;
 }
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-input-mask',
   imports: [AvInput],
   templateUrl: './input-mask.html',
@@ -54,7 +57,7 @@ export class AvInputMask implements ControlValueAccessor, Validator {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
-  readonly fluid = input(false, { transform: booleanAttribute });
+  readonly fluid = injectFluid(AvFluidControl).expanded;
   readonly avSize = input<'sm' | 'md' | 'lg'>('md');
   readonly variant = input<'outlined' | 'filled'>('outlined');
   readonly describedBy = input<string | null>(null);

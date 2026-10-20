@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'fluid', loadComponent: () => import('./fluid-demo').then((module) => module.FluidDemo) },
   { path: 'focustrap', loadComponent: () => import('./focus-trap-demo').then((module) => module.FocusTrapDemo) },
   { path: 'classnames', loadComponent: () => import('./class-names-demo').then((module) => module.ClassNamesDemo) },
   { path: 'bind', loadComponent: () => import('./bind-demo').then((module) => module.BindDemo) },

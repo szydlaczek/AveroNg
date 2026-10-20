@@ -1,3 +1,5 @@
+import { inject as injectFluid } from '@angular/core';
+import { AvFluidControl } from '../fluid/fluid';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   afterRenderEffect,
@@ -37,6 +39,7 @@ interface CascadeNode {
 }
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-cascade-select',
   imports: [NgTemplateOutlet],
   templateUrl: './cascade-select.html',
@@ -67,7 +70,7 @@ export class AvCascadeSelect implements ControlValueAccessor {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
-  readonly fluid = input(false, { transform: booleanAttribute });
+  readonly fluid = injectFluid(AvFluidControl).expanded;
   readonly avSize = input<'sm' | 'md' | 'lg'>('md');
   readonly variant = input<'outlined' | 'filled'>('outlined');
   readonly describedBy = input<string | null>(null);

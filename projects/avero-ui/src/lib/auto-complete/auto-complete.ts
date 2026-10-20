@@ -1,3 +1,5 @@
+import { inject as injectFluid } from '@angular/core';
+import { AvFluidControl } from '../fluid/fluid';
 import { NgTemplateOutlet } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, DestroyRef, effect, ElementRef, forwardRef, inject, input, output, signal, TemplateRef, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -7,6 +9,7 @@ export interface AvAutoCompleteSelectEvent { originalEvent: Event; value: unknow
 let nextId = 0;
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-auto-complete',
   standalone: true,
   imports: [NgTemplateOutlet],
@@ -32,7 +35,7 @@ export class AvAutoComplete implements ControlValueAccessor {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
-  readonly fluid = input(false, { transform: booleanAttribute });
+  readonly fluid = injectFluid(AvFluidControl).expanded;
   readonly loading = input(false, { transform: booleanAttribute });
   readonly showClear = input(false, { transform: booleanAttribute });
   readonly minLength = input(1);

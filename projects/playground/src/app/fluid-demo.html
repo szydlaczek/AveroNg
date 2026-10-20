@@ -1,0 +1,90 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>Fluid</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Fluid</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Let supported controls fill the width of their container.</p>
+      <div class="tags">
+        <span>Layout</span><span>Responsive forms</span><span>Individual overrides</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Individual controls</h2>
+      <div class="example-card samples">
+        <label>Natural width<input avInput [fluid]="false" placeholder="Natural width" /></label>
+        <label>Fluid input<input avInput fluid placeholder="Full width" /></label>
+        <button avButton fluid>Full-width button</button>
+      </div>
+    </section>
+    <section id="container" aria-labelledby="container-title">
+      <h2 id="container-title">Fluid container</h2>
+      <p>
+        Controls fill their grid cell. A local fluid setting overrides the surrounding container.
+      </p>
+      <div class="actions">
+        <button avButton variant="secondary" (click)="enabled.set(!enabled())">
+          {{ enabled() ? 'Disable container' : 'Enable container' }}
+        </button>
+      </div>
+      <div class="example-card samples">
+        <av-fluid [fluid]="enabled()"
+          ><div class="grid">
+            <label>First name<input avInput placeholder="First name" /></label>
+            <label>Last name<input avInput placeholder="Last name" /></label>
+            <av-input-number class="wide" inputId="fluid-quantity" label="Quantity" [ngModel]="5" />
+            <label class="wide"
+              >Notes<textarea avTextarea rows="3" placeholder="Additional details"></textarea>
+            </label>
+            <av-toggle-button
+              class="wide"
+              [ngModel]="true"
+              onLabel="Notifications on"
+              offLabel="Notifications off"
+            />
+            <label
+              >Local opt-out<input avInput [fluid]="false" placeholder="Natural width"
+            /></label>
+            <button avButton [fluid]="false">Compact action</button>
+          </div></av-fluid
+        >
+      </div>
+      <p role="status">
+        Container {{ enabled() ? 'enabled' : 'disabled' }}. Disabling inheritance restores each
+        control's existing default width.
+      </p>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        AvFluid is a non-interactive container. Its fluid input defaults to true. Supported controls
+        inherit the nearest container unless their own fluid input is set. Nested containers may
+        enable or disable inheritance.
+      </p>
+      <p>
+        Supported controls: Input, Textarea, Button, InputNumber, Password, Dropdown, AutoComplete,
+        CascadeSelect, InputMask and ToggleButton. Internal controls keep their component's own
+        layout.
+      </p>
+      <div class="tip">
+        <strong>Existing layouts.</strong> Outside a Fluid container, controls keep their previous
+        widths. Explicit [fluid]="false" uses automatic width. Fluid does not provide grid columns
+        or spacing; arrange fields with your own CSS.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

@@ -1,3 +1,4 @@
+import { AvFluidControl } from '../fluid/fluid';
 import {
   afterEveryRender,
   booleanAttribute,
@@ -14,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 /** Enhances a native textarea and preserves its native Angular forms accessor. */
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'textarea[avTextarea]',
   standalone: true,
   template: '',

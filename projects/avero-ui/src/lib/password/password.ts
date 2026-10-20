@@ -1,3 +1,4 @@
+import { AvFluidControl } from '../fluid/fluid';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -25,6 +26,7 @@ export function assessPasswordStrength(value: string): AvPasswordStrength {
 }
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-password',
   standalone: true,
   imports: [AvInput],

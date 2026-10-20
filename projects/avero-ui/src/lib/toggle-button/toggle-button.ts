@@ -1,3 +1,5 @@
+import { inject as injectFluid } from '@angular/core';
+import { AvFluidControl } from '../fluid/fluid';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, input, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -7,6 +9,7 @@ export interface AvToggleButtonChangeEvent {
 }
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-toggle-button',
   standalone: true,
   templateUrl: './toggle-button.html',
@@ -30,7 +33,7 @@ export class AvToggleButton implements ControlValueAccessor {
   readonly avSize = input<'sm' | 'md' | 'lg'>('md');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
-  readonly fluid = input(false, { transform: booleanAttribute });
+  readonly fluid = injectFluid(AvFluidControl).expanded;
   readonly onChange = output<AvToggleButtonChangeEvent>();
   protected readonly checked = signal(false);
   private readonly formDisabled = signal(false);

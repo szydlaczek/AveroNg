@@ -1,3 +1,4 @@
+import { AvFluidControl } from '../fluid/fluid';
 import { DOCUMENT } from '@angular/common';
 import {
   afterRenderEffect,
@@ -24,6 +25,7 @@ export interface AvDropdownOption<T = unknown> {
 }
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-dropdown',
   standalone: true,
   templateUrl: './dropdown.html',

@@ -1,3 +1,4 @@
+import { AvFluidControl } from '../fluid/fluid';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -17,6 +18,7 @@ export interface AvInputNumberChangeEvent {
 }
 
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'av-input-number',
   imports: [AvInput],
   templateUrl: './input-number.html',

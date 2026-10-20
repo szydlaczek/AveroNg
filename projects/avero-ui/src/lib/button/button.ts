@@ -1,3 +1,4 @@
+import { AvFluidControl } from '../fluid/fluid';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type AvButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -5,6 +6,7 @@ export type AvButtonSize = 'sm' | 'md' | 'lg';
 
 /** Styles a native button while preserving its events and disabled state. */
 @Component({
+  hostDirectives: [{ directive: AvFluidControl, inputs: ['fluid'] }],
   selector: 'button[avButton]',
   standalone: true,
   template: '<ng-content />',

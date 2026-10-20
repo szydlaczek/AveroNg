@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  fluid: { name: 'Fluid', description: 'Full-width Angular form layouts with a Fluid container, responsive grids and individual control overrides.' },
   focustrap: { name: 'FocusTrap', description: 'Keep keyboard Tab navigation inside a container with the Angular FocusTrap directive and an accessible interactive demo.' },
   classnames: { name: 'ClassNames', description: 'Combine strings, nested arrays and conditional class maps with the Angular ClassNames directive.' },
   bind: { name: 'Bind', description: 'Apply dynamic HTML attributes, classes, styles and accessible labels from an object with the Angular Bind directive.' },
