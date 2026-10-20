@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  knob: { name: 'Knob', description: 'Angular dial inputs with configurable ranges, steps, colors, pointer and keyboard controls and reactive forms.' },
   rating: { name: 'Rating', description: 'Angular star ratings with custom icons, configurable stars, keyboard navigation and reactive forms.' },
   'toggle-button': { name: 'ToggleButton', description: 'Angular boolean toggle buttons with custom labels and icons, sizes, full-width layout, validation and reactive forms.' },
   'input-otp': { name: 'InputOtp', description: 'Angular one-time code inputs with numeric and masked modes, paste and autofill support, keyboard navigation and reactive forms.' },

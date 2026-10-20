@@ -1,0 +1,53 @@
+<div
+  class="knob"
+  role="slider"
+  [attr.tabindex]="isDisabled() ? -1 : 0"
+  [style.width.px]="diameter()"
+  [style.height.px]="diameter()"
+  [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-valuemin]="lower()"
+  [attr.aria-valuemax]="upper()"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-valuetext]="text()"
+  [attr.aria-disabled]="isDisabled()"
+  [attr.aria-readonly]="readonly()"
+  [attr.aria-invalid]="invalid()"
+  (keydown)="keydown($event)"
+  (blur)="onTouched()"
+  (pointerdown)="pointerDown($event)"
+  (pointermove)="pointerMove($event)"
+  (pointerup)="pointerEnd($event)"
+  (pointercancel)="pointerEnd($event)"
+  (lostpointercapture)="pointerEnd($event)"
+>
+  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path
+      class="range"
+      [attr.d]="arc()"
+      [attr.stroke-width]="stroke()"
+      [style.stroke]="rangeColor()"
+    />
+    <path
+      class="value"
+      [attr.d]="arc()"
+      [attr.stroke-width]="stroke()"
+      [style.stroke]="valueColor()"
+      pathLength="100"
+      [attr.stroke-dasharray]="progress() + ' 100'"
+      [attr.opacity]="progress() === 0 ? 0 : 1"
+    />
+    @if (showValue()) {
+      <text
+        x="50"
+        y="50"
+        dominant-baseline="central"
+        text-anchor="middle"
+        [style.fill]="textColor()"
+      >
+        {{ text() }}
+      </text>
+    }
+  </svg>
+</div>

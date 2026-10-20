@@ -1,0 +1,148 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Knob</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Knob</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Adjust a numeric value with an interactive dial.</p>
+      <div class="tags">
+        <span>Angular forms</span><span>Pointer and keyboard</span><span>Custom range</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>
+        Click or drag around the dial. Use arrow keys for one step, Page Up/Down for ten steps, or
+        Home/End for the limits.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <av-knob
+            ariaLabel="Volume"
+            [(ngModel)]="value"
+            (onChange)="event.set('Volume changed to ' + $event.value)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ event() }}</p>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="range" aria-labelledby="range-title">
+      <h2 id="range-title">Range and step</h2>
+      <div class="example-card preview">
+        <av-knob ariaLabel="Balance" [min]="-50" [max]="50" [ngModel]="-20" />
+        <av-knob
+          ariaLabel="Level in steps of ten"
+          [step]="10"
+          [ngModel]="40"
+          valueTemplate="{value}%"
+        />
+      </div>
+    </section>
+    <section id="appearance" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Appearance</h2>
+      <div class="example-card preview">
+        <av-knob
+          ariaLabel="Progress"
+          [ngModel]="75"
+          [size]="150"
+          [strokeWidth]="6"
+          valueTemplate="{value}%"
+        />
+        <av-knob
+          ariaLabel="Intensity"
+          [ngModel]="65"
+          valueColor="#7c3aed"
+          rangeColor="#ede9fe"
+          textColor="#6d28d9"
+        />
+        <av-knob ariaLabel="Level without visible text" [ngModel]="30" [showValue]="false" />
+      </div>
+    </section>
+    <section id="states" aria-labelledby="states-title">
+      <h2 id="states-title">States and external controls</h2>
+      <div class="example-card">
+        <div class="preview">
+          <av-knob ariaLabel="Read only level" readonly [ngModel]="controlled()" />
+          <av-knob ariaLabel="Disabled level" disabled [ngModel]="60" />
+        </div>
+        <div class="actions">
+          <button
+            avButton
+            variant="secondary"
+            (click)="adjust(-10)"
+            [disabled]="controlled() === 0"
+          >
+            Decrease
+          </button>
+          <button
+            avButton
+            variant="secondary"
+            (click)="adjust(10)"
+            [disabled]="controlled() === 100"
+          >
+            Increase
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Reactive forms</h2>
+      <p>Choose a value of at least 30.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-knob
+            ariaLabel="Required level"
+            [formControl]="control"
+            [invalid]="control.invalid && control.touched"
+            [describedBy]="control.invalid && control.touched ? 'knob-error' : null"
+          />
+        </div>
+        @if (control.invalid && control.touched) {
+          <p class="error" id="knob-error">The level must be at least 30.</p>
+        }
+        <div class="actions">
+          <button avButton variant="secondary" (click)="control.reset()">Reset</button>
+          <button
+            avButton
+            variant="ghost"
+            (click)="control.disabled ? control.enable() : control.disable()"
+          >
+            {{ control.disabled ? 'Enable' : 'Disable' }}
+          </button>
+          <button avButton (click)="control.markAsTouched()">Validate</button>
+        </div>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Defaults: min 0, max 100, step 1, size 100 and strokeWidth 14. Use valueTemplate with the
+        &#123;value&#125; placeholder or hide the text with showValue.
+      </p>
+      <p>
+        Inputs include readonly, disabled, invalid, ariaLabel, ariaLabelledBy and describedBy.
+        onChange emits &#123; value, originalEvent &#125; for user changes. Programmatic updates do
+        not emit it.
+      </p>
+      <div class="tip">
+        <strong>Theme.</strong> Set valueColor, rangeColor and textColor, or use --av-knob-value,
+        --av-knob-range, --av-knob-text and --av-knob-focus.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>
