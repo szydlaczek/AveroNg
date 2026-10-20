@@ -19,6 +19,7 @@ export * from './lib/checkbox/checkbox';
 export * from './lib/dropdown/dropdown';
 export * from './lib/switch/switch';
 export * from './lib/bind/bind';
+export * from './lib/focus-trap/focus-trap';
 export * from './lib/class-names/class-names';
 export * from './lib/knob/knob';
 export * from './lib/rating/rating';

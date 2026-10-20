@@ -1,0 +1,88 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>FocusTrap</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>FocusTrap</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Keep Tab and Shift+Tab navigation inside a chosen container.</p>
+      <div class="tags">
+        <span>Directive</span><span>Keyboard navigation</span><span>Dynamic content</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Try the focus trap</h2>
+      <p>
+        Activate the trap, then press Tab or Shift+Tab to cycle through its controls. Press Escape
+        or choose Release focus to leave.
+      </p>
+      <div class="example-card">
+        <div class="actions">
+          <button avButton (click)="activate(nameInput)">Activate and focus name</button
+          ><button avButton variant="secondary">Outside control</button>
+        </div>
+        <div
+          class="trap"
+          [class.enabled]="enabled()"
+          [avFocusTrap]="enabled()"
+          (keydown.escape)="enabled.set(false)"
+          role="group"
+          aria-label="Contact details"
+          aria-describedby="trap-help"
+        >
+          <label>Name<input #nameInput type="text" autocomplete="name" /></label>
+          <label>Email<input type="email" autocomplete="email" /></label>
+          <label class="check"><input type="checkbox" /> Send me updates</label>
+          <button avButton variant="secondary" (click)="extra.set(!extra())">
+            {{ extra() ? 'Remove optional field' : 'Add optional field' }}
+          </button>
+          @if (extra()) {
+            <label>Note<input type="text" /></label>
+          }
+          <button avButton disabled>Disabled control (skipped)</button>
+          <button avButton variant="secondary" (click)="enabled.set(false)">Release focus</button>
+        </div>
+        <p id="trap-help" role="status">
+          {{
+            enabled() ? 'Trap enabled. Escape releases focus.' : 'Trap disabled. Tab moves freely.'
+          }}
+        </p>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Import AvFocusTrap. The bare avFocusTrap attribute enables the directive;
+        [avFocusTrap]="false" disables it. It does not move focus on activation or restore it on
+        release. Set initial focus explicitly, or combine it with AvAutoFocus.
+      </p>
+      <p>
+        Tab order is recalculated on each key press. Hidden, inert, disabled and negative-tabindex
+        elements are skipped. Radio groups contribute their selected item, and positive tabindex
+        values are respected. Nested enabled traps handle their own navigation.
+      </p>
+      <p>
+        If no controls can receive focus, the container temporarily receives tabindex="-1". This is
+        removed when the trap is disabled or destroyed.
+      </p>
+      <div class="tip">
+        <strong>Provide a way out.</strong> Include a release or close button. This demo handles
+        Escape itself; the directive leaves that key to your application. Focus trapping covers DOM
+        descendants, not controls inside shadow roots or iframe documents.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>
