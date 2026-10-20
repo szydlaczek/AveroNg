@@ -1,0 +1,110 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Form <span>/</span> <strong>Rating</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Rating</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Collect feedback with accessible star ratings and custom icons.</p>
+      <div class="tags">
+        <span>Angular forms</span><span>Keyboard accessible</span><span>Custom icons</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p>Choose a star, or use the arrow keys and Space.</p>
+      <div class="example-card">
+        <div class="preview">
+          <av-rating
+            ariaLabel="Product rating"
+            [(ngModel)]="value"
+            (onChange)="event.set('Rating changed to ' + $event.value)"
+          />
+        </div>
+        <p class="event-status" role="status">{{ event() }} Current value: {{ value() }}</p>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="stars" aria-labelledby="stars-title">
+      <h2 id="stars-title">Number of stars</h2>
+      <div class="example-card preview">
+        <av-rating ariaLabel="Score out of ten" [stars]="10" [ngModel]="7" />
+      </div>
+    </section>
+    <section id="template" aria-labelledby="template-title">
+      <h2 id="template-title">Custom icons</h2>
+      <div class="example-card preview">
+        <av-rating ariaLabel="How much did you enjoy it?" [ngModel]="3">
+          <ng-template #onicon>♥</ng-template><ng-template #officon>♡</ng-template>
+        </av-rating>
+      </div>
+    </section>
+    <section id="states" aria-labelledby="states-title">
+      <h2 id="states-title">States</h2>
+      <div class="example-card examples">
+        <p>Read only</p>
+        <av-rating ariaLabel="Average rating" readonly [ngModel]="4" />
+        <p>Disabled</p>
+        <av-rating ariaLabel="Unavailable rating" disabled [ngModel]="3" />
+      </div>
+    </section>
+    <section id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Reactive forms</h2>
+      <p>
+        A rating is required. Reset clears the selection; disabled state follows the form control.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <av-rating
+            ariaLabel="Your review"
+            [formControl]="control"
+            [invalid]="control.invalid && control.touched"
+            [describedBy]="control.invalid && control.touched ? 'rating-error' : null"
+          />
+        </div>
+        @if (control.invalid && control.touched) {
+          <p class="error" id="rating-error">Please choose a rating.</p>
+        }
+        <div class="actions">
+          <button avButton variant="secondary" (click)="control.reset()">Reset</button>
+          <button
+            avButton
+            variant="ghost"
+            (click)="control.disabled ? control.enable() : control.disable()"
+          >
+            {{ control.disabled ? 'Enable' : 'Disable' }}
+          </button>
+          <button avButton (click)="control.markAsTouched()">Validate</button>
+        </div>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Inputs: stars (default 5), readonly, disabled, invalid, ariaLabel, ariaLabelledBy and
+        describedBy.
+      </p>
+      <p>
+        onChange emits &#123; value, originalEvent &#125; only for user changes. Reset the form
+        control to null to clear the rating.
+      </p>
+      <div class="tip">
+        <strong>Theme.</strong> Customize --av-rating-accent, --av-rating-color, --av-rating-focus
+        and --av-rating-icon-size.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

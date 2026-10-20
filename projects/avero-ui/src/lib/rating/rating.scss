@@ -1,0 +1,63 @@
+:host {
+  display: inline-block;
+}
+.rating {
+  display: inline-flex;
+  gap: 4px;
+  border-radius: 6px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--av-rating-color, #64748b);
+  cursor: pointer;
+  font: inherit;
+}
+span {
+  display: inline-flex;
+}
+svg {
+  width: var(--av-rating-icon-size, 24px);
+  height: var(--av-rating-icon-size, 24px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.active {
+  color: var(--av-rating-accent, #0f766e);
+}
+.active svg {
+  fill: currentColor;
+}
+button:focus-visible {
+  outline: 2px solid var(--av-rating-focus, #0f766e);
+  outline-offset: 2px;
+}
+.rating:not([aria-readonly='true']) button:hover:not(:disabled) {
+  background: var(--av-rating-hover, #e6f4f1);
+}
+.rating[aria-invalid='true'] {
+  outline: 1px solid var(--av-rating-invalid, #b91c1c);
+  outline-offset: 3px;
+}
+.rating[aria-disabled='true'] {
+  opacity: 0.45;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.rating[aria-readonly='true'] button {
+  cursor: default;
+}
+@media (forced-colors: active) {
+  .active {
+    color: Highlight;
+  }
+}

@@ -1,0 +1,37 @@
+<div
+  class="rating"
+  role="radiogroup"
+  [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+  [attr.aria-labelledby]="ariaLabelledBy()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-invalid]="invalid()"
+  [attr.aria-readonly]="readonly()"
+  [attr.aria-disabled]="isDisabled()"
+>
+  @for (star of items(); track star) {
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="selected() === star"
+      [attr.aria-label]="star + (star === 1 ? ' star' : ' stars')"
+      [attr.tabindex]="(selected() || 1) === star ? 0 : -1"
+      [disabled]="isDisabled()"
+      [class.active]="star <= selected()"
+      (click)="select(star, $event)"
+      (keydown)="keydown($event, star)"
+      (blur)="onTouched()"
+    >
+      <span aria-hidden="true">
+        @if (star <= selected() ? onicon() : officon(); as icon) {
+          <ng-container [ngTemplateOutlet]="icon" />
+        } @else {
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="m12 3 2.78 5.63L21 9.54l-4.5 4.39L17.56 20 12 17.08 6.44 20l1.06-6.07L3 9.54l6.22-.91Z"
+            />
+          </svg>
+        }
+      </span>
+    </button>
+  }
+</div>
