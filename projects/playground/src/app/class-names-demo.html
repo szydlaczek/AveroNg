@@ -1,0 +1,104 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>ClassNames</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>ClassNames</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Combine strings, arrays and conditional maps in one class binding.</p>
+      <div class="tags">
+        <span>Directive</span><span>Nested arrays</span><span>Conditional classes</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Strings and arrays</h2>
+      <p>Each string may contain several class names separated by whitespace.</p>
+      <div class="example-card">
+        <div class="preview">
+          <div avClass="tile teal light-text">String</div>
+          <div [avClass]="['tile', 'teal light-text', 'rounded']">Array</div>
+        </div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="combined" aria-labelledby="combined-title">
+      <h2 id="combined-title">Combined types</h2>
+      <p>
+        Activate the button to toggle several classes together. Its static tile class stays in
+        place.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <button
+            type="button"
+            class="tile"
+            [avClass]="[
+              'rounded',
+              ['emphasis'],
+              { 'teal light-text': active(), outlined: !active() },
+            ]"
+            [attr.aria-pressed]="active()"
+            (click)="active.set(!active())"
+          >
+            {{ active() ? 'Active' : 'Activate' }}
+          </button>
+        </div>
+        <pre><code>{{ combinedCode }}</code></pre>
+      </div>
+    </section>
+    <section id="nested" aria-labelledby="nested-title">
+      <h2 id="nested-title">Nested arrays</h2>
+      <p>
+        Nested arrays are flattened and duplicate classes are applied once. Clearing the binding
+        removes only classes added by the directive.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <button
+            type="button"
+            class="tile"
+            [avClass]="nested()"
+            [attr.aria-pressed]="nestedActive()"
+            (click)="nestedActive.set(!nestedActive())"
+          >
+            {{ cleared() ? 'Static classes' : nestedActive() ? 'Nested active' : 'Toggle nested' }}
+          </button>
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="cleared.set(!cleared())">
+            {{ cleared() ? 'Restore binding' : 'Clear binding' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Import AvClassNames and bind AvClassValue to [avClass]. Use a string, a conditional object
+        or nested arrays containing either. Object keys are included when their values are truthy.
+        Null, undefined and standalone booleans are ignored.
+      </p>
+      <p>
+        Updates are applied during Angular change detection. Signals work with OnPush components.
+        Existing static classes are preserved, even when repeated in the binding.
+      </p>
+      <div class="tip">
+        <strong>Class ownership.</strong> Avoid controlling the same dynamic class with avClass and
+        another binding. Use [avBind] when you need a complete collection of HTML attributes.
+      </div>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

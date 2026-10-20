@@ -4,6 +4,7 @@ import { pages } from './seo.data';
 import { NotFound } from './not-found';
 
 const componentRoutes: Routes = [
+  { path: 'classnames', loadComponent: () => import('./class-names-demo').then((module) => module.ClassNamesDemo) },
   { path: 'bind', loadComponent: () => import('./bind-demo').then((module) => module.BindDemo) },
   { path: 'knob', loadComponent: () => import('./knob-demo').then((module) => module.KnobDemo) },
   { path: 'rating', loadComponent: () => import('./rating-demo').then((module) => module.RatingDemo) },

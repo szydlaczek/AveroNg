@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://avero-ui.org';
 export const pages: Record<string, { name: string; description: string }> = {
+  classnames: { name: 'ClassNames', description: 'Combine strings, nested arrays and conditional class maps with the Angular ClassNames directive.' },
   bind: { name: 'Bind', description: 'Apply dynamic HTML attributes, classes, styles and accessible labels from an object with the Angular Bind directive.' },
   knob: { name: 'Knob', description: 'Angular dial inputs with configurable ranges, steps, colors, pointer and keyboard controls and reactive forms.' },
   rating: { name: 'Rating', description: 'Angular star ratings with custom icons, configurable stars, keyboard navigation and reactive forms.' },
