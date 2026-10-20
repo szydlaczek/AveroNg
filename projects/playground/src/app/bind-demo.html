@@ -1,0 +1,108 @@
+<div class="docs-layout">
+  <article>
+    <div class="breadcrumb">
+      Components <span>/</span> Misc <span>/</span> <strong>Bind</strong>
+    </div>
+    <header class="page-heading">
+      <div class="title-row">
+        <h1>Bind</h1>
+        <span class="badge">New</span>
+      </div>
+      <p>Apply a collection of HTML attributes from a single object.</p>
+      <div class="tags">
+        <span>Directive</span><span>Dynamic attributes</span><span>ARIA and data attributes</span>
+      </div>
+    </header>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <div class="example-card">
+        <div class="preview">
+          <div [avBind]="{ 'aria-label': 'Static box', class: 'demo-box teal' }">Static</div>
+        </div>
+        <pre><code>{{ basicCode }}</code></pre>
+      </div>
+    </section>
+    <section id="dynamic" aria-labelledby="dynamic-title">
+      <h2 id="dynamic-title">Dynamic attributes</h2>
+      <p>
+        Click the box to change its class and accessible label. Clear the binding to restore its
+        original attributes.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <button
+            type="button"
+            class="demo-box"
+            aria-label="Original box"
+            [avBind]="boxBinding()"
+            (click)="active.set(!active())"
+          >
+            {{ cleared() ? 'Original' : active() ? 'Purple' : 'Teal' }}
+          </button>
+        </div>
+        <div class="actions">
+          <button avButton variant="secondary" (click)="cleared.set(!cleared())">
+            {{ cleared() ? 'Restore binding' : 'Clear binding' }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="boolean" aria-labelledby="boolean-title">
+      <h2 id="boolean-title">Boolean attributes</h2>
+      <p>
+        HTML boolean attributes use presence or absence. ARIA values preserve the strings true and
+        false.
+      </p>
+      <div class="example-card">
+        <div class="preview">
+          <button
+            avButton
+            [avBind]="{
+              disabled: disabled(),
+              'aria-label': 'Count clicks',
+              'data-action': 'count',
+            }"
+            (click)="count.set(count() + 1)"
+          >
+            Count clicks
+          </button>
+          <button avButton variant="secondary" (click)="disabled.set(!disabled())">
+            {{ disabled() ? 'Enable counter' : 'Disable counter' }}
+          </button>
+        </div>
+        <p role="status">Clicks: {{ count() }}</p>
+      </div>
+    </section>
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage and API</h2>
+      <div class="example-card">
+        <pre><code>{{ usage }}</code></pre>
+      </div>
+      <p>
+        Import AvBind and pass an AvBindAttributes object to [avBind]. Values can be strings,
+        numbers, booleans, null or undefined. Class and style accept complete attribute strings.
+      </p>
+      <p>
+        Null and undefined remove an attribute. Removing a key or clearing the object restores the
+        original attribute. Object updates are applied during Angular change detection, including
+        changes to an existing object.
+      </p>
+      <div class="tip">
+        <strong>DOM attributes.</strong> Bind does not set component inputs or DOM properties. Use
+        Angular bindings for form values and event handlers. Avoid controlling the same attribute
+        with both avBind and another dynamic binding.
+      </div>
+      <p>
+        URL attributes are sanitized. Inline event handlers, srcdoc and executable resource URLs are
+        excluded; use explicit Angular bindings for those resources.
+      </p>
+    </section>
+    <footer>Avero UI <span>Designed to fit your application.</span></footer>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>ON THIS PAGE</p>
+    @for (section of sections; track section) {
+      <a [routerLink]="[]" [fragment]="section.toLowerCase()">{{ section }}</a>
+    }
+  </nav>
+</div>

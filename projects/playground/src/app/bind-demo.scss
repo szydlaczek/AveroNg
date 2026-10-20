@@ -1,0 +1,37 @@
+.demo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 128px;
+  min-height: 96px;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #172b29;
+  font:
+    600 16px system-ui,
+    sans-serif;
+}
+button.demo-box {
+  cursor: pointer;
+}
+.teal {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: white;
+}
+.purple {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: white;
+}
+.demo-box:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 4px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+}
