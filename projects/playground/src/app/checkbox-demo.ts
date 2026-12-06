@@ -1,7 +1,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvCheckbox } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvCheckbox } from 'avero-ui/checkbox';
 
 @Component({
   selector: 'app-checkbox-demo',

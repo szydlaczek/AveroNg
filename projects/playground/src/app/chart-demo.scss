@@ -9,12 +9,12 @@
 }
 .status {
   padding: 14px 18px;
-  border-left: 3px solid #0f766e;
-  background: #edf6f2;
+  border-left: 3px solid var(--av-primary, #0f766e);
+  background: var(--av-primary-soft, #edf6f2);
 }
 details {
   margin-top: 16px;
-  color: #24443a;
+  color: var(--av-text-strong, #24443a);
   font-size: 14px;
 }
 summary {
@@ -23,7 +23,7 @@ summary {
   padding: 8px 0;
 }
 summary:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--av-primary, #0f766e);
   outline-offset: 4px;
 }
 .table-scroll {
@@ -43,10 +43,10 @@ th,
 td {
   text-align: left;
   padding: 10px 14px;
-  border-bottom: 1px solid #dfe7e4;
+  border-bottom: 1px solid var(--av-border, #dfe7e4);
 }
 thead {
-  background: #edf6f2;
+  background: var(--av-primary-soft, #edf6f2);
 }
 @media (max-width: 480px) {
   .example-card {

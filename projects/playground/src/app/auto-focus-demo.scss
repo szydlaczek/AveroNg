@@ -3,7 +3,7 @@
   margin-top: 18px;
   display: flex;
   justify-content: center;
-  background: #fafcfb;
+  background: var(--av-surface-muted, #fafcfb);
 }
 .field {
   display: grid;
@@ -18,7 +18,7 @@
   width: 100%;
 }
 .hint {
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
   font-size: 12px;
 }
 .stack {

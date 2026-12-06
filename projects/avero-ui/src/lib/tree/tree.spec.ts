@@ -135,4 +135,26 @@ describe('AvTree', () => {
     expect(tree.getAttribute('aria-activedescendant')).toBeNull();
     expect(root.querySelector('[role="status"]')?.textContent).toContain('No nodes found.');
   });
+  it('scrolls keyboard navigation into view without moving the page for external updates', async () => {
+    const { fixture, host, root, tree, key } = await setup();
+    const scroll = vi.fn();
+    for (const node of root.querySelectorAll<HTMLElement>('[role="treeitem"]'))
+      node.scrollIntoView = scroll;
+    host.expanded.set(['docs']);
+    await fixture.whenStable();
+    expect(scroll).not.toHaveBeenCalled();
+
+    const alpha = root.querySelector<HTMLElement>('[aria-label="Alpha"]')!;
+    alpha.scrollIntoView = scroll;
+    tree.focus();
+    await key('ArrowDown');
+    expect(scroll).toHaveBeenCalledOnce();
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest' });
+
+    tree.blur();
+    host.expanded.set([]);
+    await fixture.whenStable();
+    expect(scroll).toHaveBeenCalledOnce();
+    expect(root.querySelector('[aria-label="Alpha"]')).toBeNull();
+  });
 });

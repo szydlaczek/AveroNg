@@ -18,6 +18,6 @@ canvas {
   place-items: center;
   margin: 0;
   padding: 16px;
-  color: #9f1239;
-  background: #fff1f2;
+  color: var(--av-danger, #9f1239);
+  background: var(--av-danger-soft, #fff1f2);
 }

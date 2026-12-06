@@ -11,11 +11,11 @@ dialog {
   max-height: calc(100dvh - 24px);
   overflow: auto;
   padding: var(--av-confirm-popup-padding, 18px);
-  border: 1px solid var(--av-confirm-popup-border, #dfe7e4);
+  border: 1px solid var(--av-confirm-popup-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-confirm-popup-radius, 12px);
-  background: var(--av-confirm-popup-background, white);
-  color: var(--av-confirm-popup-color, #334155);
-  box-shadow: 0 8px 32px #102f2926;
+  background: var(--av-confirm-popup-background, var(--av-surface, white));
+  color: var(--av-confirm-popup-color, var(--av-text, #334155));
+  box-shadow: 0 8px 32px var(--av-shadow-color, #102f2926);
   font: inherit;
   &::backdrop {
     background: transparent;
@@ -33,7 +33,7 @@ p {
   margin: 0;
 }
 .icon {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 24px;
   flex-shrink: 0;
 }

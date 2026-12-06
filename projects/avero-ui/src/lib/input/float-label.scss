@@ -23,7 +23,7 @@
   white-space: nowrap;
   transform: translateY(-50%);
   transform-origin: left center;
-  color: var(--av-input-placeholder, #64748b);
+  color: var(--av-input-placeholder, var(--av-text-muted, #64748b));
   font-size: var(--av-floating-label-font-size);
   line-height: 1.25;
   pointer-events: none;
@@ -49,16 +49,16 @@
   .label {
   top: 0;
   font-size: 11px;
-  background: var(--av-input-background, #fff);
+  background: var(--av-input-background, var(--av-surface, #fff));
 }
 
 .field:has(:is(input, textarea):focus) .label {
-  color: var(--av-input-focus, #0f766e);
+  color: var(--av-input-focus, var(--av-primary, #0f766e));
 }
 
 .field:has(:is(input, textarea):disabled) .label {
-  color: var(--av-input-disabled-color, #64748b);
-  background: var(--av-input-disabled-background, #f1f5f9);
+  color: var(--av-input-disabled-color, var(--av-text-muted, #64748b));
+  background: var(--av-input-disabled-background, var(--av-surface-muted, #f1f5f9));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -77,9 +77,7 @@
     av-icon-field[data-icon-position='left'] > av-input-icon
   ):has(input:placeholder-shown:not(:focus))
   .label {
-  inset-inline-start: calc(
-    var(--av-floating-label-inset) + var(--av-floating-icon-size) + 4px
-  );
+  inset-inline-start: calc(var(--av-floating-label-inset) + var(--av-floating-icon-size) + 4px);
   max-width: calc(
     100% - 2 * (var(--av-floating-label-inset) + var(--av-floating-label-font-size) + 10px)
   );

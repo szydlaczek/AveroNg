@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvAutoComplete, AvAutoCompleteEvent, AvButton } from 'avero-ui';
+import { AvAutoComplete, AvAutoCompleteEvent } from 'avero-ui/auto-complete';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-auto-complete-demo',

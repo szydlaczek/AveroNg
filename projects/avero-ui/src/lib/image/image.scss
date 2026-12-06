@@ -2,8 +2,8 @@
   display: inline-block;
   max-width: 100%;
   vertical-align: middle;
-  --av-dialog-background: #101b18;
-  --av-dialog-color: white;
+  --av-dialog-background: var(--av-media-surface, #101b18);
+  --av-dialog-color: var(--av-on-solid, white);
   --av-dialog-padding: 0;
   --av-dialog-border: transparent;
 }
@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: center;
   background: #10251d80;
-  color: white;
+  color: var(--av-on-solid, white);
   opacity: 0;
   transition: opacity 0.18s;
 }
@@ -48,7 +48,7 @@ button:focus-visible,
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  color: white;
+  color: var(--av-on-solid, white);
 }
 .toolbar {
   display: flex;
@@ -67,7 +67,7 @@ button:focus-visible,
   padding: 0 10px;
   border: 0;
   border-radius: 6px;
-  color: white;
+  color: var(--av-on-solid, white);
   background: #ffffff12;
   cursor: pointer;
   font: inherit;

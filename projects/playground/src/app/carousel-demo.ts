@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { AvCarousel, AvCarouselResponsiveOptions } from 'avero-ui';
+import { AvCarousel, AvCarouselResponsiveOptions } from 'avero-ui/carousel';
 
 @Component({
   selector: 'app-carousel-demo',

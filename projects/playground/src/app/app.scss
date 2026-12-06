@@ -1,8 +1,8 @@
 :host {
   display: block;
   min-height: 100vh;
-  color: #172b29;
-  background: #f8fafb;
+  color: var(--av-text);
+  background: var(--av-background);
   font-family: Inter, system-ui, sans-serif;
 }
 * {
@@ -18,8 +18,8 @@ a {
   align-items: center;
   gap: 24px;
   padding: 0 36px;
-  border-bottom: 1px solid #e3e9e8;
-  background: #fff;
+  border-bottom: 1px solid var(--av-border);
+  background: var(--av-surface);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -38,35 +38,71 @@ a {
   width: 34px;
   height: 36px;
   border-radius: 10px;
-  background: #0f766e;
-  color: white;
+  background: var(--av-primary-solid);
+  color: var(--av-primary-contrast);
   font-size: 29px;
   line-height: 1;
 }
 .brand-ui {
-  color: #0f766e;
+  color: var(--av-primary);
   font-weight: 400;
   margin-left: 3px;
 }
 .header-divider {
   height: 22px;
   width: 1px;
-  background: #e3e9e8;
+  background: var(--av-border);
 }
 .header-label {
-  color: #647773;
+  color: var(--av-text-muted);
   font-size: 13px;
 }
-.version {
+.header-actions {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.version {
   padding: 5px 10px;
-  background: #f1f5f4;
-  border: 1px solid #e3e9e8;
+  background: var(--av-surface-muted);
+  border: 1px solid var(--av-border);
   border-radius: 6px;
   font:
     12px ui-monospace,
     monospace;
-  color: #52635f;
+  color: var(--av-text-muted);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 90px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--av-border);
+  border-radius: 8px;
+  background: var(--av-surface);
+  color: var(--av-text);
+  font:
+    500 12px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  border-color: var(--av-border-strong);
+  background: var(--av-surface-hover);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .layout {
   display: grid;
@@ -79,14 +115,14 @@ a {
   position: sticky;
   top: 76px;
   padding: 36px 22px;
-  border-right: 1px solid #e3e9e8;
+  border-right: 1px solid var(--av-border);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
 }
 .sidebar-heading {
   margin: 0 12px 30px;
-  color: #758580;
+  color: var(--av-text-muted);
   font-size: 10px;
   letter-spacing: 0.14em;
   font-weight: 700;
@@ -99,7 +135,7 @@ a {
   font-weight: 650;
 }
 .nav-title span {
-  color: #82908c;
+  color: var(--av-text-muted);
   font:
     11px ui-monospace,
     monospace;
@@ -107,8 +143,8 @@ a {
 .nav-group {
   margin: 20px 0 10px;
   padding: 10px 12px;
-  border-bottom: 1px solid #c9d9d3;
-  color: #24443a;
+  border-bottom: 1px solid var(--av-border-strong);
+  color: var(--av-text-strong);
   font-size: 16px;
   font-weight: 750;
   line-height: 1.4;
@@ -124,14 +160,14 @@ nav a {
   padding: 11px 12px;
   border-radius: 7px;
   font-size: 14px;
-  color: #566863;
+  color: var(--av-text-muted);
 }
 nav a:hover {
-  background: #eef3f1;
+  background: var(--av-surface-hover);
 }
 nav a.active {
-  background: #e4f2ed;
-  color: #0f766e;
+  background: var(--av-primary-soft);
+  color: var(--av-primary);
   font-weight: 650;
 }
 .nav-icon {
@@ -145,7 +181,7 @@ nav a.active {
   margin-top: auto;
   padding: 40px 12px 0;
   font-size: 11px;
-  color: #52635f;
+  color: var(--av-text-muted);
   line-height: 2;
 }
 .status-dot {
@@ -153,11 +189,11 @@ nav a.active {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #0f766e;
+  background: var(--av-primary);
   margin-right: 6px;
 }
 .note-detail {
-  color: #788882;
+  color: var(--av-text-muted);
   font-size: 10px;
 }
 main {
@@ -169,14 +205,15 @@ main {
   top: -100px;
   left: 16px;
   z-index: 20;
-  background: #fff;
+  background: var(--av-surface);
   padding: 12px;
 }
 .skip-link:focus {
   top: 10px;
 }
-a:focus-visible {
-  outline: 2px solid #0f766e;
+a:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--av-primary);
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
@@ -197,7 +234,7 @@ a:focus-visible {
     height: auto;
     padding: 14px 20px;
     border-right: 0;
-    border-bottom: 1px solid #e3e9e8;
+    border-bottom: 1px solid var(--av-border);
   }
   .sidebar-heading,
   .nav-title,

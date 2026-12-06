@@ -1,5 +1,5 @@
 import { inject as injectFluid } from '@angular/core';
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, input, output, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 

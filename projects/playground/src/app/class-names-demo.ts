@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvClassNames, AvClassValue } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvClassNames, AvClassValue } from 'avero-ui/class-names';
 
 @Component({
   selector: 'app-class-names-demo',

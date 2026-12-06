@@ -9,7 +9,7 @@ h3 {
   margin: 0 0 20px;
   font-size: 12px;
   font-weight: 550;
-  color: #62746f;
+  color: var(--av-text-muted, #62746f);
 }
 .avatar-row {
   display: flex;
@@ -22,7 +22,7 @@ h3 {
   margin-top: 18px;
   padding: 32px;
   justify-content: flex-start;
-  background: #fff;
+  background: var(--av-surface, #fff);
 }
 .lilac {
   --av-avatar-background: #ede9fe;
@@ -44,7 +44,7 @@ h3 {
   font-size: 13px;
 }
 .team-caption span {
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
   font-size: 12px;
 }
 .badged {
@@ -59,8 +59,8 @@ h3 {
   height: 22px;
   display: grid;
   place-items: center;
-  background: #b91c1c;
-  border: 2px solid white;
+  background: var(--av-danger-solid, #b91c1c);
+  border: 2px solid var(--av-surface, white);
   color: white;
   border-radius: 50%;
   font-size: 11px;
@@ -73,7 +73,7 @@ h3 {
   width: 15px;
   height: 15px;
   background: #15803d;
-  border: 3px solid white;
+  border: 3px solid var(--av-surface, white);
   border-radius: 50%;
 }
 .brand-letter {

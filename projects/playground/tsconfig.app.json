@@ -4,7 +4,8 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "avero-ui": ["../avero-ui/src/public-api.ts"]
+      "avero-ui": ["../avero-ui/src/public-api.ts"],
+      "avero-ui/*": ["../avero-ui/src/lib/*/public-api.ts"]
     },
     "types": ["node"]
   },

@@ -4,15 +4,15 @@
 }
 .status {
   padding: 16px;
-  border-left: 3px solid #0f766e;
-  background: #edf6f2;
+  border-left: 3px solid var(--av-primary, #0f766e);
+  background: var(--av-primary-soft, #edf6f2);
 }
 .brand {
   font-size: 24px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 .group-title {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -23,14 +23,14 @@
 .custom-label small {
   display: block;
   font-weight: 400;
-  color: #52685e;
+  color: var(--av-text-muted, #52685e);
 }
 .root-label {
   font-weight: 600;
 }
 .count,
 .avatar {
-  background: #e4f2ed;
+  background: var(--av-primary-soft, #e4f2ed);
   border-radius: 20px;
   padding: 2px 8px;
 }

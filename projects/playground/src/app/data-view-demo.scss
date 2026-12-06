@@ -16,12 +16,12 @@ select {
 select {
   width: 100%;
   min-height: 40px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--av-border, #cbd5e1);
   border-radius: 8px;
   padding: 8px 12px;
   font: inherit;
-  background: white;
-  color: #334155;
+  background: var(--av-surface, white);
+  color: var(--av-text-strong, #334155);
 }
 .state-controls {
   display: flex;
@@ -42,7 +42,7 @@ select {
   height: 96px;
   flex-shrink: 0;
   border-radius: 12px;
-  color: #45675e;
+  color: var(--av-text-muted, #45675e);
   font-size: 46px;
 }
 .product-info {
@@ -51,24 +51,24 @@ select {
 }
 .category {
   font-size: 11px;
-  color: #718078;
+  color: var(--av-text-muted, #718078);
 }
 h3 {
   font-size: 16px;
   margin: 8px 0 12px;
-  color: #203c33;
+  color: var(--av-text-strong, #203c33);
 }
 .stock {
   display: inline-block;
   font-size: 10px;
   border-radius: 4px;
   padding: 4px 7px;
-  background: #e7f4ec;
-  color: #28744c;
+  background: var(--av-success-soft, #e7f4ec);
+  color: var(--av-success, #28744c);
 }
 .unavailable {
-  color: #936343;
-  background: #f7eee6;
+  color: var(--av-warning, #936343);
+  background: var(--av-warning-soft, #f7eee6);
 }
 .product-actions {
   display: flex;
@@ -97,7 +97,7 @@ h3 {
 }
 .event-status {
   font-size: 12px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 @media (max-width: 650px) {
   .product {

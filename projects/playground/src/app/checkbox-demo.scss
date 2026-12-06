@@ -10,7 +10,7 @@ fieldset.choices {
 }
 legend {
   font-size: 13px;
-  color: #52675e;
+  color: var(--av-text-muted, #52675e);
   padding-top: 16px;
 }
 .children {
@@ -31,6 +31,6 @@ legend {
 }
 .error {
   margin: 0;
-  color: #b91c1c;
+  color: var(--av-danger, #b91c1c);
   font-size: 12px;
 }

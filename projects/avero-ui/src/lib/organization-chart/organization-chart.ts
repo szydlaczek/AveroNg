@@ -16,7 +16,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
-import { AvTreeNode } from '../tree/tree';
+import type { AvTreeNode } from 'avero-ui/tree';
 
 export interface AvOrganizationChartNode<T = unknown> extends Omit<AvTreeNode<T>, 'children'> {
   children?: readonly AvOrganizationChartNode<T>[];

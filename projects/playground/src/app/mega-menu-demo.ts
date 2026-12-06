@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvMegaMenu, AvMegaMenuAction, AvMegaMenuItem } from 'avero-ui';
+import { AvMegaMenu, AvMegaMenuAction, AvMegaMenuItem } from 'avero-ui/mega-menu';
 
 @Component({
   selector: 'app-mega-menu-demo',

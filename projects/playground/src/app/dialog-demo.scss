@@ -4,7 +4,7 @@
   align-items: center;
   gap: 20px;
   padding: 32px;
-  background: linear-gradient(135deg, #f3f9f5, white);
+  background: linear-gradient(135deg, var(--av-surface-muted, #f3f9f5), var(--av-surface, white));
 }
 .avatar {
   display: grid;
@@ -12,8 +12,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #dfefe7;
-  color: #0f766e;
+  background: var(--av-primary-soft, #dfefe7);
+  color: var(--av-primary, #0f766e);
   font-weight: 600;
 }
 .profile-info {
@@ -29,7 +29,7 @@ h3 {
   margin: 4px 0 8px;
 }
 .eyebrow {
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
   font-size: 10px;
   letter-spacing: 1px;
   font-weight: 600;
@@ -73,8 +73,8 @@ h3 {
 .welcome-mark {
   display: grid;
   place-items: center;
-  background: #dfefe7;
-  color: #0f766e;
+  background: var(--av-primary-soft, #dfefe7);
+  color: var(--av-primary, #0f766e);
   width: 36px;
   height: 36px;
   border-radius: 10px;
@@ -85,25 +85,25 @@ h3 {
   gap: 24px;
   padding: 20px;
   border-radius: 10px;
-  background: #f5f9f7;
+  background: var(--av-surface-muted, #f5f9f7);
   font-size: 13px;
 }
 .workspace-stats strong {
   display: block;
   font-size: 24px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 .footer-note {
   margin-right: auto;
   align-self: center;
   font-size: 12px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
 }
 .brief-banner {
   padding: 32px;
   margin-bottom: 28px;
   border-radius: 12px;
-  background: #edf6f1;
+  background: var(--av-primary-soft, #edf6f1);
 }
 .brief-banner h3 {
   margin-top: 12px;
@@ -131,7 +131,7 @@ h3 {
   font-size: 28px;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 #usage .example-card + .example-card {

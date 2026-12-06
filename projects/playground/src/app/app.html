@@ -6,7 +6,31 @@
   </a>
   <span class="header-divider"></span>
   <span class="header-label">Component playground</span>
-  <span class="version">v0.0.1</span>
+  <div class="header-actions">
+    <span class="version">v0.0.1</span>
+    <button
+      class="theme-toggle"
+      type="button"
+      aria-label="Dark mode"
+      [attr.aria-pressed]="appearance.theme() === 'dark'"
+      [title]="appearance.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="appearance.toggle()"
+    >
+      @if (appearance.theme() === 'dark') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+          />
+        </svg>
+      }
+      <span>{{ appearance.theme() === 'dark' ? 'Dark' : 'Light' }}</span>
+    </button>
+  </div>
 </header>
 <div class="layout">
   <aside class="sidebar">
@@ -20,13 +44,27 @@
     <p class="nav-title">Components <span>73</span></p>
     <p class="nav-group">Form</p>
     <nav aria-label="Components">
-      <a routerLink="/auto-complete" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⌕</span> AutoComplete</a>
-      <a routerLink="/cascade-select" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⋱</span> CascadeSelect</a>
-      <a routerLink="/color-picker" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◉</span> ColorPicker</a>
-      <a routerLink="/icon-field" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⊙</span> IconField</a>
-      <a routerLink="/input-group" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⊞</span> InputGroup</a>
-      <a routerLink="/input-mask" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">#</span> InputMask</a>
-      <a routerLink="/input-otp" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">•••</span> InputOtp</a>
+      <a routerLink="/auto-complete" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⌕</span> AutoComplete</a
+      >
+      <a routerLink="/cascade-select" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⋱</span> CascadeSelect</a
+      >
+      <a routerLink="/color-picker" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◉</span> ColorPicker</a
+      >
+      <a routerLink="/icon-field" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⊙</span> IconField</a
+      >
+      <a routerLink="/input-group" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⊞</span> InputGroup</a
+      >
+      <a routerLink="/input-mask" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">#</span> InputMask</a
+      >
+      <a routerLink="/input-otp" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">•••</span> InputOtp</a
+      >
       <a routerLink="/button" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="nav-icon" aria-hidden="true">B</span> Button
       </a>
@@ -45,14 +83,18 @@
       <a routerLink="/input-number" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="nav-icon" aria-hidden="true">#</span> Input Number
       </a>
-      <a routerLink="/knob" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◴</span> Knob</a>
+      <a routerLink="/knob" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◴</span> Knob</a
+      >
       <a routerLink="/password" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="nav-icon" aria-hidden="true">*</span> Password
       </a>
       <a routerLink="/radio" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="nav-icon" aria-hidden="true">◉</span> Radio Button
       </a>
-      <a routerLink="/rating" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">☆</span> Rating</a>
+      <a routerLink="/rating" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">☆</span> Rating</a
+      >
       <a routerLink="/slider" routerLinkActive="active" ariaCurrentWhenActive="page">
         <span class="nav-icon" aria-hidden="true">↔</span> Slider
       </a>
@@ -149,44 +191,104 @@
     </nav>
     <p class="nav-group">File</p>
     <nav aria-label="File components">
-      <a routerLink="/file-upload" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">↑</span> FileUpload</a>
+      <a routerLink="/file-upload" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">↑</span> FileUpload</a
+      >
     </nav>
     <p class="nav-group">Menu</p>
     <nav aria-label="Menu components">
-      <a routerLink="/panel-menu" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">≡</span> PanelMenu</a>
-      <a routerLink="/tiered-menu" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">≡</span> TieredMenu</a>
-      <a routerLink="/mega-menu" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▦</span> MegaMenu</a>
-      <a routerLink="/menubar" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">☰</span> Menubar</a>
-      <a routerLink="/menu" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">☰</span> Menu</a>
-      <a routerLink="/dock" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▦</span> Dock</a>
-      <a routerLink="/context-menu" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">☷</span> ContextMenu</a>
-      <a routerLink="/breadcrumb" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">›</span> Breadcrumb</a>
+      <a routerLink="/panel-menu" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">≡</span> PanelMenu</a
+      >
+      <a routerLink="/tiered-menu" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">≡</span> TieredMenu</a
+      >
+      <a routerLink="/mega-menu" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▦</span> MegaMenu</a
+      >
+      <a routerLink="/menubar" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">☰</span> Menubar</a
+      >
+      <a routerLink="/menu" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">☰</span> Menu</a
+      >
+      <a routerLink="/dock" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▦</span> Dock</a
+      >
+      <a routerLink="/context-menu" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">☷</span> ContextMenu</a
+      >
+      <a routerLink="/breadcrumb" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">›</span> Breadcrumb</a
+      >
     </nav>
     <p class="nav-group">Chart</p>
-    <nav aria-label="Chart components"><a routerLink="/chart" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▥</span> Chart.js</a></nav>
+    <nav aria-label="Chart components">
+      <a routerLink="/chart" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▥</span> Chart.js</a
+      >
+    </nav>
     <p class="nav-group">Messages</p>
-    <nav aria-label="Messages components"><a routerLink="/toast" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▱</span> Toast</a><a routerLink="/message" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">ⓘ</span> Message</a></nav>
+    <nav aria-label="Messages components">
+      <a routerLink="/toast" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▱</span> Toast</a
+      ><a routerLink="/message" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">ⓘ</span> Message</a
+      >
+    </nav>
     <p class="nav-group">Media</p>
     <nav aria-label="Media components">
-      <a routerLink="/image-compare" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◐</span> ImageCompare</a>
-      <a routerLink="/image" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▧</span> Image</a>
-      <a routerLink="/galleria" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▧</span> Galleria</a>
-      <a routerLink="/carousel" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▧</span> Carousel</a>
+      <a routerLink="/image-compare" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◐</span> ImageCompare</a
+      >
+      <a routerLink="/image" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▧</span> Image</a
+      >
+      <a routerLink="/galleria" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▧</span> Galleria</a
+      >
+      <a routerLink="/carousel" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▧</span> Carousel</a
+      >
     </nav>
     <p class="nav-group">Misc</p>
     <nav aria-label="Misc components">
-      <a routerLink="/fluid" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">↔</span> Fluid</a>
-      <a routerLink="/focustrap" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⌗</span> FocusTrap</a>
-      <a routerLink="/classnames" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">&#123; &#125;</span> ClassNames</a>
-      <a routerLink="/bind" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">↔</span> Bind</a>
-      <a routerLink="/progress-spinner" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◌</span> ProgressSpinner</a>
-      <a routerLink="/progress-bar" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▰</span> ProgressBar</a>
-      <a routerLink="/chip" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◉</span> Chip</a>
-      <a routerLink="/block-ui" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▣</span> BlockUI</a>
-      <a routerLink="/badge" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">●</span> Badge</a>
-      <a routerLink="/avatar" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◉</span> Avatar</a>
-      <a routerLink="/auto-focus" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⌖</span> AutoFocus</a>
-      <a routerLink="/animate-on-scroll" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">↧</span> AnimateOnScroll</a>
+      <a routerLink="/fluid" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">↔</span> Fluid</a
+      >
+      <a routerLink="/focustrap" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⌗</span> FocusTrap</a
+      >
+      <a routerLink="/classnames" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">&#123; &#125;</span> ClassNames</a
+      >
+      <a routerLink="/bind" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">↔</span> Bind</a
+      >
+      <a routerLink="/progress-spinner" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◌</span> ProgressSpinner</a
+      >
+      <a routerLink="/progress-bar" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▰</span> ProgressBar</a
+      >
+      <a routerLink="/chip" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◉</span> Chip</a
+      >
+      <a routerLink="/block-ui" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">▣</span> BlockUI</a
+      >
+      <a routerLink="/badge" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">●</span> Badge</a
+      >
+      <a routerLink="/avatar" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">◉</span> Avatar</a
+      >
+      <a routerLink="/auto-focus" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">⌖</span> AutoFocus</a
+      >
+      <a routerLink="/animate-on-scroll" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><span class="nav-icon" aria-hidden="true">↧</span> AnimateOnScroll</a
+      >
     </nav>
     <div class="sidebar-note">
       <span class="status-dot"></span> Built with Angular<br /><span class="note-detail"
@@ -196,4 +298,3 @@
   </aside>
   <main id="main-content" tabindex="-1"><router-outlet /></main>
 </div>
-

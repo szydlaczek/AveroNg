@@ -39,13 +39,13 @@
 }
 .controls select {
   padding: 8px;
-  border: 1px solid #dfe7e4;
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 6px;
-  background: white;
-  color: #334b42;
+  background: var(--av-surface, white);
+  color: var(--av-text-muted, #334b42);
 }
 .controls [aria-pressed='true'] {
-  background: #e1f0e8;
+  background: var(--av-surface-hover, #e1f0e8);
 }
 .image-grid {
   display: grid;
@@ -59,7 +59,7 @@
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  background: #e6eee9;
+  background: var(--av-surface-hover, #e6eee9);
 }
 .image-grid img {
   display: block;

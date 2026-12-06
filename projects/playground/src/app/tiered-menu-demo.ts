@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvTieredMenu, AvTieredMenuItem } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvTieredMenu, AvTieredMenuItem } from 'avero-ui/tiered-menu';
 
 @Component({
   selector: 'app-tiered-menu-demo',

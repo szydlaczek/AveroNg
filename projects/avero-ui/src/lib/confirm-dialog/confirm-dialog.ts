@@ -1,4 +1,5 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { AvIdGenerator } from 'avero-ui/core';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -14,15 +15,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AvButton } from '../button/button';
+import { AvButton } from 'avero-ui/button';
 import {
   AvConfirmation,
   AvConfirmationRejectReason,
   AvConfirmationService,
   AvConfirmDialogPosition,
 } from './confirmation-service';
-
-let nextId = 0;
 
 @Component({
   selector: 'av-confirm-dialog',
@@ -115,7 +114,7 @@ let nextId = 0;
 })
 export class AvConfirmDialog {
   readonly key = input<string>();
-  readonly inputId = input(`av-confirm-dialog-${nextId++}`);
+  readonly inputId = input(inject(AvIdGenerator).next('av-confirm-dialog'));
   readonly header = input('Confirmation');
   readonly acceptLabel = input('Confirm');
   readonly rejectLabel = input('Cancel');

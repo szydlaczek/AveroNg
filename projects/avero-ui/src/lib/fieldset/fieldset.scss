@@ -6,16 +6,16 @@ fieldset {
   margin: 0;
   min-inline-size: 0;
   padding: 0 20px 20px;
-  border: 1px solid var(--av-fieldset-border, #dfe7e4);
+  border: 1px solid var(--av-fieldset-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-fieldset-radius, 10px);
-  background: var(--av-fieldset-background, white);
-  color: var(--av-fieldset-color, #334155);
+  background: var(--av-fieldset-background, var(--av-surface, white));
+  color: var(--av-fieldset-color, var(--av-text, #334155));
 }
 legend {
   padding: 0 6px;
   max-width: 100%;
   box-sizing: border-box;
-  color: var(--av-fieldset-legend-color, #334155);
+  color: var(--av-fieldset-legend-color, var(--av-text, #334155));
   font-size: 14px;
   font-weight: 600;
 }
@@ -38,10 +38,10 @@ button {
   cursor: pointer;
 }
 button:hover:not(:disabled) {
-  background: var(--av-fieldset-hover, #f1f8f5);
+  background: var(--av-fieldset-hover, var(--av-surface-hover, #f1f8f5));
 }
 button:focus-visible {
-  outline: 2px solid var(--av-fieldset-accent, #16866b);
+  outline: 2px solid var(--av-fieldset-accent, var(--av-primary, #16866b));
   outline-offset: 2px;
 }
 button:disabled {

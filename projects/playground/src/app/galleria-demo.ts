@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvGalleria, AvGalleriaPosition } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvGalleria, AvGalleriaPosition } from 'avero-ui/galleria';
 
 @Component({
   selector: 'app-galleria-demo',

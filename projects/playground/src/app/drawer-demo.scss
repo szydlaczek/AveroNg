@@ -12,13 +12,13 @@
   justify-content: space-between;
   gap: 24px;
   padding: 32px;
-  background: linear-gradient(120deg, #f0faf6, #fff);
+  background: linear-gradient(120deg, var(--av-primary-soft, #f0faf6), var(--av-surface, #fff));
 }
 .eyebrow {
   font-size: 11px;
   letter-spacing: 1.6px;
   font-weight: 700;
-  color: #39806c;
+  color: var(--av-primary, #39806c);
 }
 .field {
   display: grid;
@@ -29,12 +29,12 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px;
-  border: 1px solid #b7cec5;
+  border: 1px solid var(--av-border, #b7cec5);
   border-radius: 8px;
   font: inherit;
 }
 .field input:focus-visible {
-  outline: 2px solid #39806c;
+  outline: 2px solid var(--av-primary, #39806c);
   outline-offset: 2px;
 }
 .identity {
@@ -48,8 +48,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #e3f5ec;
-  color: #21654e;
+  background: var(--av-primary-soft, #e3f5ec);
+  color: var(--av-primary, #21654e);
   font-size: 30px;
   font-weight: 700;
 }
@@ -60,6 +60,6 @@
   max-width: 760px;
   margin: 48px auto;
   padding: 32px;
-  background: #f0faf6;
+  background: var(--av-primary-soft, #f0faf6);
   border-radius: 16px;
 }

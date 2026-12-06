@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvPassword } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvPassword } from 'avero-ui/password';
 
 @Component({
   selector: 'app-password-demo',

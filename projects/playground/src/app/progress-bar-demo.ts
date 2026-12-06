@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvProgressBar } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvProgressBar } from 'avero-ui/progress-bar';
 
 @Component({
   selector: 'app-progress-bar-demo',

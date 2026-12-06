@@ -1,4 +1,4 @@
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import {
   afterEveryRender,
   booleanAttribute,
@@ -9,7 +9,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { AvInputSize } from '../input/input';
+import type { AvInputSize } from 'avero-ui/input';
 import { NgControl } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 

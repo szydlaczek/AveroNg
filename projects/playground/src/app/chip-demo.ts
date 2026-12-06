@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvChip } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvChip } from 'avero-ui/chip';
 
 @Component({
   selector: 'app-chip-demo',

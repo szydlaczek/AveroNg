@@ -16,22 +16,22 @@ label {
 select {
   font: inherit;
   padding: 10px 14px;
-  border: 1px solid #ccd9d3;
+  border: 1px solid var(--av-border, #ccd9d3);
   border-radius: 8px;
-  background: white;
-  color: #334155;
+  background: var(--av-surface, white);
+  color: var(--av-text-strong, #334155);
 }
 .timeline-preview {
   padding: 28px 16px;
-  background: white;
-  border: 1px solid #dfe7e4;
+  background: var(--av-surface, white);
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 12px;
 }
 .event-card {
   padding: 18px;
-  border: 1px solid #e1e9e5;
+  border: 1px solid var(--av-border, #e1e9e5);
   border-radius: 10px;
-  background: #f8faf9;
+  background: var(--av-surface-muted, #f8faf9);
 }
 .event-card h3 {
   margin: 0 0 8px;
@@ -56,6 +56,6 @@ select {
   line-height: 32px;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }

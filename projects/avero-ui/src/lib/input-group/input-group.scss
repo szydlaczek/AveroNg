@@ -32,9 +32,10 @@ av-input-group > av-input-group-addon {
   min-width: var(--_av-group-height);
   min-height: var(--_av-group-height);
   padding: var(--av-input-group-addon-padding, 0 12px);
-  border: 1px solid var(--av-input-group-border, var(--av-input-border, #64748b));
-  background: var(--av-input-group-addon-background, #f1f5f9);
-  color: var(--av-input-group-addon-color, #475569);
+  border: 1px solid
+    var(--av-input-group-border, var(--av-input-border, var(--av-border-strong, #64748b)));
+  background: var(--av-input-group-addon-background, var(--av-surface-muted, #f1f5f9));
+  color: var(--av-input-group-addon-color, var(--av-text, #475569));
   font: inherit;
   font-size: var(--_av-group-font-size);
   white-space: nowrap;
@@ -48,7 +49,7 @@ av-input-group > av-input-group-addon > input:is([type='checkbox'], [type='radio
   margin: 0;
   width: 16px;
   height: 16px;
-  accent-color: var(--av-input-focus, #0f766e);
+  accent-color: var(--av-input-focus, var(--av-primary, #0f766e));
 }
 av-input-group > :is(button[avButton], a[avButton]) {
   flex: 0 0 auto;

@@ -1,15 +1,10 @@
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvFloatLabel,
-  AvIconField,
-  AvInput,
-  AvInputGroup,
-  AvInputGroupAddon,
-  AvInputIcon,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFloatLabel, AvInput } from 'avero-ui/input';
+import { AvIconField, AvInputIcon } from 'avero-ui/icon-field';
+import { AvInputGroup, AvInputGroupAddon } from 'avero-ui/input-group';
 
 @Component({
   selector: 'app-input-group-demo',

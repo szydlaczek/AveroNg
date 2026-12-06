@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvDropdown, AvDropdownOption } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDropdown, AvDropdownOption } from 'avero-ui/dropdown';
 
 @Component({
   selector: 'app-dropdown-demo',

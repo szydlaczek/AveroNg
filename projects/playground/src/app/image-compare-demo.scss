@@ -27,7 +27,7 @@ av-image-compare img {
   margin: 0 0 0 auto;
 }
 .controls [aria-pressed='true'] {
-  background: #d8eee4;
+  background: var(--av-surface-hover, #d8eee4);
 }
 .readout {
   font-variant-numeric: tabular-nums;

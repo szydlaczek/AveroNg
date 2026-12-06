@@ -7,7 +7,7 @@ label {
   display: block;
   margin-bottom: 8px;
   font-size: 14px;
-  color: var(--av-input-number-color, #334155);
+  color: var(--av-input-number-color, var(--av-text, #334155));
 }
 .field {
   display: flex;
@@ -25,7 +25,7 @@ input::-webkit-outer-spin-button {
   margin: 0;
 }
 input[aria-invalid='true'] {
-  border-color: #dc2626;
+  border-color: var(--av-danger, #dc2626);
 }
 button {
   display: inline-flex;
@@ -35,10 +35,10 @@ button {
   padding: 0;
   flex: 0 0 34px;
   height: 34px;
-  border: 1px solid var(--av-input-number-border, #cbd5e1);
+  border: 1px solid var(--av-input-number-border, var(--av-border, #cbd5e1));
   border-radius: 8px;
-  color: var(--av-input-number-accent, #0f766e);
-  background: var(--av-input-number-background, #fff);
+  color: var(--av-input-number-accent, var(--av-primary, #0f766e));
+  background: var(--av-input-number-background, var(--av-surface, #fff));
   font: inherit;
   font-size: 20px;
   cursor: pointer;
@@ -48,10 +48,10 @@ button svg {
   flex-shrink: 0;
 }
 button:hover:not(:disabled) {
-  background: #f0fdfa;
+  background: var(--av-surface-hover, #f0fdfa);
 }
 button:focus-visible {
-  outline: 2px solid var(--av-input-number-accent, #0f766e);
+  outline: 2px solid var(--av-input-number-accent, var(--av-primary, #0f766e));
   outline-offset: 2px;
 }
 button:disabled {
@@ -59,7 +59,7 @@ button:disabled {
   cursor: not-allowed;
 }
 .affix {
-  color: var(--av-input-number-color, #64748b);
+  color: var(--av-input-number-color, var(--av-text-muted, #64748b));
   font-size: 14px;
   white-space: nowrap;
 }

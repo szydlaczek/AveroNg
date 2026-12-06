@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvFloatLabel, AvInput } from 'avero-ui';
+import { AvFloatLabel, AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-component-demo',

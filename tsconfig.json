@@ -4,7 +4,8 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "avero-ui": ["./dist/avero-ui"]
+      "avero-ui": ["./dist/avero-ui"],
+      "avero-ui/*": ["./dist/avero-ui/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

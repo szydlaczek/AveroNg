@@ -25,7 +25,7 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
-import { AvInput } from '../input/input';
+import { AvInput } from 'avero-ui/input';
 
 export interface AvInputOtpChangeEvent {
   originalEvent: Event;

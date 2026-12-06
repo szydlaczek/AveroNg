@@ -8,10 +8,10 @@
   align-items: center;
   gap: 12px;
   padding: 6px;
-  border: 1px solid var(--av-menubar-border, #94b8aa);
+  border: 1px solid var(--av-menubar-border, var(--av-border, #94b8aa));
   border-radius: var(--av-menubar-radius, 10px);
-  background: var(--av-menubar-background, #fff);
-  color: var(--av-menubar-color, #24443a);
+  background: var(--av-menubar-background, var(--av-surface, #fff));
+  color: var(--av-menubar-color, var(--av-text, #24443a));
   font:
     14px/1.5 system-ui,
     sans-serif;
@@ -57,11 +57,11 @@ ul {
 [role='menuitem'][aria-expanded='true'],
 [role='menuitem']:focus-visible,
 .toggle:hover {
-  background: var(--av-menubar-hover, #edf6f2);
+  background: var(--av-menubar-hover, var(--av-surface-hover, #edf6f2));
 }
 [role='menuitem']:focus-visible,
 .toggle:focus-visible {
-  outline: 2px solid var(--av-menubar-focus, #0f766e);
+  outline: 2px solid var(--av-menubar-focus, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 [aria-disabled='true'] {
@@ -74,10 +74,10 @@ ul {
 .badge {
   border-radius: 5px;
   padding: 1px 6px;
-  background: #e4f2ed;
+  background: var(--av-primary-soft, #e4f2ed);
 }
 small {
-  color: #52685e;
+  color: var(--av-text, #52685e);
   white-space: nowrap;
 }
 .chevron {
@@ -101,15 +101,15 @@ small {
   overflow-y: auto;
   box-sizing: border-box;
   padding: 5px;
-  background: var(--av-menubar-background, #fff);
-  border: 1px solid var(--av-menubar-border, #94b8aa);
+  background: var(--av-menubar-background, var(--av-surface, #fff));
+  border: 1px solid var(--av-menubar-border, var(--av-border, #94b8aa));
   border-radius: var(--av-menubar-radius, 10px);
-  box-shadow: 0 10px 35px #173b2926;
+  box-shadow: 0 10px 35px var(--av-shadow-color, #173b2926);
 }
 .separator {
   height: 1px;
   margin: 5px;
-  background: var(--av-menubar-border, #94b8aa);
+  background: var(--av-menubar-border, var(--av-surface-active, #94b8aa));
 }
 .root-menu > .separator {
   width: 1px;
@@ -132,10 +132,10 @@ small {
     z-index: 1100;
     max-height: 70dvh;
     overflow-y: auto;
-    background: var(--av-menubar-background, #fff);
-    border: 1px solid var(--av-menubar-border, #94b8aa);
+    background: var(--av-menubar-background, var(--av-surface, #fff));
+    border: 1px solid var(--av-menubar-border, var(--av-border, #94b8aa));
     border-radius: var(--av-menubar-radius, 10px);
-    box-shadow: 0 10px 35px #173b2926;
+    box-shadow: 0 10px 35px var(--av-shadow-color, #173b2926);
   }
   .root-menu.mobile-open {
     display: block;
@@ -151,7 +151,7 @@ small {
     max-width: none;
     margin-left: 12px;
     border: 0;
-    border-left: 1px solid var(--av-menubar-border, #94b8aa);
+    border-left: 1px solid var(--av-menubar-border, var(--av-border, #94b8aa));
     border-radius: 0;
     box-shadow: none;
     overflow: visible;

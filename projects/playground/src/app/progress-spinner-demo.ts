@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvProgressSpinner } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvProgressSpinner } from 'avero-ui/progress-spinner';
 
 @Component({
   selector: 'app-progress-spinner-demo',

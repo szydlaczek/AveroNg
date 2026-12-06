@@ -29,11 +29,16 @@ import { AvButton, AvInput } from '@gszydlo/avero-ui';
 export class Example {
   readonly name = signal('');
 }`;
-  protected readonly theme = `/* Add to your application's global stylesheet. */
+  protected readonly theme = `/* Optional: add the shared palette in styles.scss. */
+@use '@gszydlo/avero-ui/styles/theme';
+
+/* Set data-theme="dark" on <html> for the dark palette. */
+/* document.documentElement.dataset.theme = 'dark'; */
+
+/* Customize shared colors or individual components. */
 :root {
-  --av-input-focus: #0f766e;
+  --av-primary: #0f766e;
   --av-input-radius: 8px;
-  --av-input-border: #cbd5e1;
 }
 
 /* Override a single field. */

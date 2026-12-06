@@ -3,11 +3,11 @@
   overflow: auto;
   margin-top: 18px;
   padding: 24px;
-  background: #f6faf8;
+  background: var(--av-surface-muted, #f6faf8);
   overscroll-behavior: contain;
 }
 .scroll-demo:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--av-primary, #0f766e);
   outline-offset: 3px;
 }
 .scroll-intro {
@@ -21,7 +21,7 @@
 .eyebrow {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-weight: 650;
 }
 .scroll-intro h3 {
@@ -36,7 +36,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #0f766e;
+  background: var(--av-primary-solid, #0f766e);
   color: white;
   font-size: 24px;
 }
@@ -50,9 +50,9 @@
 .motion-card,
 .stat-card {
   padding: 24px 16px;
-  border: 1px solid #dbe7e0;
+  border: 1px solid var(--av-border, #dbe7e0);
   border-radius: 12px;
-  background: white;
+  background: var(--av-surface, white);
   text-align: center;
 }
 .card-icon {
@@ -61,8 +61,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #e2f2e9;
-  color: #0f766e;
+  background: var(--av-primary-soft, #e2f2e9);
+  color: var(--av-primary, #0f766e);
   font-size: 24px;
 }
 h3 {
@@ -78,11 +78,11 @@ h3 {
   height: 330px;
   display: grid;
   place-items: center;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
   font-size: 12px;
 }
 .stat-card {
-  background: #0f766e;
+  background: var(--av-primary-solid, #0f766e);
   color: white;
   border: 0;
 }
@@ -99,7 +99,7 @@ h3 {
   display: grid;
   place-items: center;
   font-size: 12px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
 }
 .once-preview {
   padding: 32px;
@@ -112,7 +112,7 @@ h3 {
 }
 .once-card > span {
   font-size: 44px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 .once-card h3 {
   margin: 0;
@@ -126,7 +126,7 @@ h3 {
   justify-content: space-between;
   gap: 12px;
   font-size: 12px;
-  color: #62746f;
+  color: var(--av-text-muted, #62746f);
 }
 .controls label {
   display: flex;
@@ -142,12 +142,12 @@ h3 {
   display: grid;
   place-items: center;
   font-size: 12px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
 }
 .event-card {
   padding: 28px;
   border-radius: 12px;
-  background: #e2f2e9;
+  background: var(--av-primary-soft, #e2f2e9);
 }
 .event-card h3 {
   margin: 0;

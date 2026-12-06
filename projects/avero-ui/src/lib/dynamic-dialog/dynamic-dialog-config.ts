@@ -1,4 +1,4 @@
-import { AvDialogPosition } from '../dialog/dialog';
+import type { AvDialogPosition } from 'avero-ui/dialog';
 
 /** Injectable configuration, scoped to one dynamic dialog. */
 export class AvDynamicDialogConfig<D = unknown> {

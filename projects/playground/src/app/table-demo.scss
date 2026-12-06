@@ -16,31 +16,31 @@
 select {
   font: inherit;
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--av-border, #cbd5e1);
   border-radius: 8px;
-  background: white;
-  color: #334155;
+  background: var(--av-surface, white);
+  color: var(--av-text-strong, #334155);
 }
 .stock {
   display: inline-block;
   white-space: nowrap;
   padding: 4px 8px;
   border-radius: 5px;
-  background: #e5f4ed;
-  color: #276349;
+  background: var(--av-success-soft, #e5f4ed);
+  color: var(--av-success, #276349);
   font-size: 12px;
   font-weight: 600;
 }
 .stock.unavailable {
-  background: #fff0de;
-  color: #8a591e;
+  background: var(--av-warning-soft, #fff0de);
+  color: var(--av-warning, #8a591e);
 }
 .price {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 article {

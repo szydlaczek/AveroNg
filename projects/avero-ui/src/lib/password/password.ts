@@ -1,4 +1,4 @@
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { AvInput, AvInputSize } from '../input/input';
+import { AvInput, AvInputSize } from 'avero-ui/input';
 
 export type AvPasswordStrength = 'empty' | 'weak' | 'medium' | 'strong';
 

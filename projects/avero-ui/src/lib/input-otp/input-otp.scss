@@ -7,7 +7,7 @@
   margin-bottom: 8px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--av-input-color, #0f172a);
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
 }
 .fields {
   display: flex;
@@ -32,8 +32,8 @@
   width: var(--av-input-otp-width, 48px);
 }
 .filled {
-  --av-input-background: var(--av-input-otp-filled-background, #f1f5f9);
+  --av-input-background: var(--av-input-otp-filled-background, var(--av-surface-muted, #f1f5f9));
 }
 .separator {
-  color: var(--av-input-otp-separator-color, #64748b);
+  color: var(--av-input-otp-separator-color, var(--av-text-muted, #64748b));
 }

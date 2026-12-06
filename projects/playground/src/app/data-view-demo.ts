@@ -2,14 +2,9 @@ import { Component, computed, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvDataView,
-  AvDataViewItem,
-  AvDataViewLayout,
-  AvDataViewPageEvent,
-  AvInput,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDataView, AvDataViewItem, AvDataViewLayout, AvDataViewPageEvent } from 'avero-ui/data-view';
+import { AvInput } from 'avero-ui/input';
 @Component({
   selector: 'app-data-view-demo',
   imports: [AvDataView, AvDataViewItem, AvButton, AvInput, FormsModule, RouterLink, CurrencyPipe],

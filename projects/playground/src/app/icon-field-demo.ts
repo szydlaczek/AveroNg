@@ -2,7 +2,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvFloatLabel, AvIconField, AvInput, AvInputIcon } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFloatLabel, AvInput } from 'avero-ui/input';
+import { AvIconField, AvInputIcon } from 'avero-ui/icon-field';
 
 @Component({
   selector: 'app-icon-field-demo',

@@ -90,7 +90,7 @@ export class AvAccordion {
   standalone: true,
   template: '<ng-content />',
   styles:
-    ':host { display: block; border-top: 1px solid var(--av-accordion-border, #dfe7e4); } :host(:first-of-type) { border-top: 0; }',
+    ':host { display: block; border-top: 1px solid var(--av-accordion-border, var(--av-border, #dfe7e4)); } :host(:first-of-type) { border-top: 0; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvAccordionPanel {
@@ -163,7 +163,7 @@ export class AvAccordionLazy {
       padding: 0 20px 20px;
       line-height: 1.7;
       font-size: 14px;
-      color: var(--av-accordion-content-color, #64748b);
+      color: var(--av-accordion-content-color, var(--av-text-muted, #64748b));
     }
     :host([hidden]) {
       display: none;

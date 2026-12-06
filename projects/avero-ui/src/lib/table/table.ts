@@ -82,6 +82,7 @@ export class AvTable<T> {
   readonly onPageChange = output<AvTablePageEvent>();
   protected readonly cell = contentChild<AvTableCell<T>>(AvTableCell);
   private readonly requestedSort = signal<AvTableSortEvent<T> | null>(null);
+  private readonly collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
   protected readonly sorting = computed(() => {
     const sort = this.requestedSort();
     return sort && this.columns().some((column) => column.field === sort.field && column.sortable)
@@ -148,7 +149,7 @@ export class AvTable<T> {
     if (typeof a === 'number' && typeof b === 'number')
       return (Number.isNaN(a) ? 0 : a) - (Number.isNaN(b) ? 0 : b);
     if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
-    return String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' });
+    return this.collator.compare(String(a), String(b));
   }
   protected sort(column: AvTableColumn<T>): void {
     if (this.loading() || !column.sortable) return;

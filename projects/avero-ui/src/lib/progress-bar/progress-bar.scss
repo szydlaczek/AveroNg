@@ -4,14 +4,14 @@
   height: var(--av-progress-bar-height, 24px);
   overflow: hidden;
   border-radius: var(--av-progress-bar-radius, 8px);
-  background: var(--av-progress-bar-background, #e6eeea);
+  background: var(--av-progress-bar-background, var(--av-surface-muted, #e6eeea));
   isolation: isolate;
 }
 .fill {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  background: var(--av-progress-bar-fill, #15734f);
+  background: var(--av-progress-bar-fill, var(--av-primary-solid, #15734f));
   transition: width 250ms ease;
 }
 .label {
@@ -19,20 +19,34 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--av-progress-bar-label-color, white);
+  color: var(--av-progress-bar-label-color, var(--av-on-solid, white));
   line-height: 1.2;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
-  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 3px #000;
   white-space: nowrap;
 }
-:host.indeterminate .fill { width: 40%; animation: progress 1.6s ease-in-out infinite; }
+:host.indeterminate .fill {
+  width: 40%;
+  animation: progress 1.6s ease-in-out infinite;
+}
 @keyframes progress {
-  from { inset-inline-start: -40%; }
-  to { inset-inline-start: 100%; }
+  from {
+    inset-inline-start: -40%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fill { transition: none; }
-  :host.indeterminate .fill { animation: none; inset-inline-start: 30%; }
+  .fill {
+    transition: none;
+  }
+  :host.indeterminate .fill {
+    animation: none;
+    inset-inline-start: 30%;
+  }
 }

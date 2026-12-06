@@ -1,4 +1,4 @@
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type AvInputSize = 'sm' | 'md' | 'lg';

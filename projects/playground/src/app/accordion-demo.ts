@@ -1,15 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvAccordion,
-  AvAccordionPanel,
-  AvAccordionHeader,
-  AvAccordionContent,
-  AvAccordionLazy,
-  AvAccordionValue,
-  AvButton,
-  AvInput,
-} from 'avero-ui';
+import { AvAccordion, AvAccordionPanel, AvAccordionHeader, AvAccordionContent, AvAccordionLazy, AvAccordionValue } from 'avero-ui/accordion';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-accordion-demo',

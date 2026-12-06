@@ -150,6 +150,28 @@ describe('AvTable', () => {
     expect(names()).toEqual(['Alpha', 'Beta']);
     expect(root.querySelectorAll('th')[1].getAttribute('aria-sort')).toBe('none');
   });
+  it('sorts natural numbers, case and accents without mutating the source collection', async () => {
+    const { fixture, host, click, names } = await setup();
+    const items = ['Item 10', 'item 2', 'Éclair', 'eclair', 'Item 1'].map((name) => ({
+      name,
+      amount: null,
+    }));
+    host.items.set(items);
+    host.paginate.set(false);
+    await fixture.whenStable();
+    await click('th:first-child button');
+    expect(names()).toEqual(['Éclair', 'eclair', 'Item 1', 'item 2', 'Item 10']);
+    await click('th:first-child button');
+    expect(names()).toEqual(['Item 10', 'item 2', 'Item 1', 'Éclair', 'eclair']);
+    expect(host.items()).toEqual(items);
+    expect(items.map((item) => item.name)).toEqual([
+      'Item 10',
+      'item 2',
+      'Éclair',
+      'eclair',
+      'Item 1',
+    ]);
+  });
   it('resets pages on new data and page size, and supports unpaginated data', async () => {
     const { fixture, host, click, names, root } = await setup();
     await click('[aria-label="Last page"]');

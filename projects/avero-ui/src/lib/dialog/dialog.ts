@@ -1,4 +1,5 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { AvIdGenerator } from 'avero-ui/core';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -13,7 +14,7 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
-import { AvButton } from '../button/button';
+import { AvButton } from 'avero-ui/button';
 
 export type AvDialogPosition =
   | 'center'
@@ -25,7 +26,6 @@ export type AvDialogPosition =
   | 'topright'
   | 'bottomleft'
   | 'bottomright';
-let nextId = 0;
 
 /** A controlled overlay with native modal focus management and projected content. */
 @Component({
@@ -108,7 +108,7 @@ let nextId = 0;
 export class AvDialog {
   readonly visible = model(false);
   readonly maximized = model(false);
-  readonly inputId = input(`av-dialog-${nextId++}`);
+  readonly inputId = input(inject(AvIdGenerator).next('av-dialog'));
   readonly header = input('');
   readonly ariaLabel = input<string>();
   readonly modal = input(false);

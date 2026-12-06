@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvInput, AvTooltip, AvTooltipPosition, AvTooltipOptions } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
+import { AvTooltip, AvTooltipPosition, AvTooltipOptions } from 'avero-ui/tooltip';
 
 @Component({
   selector: 'app-tooltip-demo',

@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvFocusTrap } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFocusTrap } from 'avero-ui/focus-trap';
 
 @Component({
   selector: 'app-focus-trap-demo',

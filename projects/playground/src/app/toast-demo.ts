@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvToast, AvToastService, AvToastPosition, AvMessageSeverity } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvToast, AvToastService, AvToastPosition } from 'avero-ui/toast';
+import { AvMessageSeverity } from 'avero-ui/message';
 @Component({
   selector: 'app-toast-demo',
   imports: [RouterLink, AvButton, AvToast],

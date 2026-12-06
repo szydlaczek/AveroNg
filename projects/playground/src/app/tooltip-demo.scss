@@ -1,7 +1,7 @@
 .hero {
   padding: 36px 24px;
   text-align: center;
-  background: linear-gradient(120deg, #eff9f3, #fff);
+  background: linear-gradient(120deg, var(--av-surface-muted, #eff9f3), var(--av-surface, #fff));
 }
 .hero h3 {
   margin: 12px 0 24px;
@@ -10,7 +10,7 @@
 .eyebrow {
   font-size: 10px;
   letter-spacing: 1.5px;
-  color: #39806c;
+  color: var(--av-primary, #39806c);
   font-weight: 700;
 }
 .actions {
@@ -44,7 +44,7 @@
 }
 .status-tip > span {
   font-size: 24px;
-  color: #a1e4bb;
+  color: var(--av-inverse-text, #a1e4bb);
 }
 .status-tip div {
   display: grid;

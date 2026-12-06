@@ -1,7 +1,7 @@
 .action-preview {
   padding: 40px 24px;
   text-align: center;
-  background: linear-gradient(135deg, #f5faf7, #fff);
+  background: linear-gradient(135deg, var(--av-surface-muted, #f5faf7), var(--av-surface, #fff));
 }
 .project-mark,
 .confirmation-mark {
@@ -11,8 +11,8 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: #e0f2e9;
-  color: #0f766e;
+  background: var(--av-primary-soft, #e0f2e9);
+  color: var(--av-primary, #0f766e);
   font-size: 30px;
 }
 h3 {
@@ -28,7 +28,7 @@ h3 {
 }
 .event-status {
   min-height: 24px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 .position-preview,
@@ -58,7 +58,7 @@ h3 {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
 }
 .headless-content {
   padding: 12px 0;

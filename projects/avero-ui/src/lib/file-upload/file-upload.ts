@@ -14,7 +14,7 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
-import { AvButton } from '../button/button';
+import { AvButton } from 'avero-ui/button';
 
 export interface AvFileSelectEvent {
   originalEvent: Event;

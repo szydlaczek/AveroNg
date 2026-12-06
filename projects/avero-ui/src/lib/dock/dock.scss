@@ -26,8 +26,8 @@ ul {
   padding: 12px;
   list-style: none;
   box-sizing: border-box;
-  background: var(--av-dock-background, #fff);
-  border: 1px solid var(--av-dock-border, #94b8aa);
+  background: var(--av-dock-background, var(--av-surface, #fff));
+  border: 1px solid var(--av-dock-border, var(--av-border, #94b8aa));
   border-radius: var(--av-dock-radius, 16px);
 }
 :host([data-position='left']) ul,
@@ -48,18 +48,18 @@ a {
   box-sizing: border-box;
   padding: 10px;
   border-radius: 10px;
-  color: var(--av-dock-color, #24443a);
+  color: var(--av-dock-color, var(--av-text, #24443a));
   font: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 a:hover:not([aria-disabled='true']),
 a:focus-visible {
-  background: var(--av-dock-hover, #edf6f2);
+  background: var(--av-dock-hover, var(--av-surface-hover, #edf6f2));
 }
 a:focus-visible,
 ul:focus-visible {
-  outline: 3px solid var(--av-dock-focus, #0f766e);
+  outline: 3px solid var(--av-dock-focus, var(--av-primary, #0f766e));
   outline-offset: 2px;
 }
 [aria-disabled='true'] {

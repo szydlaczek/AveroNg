@@ -1,12 +1,33 @@
 # AveroUi
 
+## Color themes
+
+Import the shared theme once in your global stylesheet:
+
+```scss
+@use 'avero-ui/styles/theme';
+```
+
+Light is the default. Set `data-theme="dark"` on the `<html>` element for the
+graphite dark palette, and remove it or use `data-theme="light"` to return to light.
+Shared semantic tokens such as `--av-surface`, `--av-text`, `--av-border` and
+`--av-primary` theme components consistently. Existing component-specific tokens
+(for example `--av-card-background`) take precedence. Apply the attribute on
+`<html>` so tooltips and dynamically created dialogs receive the same theme.
+
 ## InputOtp
 
 Import `AvInputOtp` with `FormsModule` or `ReactiveFormsModule`.
 
 ```html
-<av-input-otp inputId="code" label="Verification code" [length]="6"
-  integerOnly [(ngModel)]="code" [separatorAfter]="3" />
+<av-input-otp
+  inputId="code"
+  label="Verification code"
+  [length]="6"
+  integerOnly
+  [(ngModel)]="code"
+  [separatorAfter]="3"
+/>
 ```
 
 `inputId` and `label` are required. `length` defaults to 4 and is clamped to 1–32.
@@ -39,8 +60,14 @@ when changing its meaning. See `/input-otp` for working examples.
 Import `AvInputMask` with `FormsModule` or `ReactiveFormsModule`.
 
 ```html
-<av-input-mask inputId="phone" label="Phone" mask="(999) 999-9999"
-  [(ngModel)]="phone" showClear inputmode="tel" />
+<av-input-mask
+  inputId="phone"
+  label="Phone"
+  mask="(999) 999-9999"
+  [(ngModel)]="phone"
+  showClear
+  inputmode="tel"
+/>
 ```
 
 `9` accepts digits, `a` ASCII letters, `*` either; other characters are literals.
@@ -161,9 +188,16 @@ Input theme tokens apply, plus `--av-color-picker-background`,
 Import `AvCascadeSelect` with `FormsModule` or `ReactiveFormsModule`.
 
 ```html
-<av-cascade-select inputId="city" label="City" [options]="countries"
-  optionLabel="cname" optionGroupLabel="name"
-  [optionGroupChildren]="['states', 'cities']" [(ngModel)]="city" showClear />
+<av-cascade-select
+  inputId="city"
+  label="City"
+  [options]="countries"
+  optionLabel="cname"
+  optionGroupLabel="name"
+  [optionGroupChildren]="['states', 'cities']"
+  [(ngModel)]="city"
+  showClear
+/>
 ```
 
 Options can use arbitrary nested objects; list child property names in hierarchy
@@ -260,9 +294,13 @@ Theme tokens: `--av-fieldset-background`, `--av-fieldset-border`,
 Import `AvSplitter` and `AvSplitterPanel` from `avero-ui`.
 
 ```html
-<av-splitter inputId="workspace" style="height: 300px"
-  [(panelSizes)]="sizes" [minSizes]="[15, 25]"
-  [separatorLabels]="['Resize navigation']">
+<av-splitter
+  inputId="workspace"
+  style="height: 300px"
+  [(panelSizes)]="sizes"
+  [minSizes]="[15, 25]"
+  [separatorLabels]="['Resize navigation']"
+>
   <ng-template avSplitterPanel>Navigation</ng-template>
   <ng-template avSplitterPanel>Workspace</ng-template>
 </av-splitter>
@@ -797,9 +835,15 @@ the panel is appended to the document body. Examples are available at `/tooltip`
 Import `AvFileUpload` in your standalone component:
 
 ```html
-<av-file-upload url="/api/upload" name="documents[]" [multiple]="true"
-  accept="image/*,.pdf" [maxFileSize]="5000000" [fileLimit]="5"
-  (onUpload)="uploaded($event)" />
+<av-file-upload
+  url="/api/upload"
+  name="documents[]"
+  [multiple]="true"
+  accept="image/*,.pdf"
+  [maxFileSize]="5000000"
+  [fileLimit]="5"
+  (onUpload)="uploaded($event)"
+/>
 ```
 
 `mode` is `advanced` (default, includes drag and drop) or `basic`. `auto` starts

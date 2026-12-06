@@ -1,13 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvChart,
-  AvChartData,
-  AvChartOptions,
-  AvChartSelectEvent,
-  AvChartType,
-} from 'avero-ui';
+import { ThemeService } from './theme.service';
+import { AvButton } from 'avero-ui/button';
+import { AvChart, AvChartData, AvChartOptions, AvChartSelectEvent, AvChartType } from 'avero-ui/chart';
 
 interface Example {
   id: string;
@@ -51,6 +46,7 @@ const share: AvChartData = {
   styleUrls: ['./component-demo.scss', './chart-demo.scss'],
 })
 export class ChartDemo {
+  private readonly theme = inject(ThemeService);
   protected readonly status = signal('Select a bar to inspect its value.');
   protected readonly basic = signal<AvChartData>({
     labels: ['Q1', 'Q2', 'Q3', 'Q4'],
@@ -63,8 +59,13 @@ export class ChartDemo {
       },
     ],
   });
-  protected readonly basicOptions = cartesian;
-  protected readonly examples: Example[] = [
+  private readonly themedBasicOptions = computed(() =>
+    this.chartOptions(cartesian, 'bar', this.theme.theme() === 'dark'),
+  );
+  protected get basicOptions(): AvChartOptions {
+    return this.themedBasicOptions();
+  }
+  private readonly exampleDefinitions: Example[] = [
     {
       id: 'pie',
       title: 'Pie',
@@ -240,6 +241,58 @@ export class ChartDemo {
       options: cartesian,
     },
   ];
+  private readonly themedExamples = computed(() => {
+    const dark = this.theme.theme() === 'dark';
+    return this.exampleDefinitions.map((example) => ({
+      ...example,
+      options: this.chartOptions(example.options, example.type, dark),
+    }));
+  });
+  protected get examples(): Example[] {
+    return this.themedExamples();
+  }
+
+  // Canvas colors need concrete values; CSS variables cannot color Chart.js labels and grids.
+  private chartOptions(base: AvChartOptions, type: AvChartType, dark: boolean): AvChartOptions {
+    const text = dark ? '#a1a1aa' : '#64748b';
+    const grid = dark ? '#303036' : '#dfe7e4';
+    const surface = dark ? '#18181b' : '#ffffff';
+    const radial = type === 'radar' || type === 'polarArea';
+    const axes = radial ? ['r'] : type === 'pie' || type === 'doughnut' ? [] : ['x', 'y'];
+    const scales = { ...base.scales };
+    for (const name of new Set([...Object.keys(scales), ...axes])) {
+      const scale = scales[name] ?? {};
+      scales[name] = {
+        ...scale,
+        border: { color: grid, ...('border' in scale ? scale.border : {}) },
+        grid: { color: grid, ...scale.grid },
+        ticks: { color: text, backdropColor: surface, ...scale.ticks },
+        title: { color: text, ...('title' in scale ? scale.title : {}) },
+        ...(name === 'r'
+          ? {
+              angleLines: { color: grid, ...('angleLines' in scale ? scale.angleLines : {}) },
+              pointLabels: { color: text, ...('pointLabels' in scale ? scale.pointLabels : {}) },
+            }
+          : {}),
+      };
+    }
+    return {
+      ...base,
+      color: text,
+      borderColor: surface,
+      plugins: {
+        ...base.plugins,
+        legend: {
+          ...base.plugins?.legend,
+          labels: { color: text, ...base.plugins?.legend?.labels },
+        },
+        title: { color: text, ...base.plugins?.title },
+        subtitle: { color: text, ...base.plugins?.subtitle },
+      },
+      scales,
+    };
+  }
+
   protected updateData(): void {
     this.basic.update((data) => ({
       ...data,

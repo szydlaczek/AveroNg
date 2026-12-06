@@ -5,11 +5,11 @@
 }
 .status {
   padding: 16px;
-  border-left: 3px solid #0f766e;
-  background: #edf6f2;
+  border-left: 3px solid var(--av-primary, #0f766e);
+  background: var(--av-primary-soft, #edf6f2);
 }
 .brand {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 24px;
 }
 .custom-label {
@@ -20,7 +20,7 @@
 }
 .count,
 .avatar {
-  background: #e4f2ed;
+  background: var(--av-primary-soft, #e4f2ed);
   border-radius: 20px;
   padding: 2px 8px;
 }

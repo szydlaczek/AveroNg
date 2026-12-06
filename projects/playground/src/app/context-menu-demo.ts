@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvContextMenu, AvContextMenuItem } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvContextMenu, AvContextMenuItem } from 'avero-ui/context-menu';
 
 @Component({
   selector: 'app-context-menu-demo',

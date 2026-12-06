@@ -78,6 +78,7 @@ export class AvTree<T = unknown> {
   protected readonly renderer = contentChild<AvTreeNodeTemplate<T>>(AvTreeNodeTemplate);
   protected readonly tree = viewChild<ElementRef<HTMLElement>>('tree');
   private readonly focusedKey = signal<string | null>(null);
+  private readonly expandedKeySet = computed(() => new Set(this.expandedKeys()));
   protected readonly rows = computed(() => {
     const result: TreeRow<T>[] = [];
     const visit = (nodes: readonly AvTreeNode<T>[], level: number, parent: string | null) => {
@@ -96,9 +97,10 @@ export class AvTree<T = unknown> {
   constructor() {
     afterRenderEffect(() => {
       const index = this.activeIndex();
-      if (index >= 0)
-        this.tree()
-          ?.nativeElement.querySelectorAll<HTMLElement>('[role="treeitem"]')
+      const tree = this.tree()?.nativeElement;
+      if (index >= 0 && tree && tree.ownerDocument.activeElement === tree)
+        tree
+          .querySelectorAll<HTMLElement>('[role="treeitem"]')
           [index]?.scrollIntoView?.({ block: 'nearest' });
     });
   }
@@ -106,7 +108,7 @@ export class AvTree<T = unknown> {
     return !!node.children?.length || node.leaf === false;
   }
   protected expanded(node: AvTreeNode<T>): boolean {
-    return this.branch(node) && this.expandedKeys().includes(node.key);
+    return this.branch(node) && this.expandedKeySet().has(node.key);
   }
   protected blocked(node: AvTreeNode<T>): boolean {
     return this.disabled() || this.loading() || !!node.disabled;

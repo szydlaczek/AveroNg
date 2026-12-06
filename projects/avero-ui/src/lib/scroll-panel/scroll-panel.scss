@@ -18,7 +18,7 @@
   display: none;
 }
 .viewport:focus-visible {
-  outline: 2px solid var(--av-scroll-panel-focus, #16866b);
+  outline: 2px solid var(--av-scroll-panel-focus, var(--av-primary, #16866b));
   outline-offset: -2px;
 }
 .content {
@@ -28,7 +28,7 @@
 .track {
   position: absolute;
   border-radius: var(--av-scroll-panel-bar-radius, 8px);
-  background: var(--av-scroll-panel-track-background, #edf3f0);
+  background: var(--av-scroll-panel-track-background, var(--av-surface-muted, #edf3f0));
 }
 .track[hidden] {
   display: none;
@@ -48,7 +48,7 @@
 .thumb {
   position: absolute;
   border-radius: inherit;
-  background: var(--av-scroll-panel-bar-background, #b7cbc2);
+  background: var(--av-scroll-panel-bar-background, var(--av-border-strong, #b7cbc2));
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -61,13 +61,13 @@
 }
 .thumb:hover,
 .thumb:focus-visible {
-  background: var(--av-scroll-panel-bar-hover, #16866b);
+  background: var(--av-scroll-panel-bar-hover, var(--av-primary-solid, #16866b));
 }
 .thumb:active {
   cursor: grabbing;
 }
 .thumb:focus-visible {
-  outline: 2px solid var(--av-scroll-panel-focus, #16866b);
+  outline: 2px solid var(--av-scroll-panel-focus, var(--av-primary, #16866b));
   outline-offset: 1px;
 }
 @media (forced-colors: active) {

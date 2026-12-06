@@ -2,7 +2,7 @@
   display: inline-block;
   max-width: 100%;
   font-family: inherit;
-  color: var(--av-input-color, #0f172a);
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
 }
 .label {
   margin-bottom: 8px;
@@ -23,9 +23,9 @@ input {
   gap: 10px;
   height: 40px;
   padding: 6px 10px;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, var(--av-border, #cbd5e1));
   border-radius: var(--av-input-radius, 8px);
-  background: var(--av-input-background, #fff);
+  background: var(--av-input-background, var(--av-surface, #fff));
   color: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -52,14 +52,20 @@ input {
   box-sizing: border-box;
 }
 .swatch.empty {
-  background-image: linear-gradient(135deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%);
+  background-image: linear-gradient(
+    135deg,
+    transparent 46%,
+    var(--av-surface, #fff) 47%,
+    var(--av-surface, #fff) 53%,
+    transparent 54%
+  );
 }
 .trigger:hover:not(:disabled) {
-  border-color: var(--av-input-hover-border, #94a3b8);
+  border-color: var(--av-input-hover-border, var(--av-border-strong, #94a3b8));
 }
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--av-input-focus, #0f766e);
+  outline: 2px solid var(--av-input-focus, var(--av-primary, #0f766e));
   outline-offset: 2px;
 }
 .panel {
@@ -70,10 +76,13 @@ input:focus-visible {
   box-sizing: border-box;
   width: 280px;
   padding: 16px;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, var(--av-border, #cbd5e1));
   border-radius: var(--av-input-radius, 8px);
-  background: var(--av-color-picker-background, var(--av-input-background, #fff));
-  box-shadow: 0 8px 24px #0f172a1a;
+  background: var(
+    --av-color-picker-background,
+    var(--av-input-background, var(--av-surface, #fff))
+  );
+  box-shadow: 0 8px 24px var(--av-shadow-color, #0f172a1a);
   overflow: auto;
 }
 .panel.above {
@@ -102,7 +111,7 @@ input:focus-visible {
   height: 12px;
   box-sizing: border-box;
   transform: translate(-50%, -50%);
-  border: 2px solid #fff;
+  border: 2px solid var(--av-control-thumb, #fff);
   border-radius: 50%;
   box-shadow: 0 0 0 1px #0008;
   pointer-events: none;
@@ -115,14 +124,14 @@ input:focus-visible {
   gap: 8px;
 }
 .channel-label span {
-  color: var(--av-input-placeholder, #64748b);
+  color: var(--av-input-placeholder, var(--av-text-muted, #64748b));
 }
 input[type='range'] {
   display: block;
   width: 100%;
   margin: 0;
   height: 16px;
-  accent-color: var(--av-color-picker-accent, #0f766e);
+  accent-color: var(--av-color-picker-accent, var(--av-primary, #0f766e));
   cursor: pointer;
 }
 input.hue {
@@ -135,7 +144,7 @@ input.hue {
   appearance: none;
   height: 18px;
   width: 10px;
-  border: 2px solid #fff;
+  border: 2px solid var(--av-control-thumb, #fff);
   border-radius: 4px;
   background: transparent;
   box-shadow: 0 0 0 1px #0008;
@@ -143,7 +152,7 @@ input.hue {
 .hue::-moz-range-thumb {
   height: 16px;
   width: 8px;
-  border: 2px solid #fff;
+  border: 2px solid var(--av-control-thumb, #fff);
   border-radius: 4px;
   background: transparent;
   box-shadow: 0 0 0 1px #0008;
@@ -157,9 +166,9 @@ input.hue {
   width: 100%;
   min-width: 0;
   padding: 7px 9px;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, var(--av-border, #cbd5e1));
   border-radius: 5px;
-  background: var(--av-input-background, #fff);
+  background: var(--av-input-background, var(--av-surface, #fff));
   color: inherit;
   font-size: 13px;
 }
@@ -169,8 +178,8 @@ input.hue {
   padding: 8px;
   border: 0;
   border-radius: 5px;
-  background: var(--av-color-picker-accent, #0f766e);
-  color: var(--av-color-picker-button-color, #fff);
+  background: var(--av-color-picker-accent, var(--av-primary-solid, #0f766e));
+  color: var(--av-color-picker-button-color, var(--av-on-solid, #fff));
   cursor: pointer;
   font-size: 13px;
 }
@@ -183,5 +192,5 @@ input.hue {
 }
 .is-invalid .trigger,
 .is-invalid .panel {
-  border-color: var(--av-color-picker-invalid, #b91c1c);
+  border-color: var(--av-color-picker-invalid, var(--av-danger, #b91c1c));
 }

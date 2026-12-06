@@ -23,7 +23,8 @@ export type AvTabValue = string | number;
 @Component({
   selector: 'av-tabs',
   template: '<ng-content />',
-  styles: ':host { display: block; min-width: 0; color: var(--av-tabs-color, #334155); }',
+  styles:
+    ':host { display: block; min-width: 0; color: var(--av-tabs-color, var(--av-text, #334155)); }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvTabs {
@@ -179,7 +180,7 @@ export class AvTab implements OnInit {
   selector: 'av-tab-panels',
   template: '<ng-content />',
   styles:
-    ':host { display: block; padding: var(--av-tabs-panel-padding, 24px); background: var(--av-tabs-background, white); }',
+    ':host { display: block; padding: var(--av-tabs-panel-padding, 24px); background: var(--av-tabs-background, var(--av-surface, white)); }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvTabPanels {}
@@ -203,7 +204,7 @@ export class AvTabPanels {}
       display: none;
     }
     :host(:focus-visible) {
-      outline: 2px solid var(--av-tabs-accent, #16866b);
+      outline: 2px solid var(--av-tabs-accent, var(--av-primary, #16866b));
       outline-offset: 4px;
     }
   `,

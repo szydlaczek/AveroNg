@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvInputOtp } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInputOtp } from 'avero-ui/input-otp';
 @Component({
   selector: 'app-input-otp-demo',
   imports: [AvInputOtp, AvButton, FormsModule, ReactiveFormsModule, RouterLink],

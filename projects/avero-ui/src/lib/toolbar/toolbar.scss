@@ -5,10 +5,10 @@
   justify-content: space-between;
   gap: var(--av-toolbar-gap, 12px);
   padding: var(--av-toolbar-padding, 16px);
-  border: 1px solid var(--av-toolbar-border, #dfe7e4);
+  border: 1px solid var(--av-toolbar-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-toolbar-radius, 10px);
-  background: var(--av-toolbar-background, white);
-  color: var(--av-toolbar-color, #334155);
+  background: var(--av-toolbar-background, var(--av-surface, white));
+  color: var(--av-toolbar-color, var(--av-text, #334155));
   min-width: 0;
   box-sizing: border-box;
 }

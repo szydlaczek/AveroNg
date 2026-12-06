@@ -1,6 +1,8 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvAutoFocus, AvButton, AvInput } from 'avero-ui';
+import { AvAutoFocus } from 'avero-ui/auto-focus';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-auto-focus-demo',

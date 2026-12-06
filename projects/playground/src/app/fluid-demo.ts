@@ -1,7 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvFluid, AvInput, AvInputNumber, AvTextarea, AvToggleButton } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFluid } from 'avero-ui/fluid';
+import { AvInput } from 'avero-ui/input';
+import { AvInputNumber } from 'avero-ui/input-number';
+import { AvTextarea } from 'avero-ui/textarea';
+import { AvToggleButton } from 'avero-ui/toggle-button';
 
 @Component({
   selector: 'app-fluid-demo',

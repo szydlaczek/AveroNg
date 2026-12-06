@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvInput, AvMessage, AvMessageSeverity } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
+import { AvMessage, AvMessageSeverity } from 'avero-ui/message';
 
 @Component({
   selector: 'app-message-demo',

@@ -6,10 +6,10 @@
   min-height: 0;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid var(--av-splitter-border, #dfe7e4);
+  border: 1px solid var(--av-splitter-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-splitter-radius, 10px);
-  background: var(--av-splitter-background, white);
-  color: var(--av-splitter-color, #334155);
+  background: var(--av-splitter-background, var(--av-surface, white));
+  color: var(--av-splitter-color, var(--av-text, #334155));
 }
 :host(.vertical) {
   flex-direction: column;
@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--av-splitter-gutter-background, #f1f5f3);
+  background: var(--av-splitter-gutter-background, var(--av-surface-muted, #f1f5f3));
   cursor: col-resize;
   touch-action: none;
   user-select: none;
@@ -35,14 +35,14 @@
   width: 3px;
   height: 28px;
   border-radius: 4px;
-  background: var(--av-splitter-handle-color, #baccc4);
+  background: var(--av-splitter-handle-color, var(--av-border-strong, #baccc4));
 }
 .gutter:hover .handle,
 .gutter:focus-visible .handle {
-  background: var(--av-splitter-accent, #16866b);
+  background: var(--av-splitter-accent, var(--av-primary-solid, #16866b));
 }
 .gutter:focus-visible {
-  outline: 2px solid var(--av-splitter-accent, #16866b);
+  outline: 2px solid var(--av-splitter-accent, var(--av-primary, #16866b));
   outline-offset: -2px;
 }
 :host(.vertical) .gutter {

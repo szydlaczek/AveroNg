@@ -1,6 +1,6 @@
 :host {
-  --_background: #0f766e;
-  --_color: white;
+  --_background: var(--av-primary-solid, #0f766e);
+  --_color: var(--av-on-solid, white);
   --_size: 20px;
   --_font: 11px;
   display: inline-flex;
@@ -22,24 +22,25 @@
   vertical-align: middle;
 }
 :host([data-severity='secondary']) {
-  --_background: #e2e8f0;
-  --_color: #334155;
+  --_background: var(--av-border, #e2e8f0);
+  --_color: var(--av-text, #334155);
 }
 :host([data-severity='success']) {
-  --_background: #15803d;
+  --_background: var(--av-success-solid, #15803d);
 }
 :host([data-severity='info']) {
-  --_background: #0369a1;
+  --_background: var(--av-info-solid, #0369a1);
 }
 :host([data-severity='warn']) {
-  --_background: #fbbf24;
-  --_color: #422006;
+  --_background: var(--av-warning-solid, #fbbf24);
+  --_color: var(--av-warning-contrast, #422006);
 }
 :host([data-severity='danger']) {
-  --_background: #b91c1c;
+  --_background: var(--av-danger-solid, #b91c1c);
 }
 :host([data-severity='contrast']) {
-  --_background: #172b29;
+  --_background: var(--av-inverse-surface, #172b29);
+  --_color: var(--av-inverse-text, white);
 }
 :host([data-size='small']) {
   --_size: 16px;

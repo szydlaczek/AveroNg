@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvMenubar, AvMenubarItem } from 'avero-ui';
+import { AvMenubar, AvMenubarItem } from 'avero-ui/menubar';
 
 @Component({
   selector: 'app-menubar-demo',

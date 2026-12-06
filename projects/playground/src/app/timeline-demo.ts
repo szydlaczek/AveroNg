@@ -1,15 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  AvTimeline,
-  AvTimelineContent,
-  AvTimelineOpposite,
-  AvTimelineMarker,
-  AvTimelineAlign,
-  AvTimelineLayout,
-  AvButton,
-} from 'avero-ui';
+import { AvTimeline, AvTimelineContent, AvTimelineOpposite, AvTimelineMarker, AvTimelineAlign, AvTimelineLayout } from 'avero-ui/timeline';
+import { AvButton } from 'avero-ui/button';
 @Component({
   selector: 'app-timeline-demo',
   imports: [

@@ -9,11 +9,11 @@
   gap: 16px;
 }
 .feedback {
-  color: #62746f;
+  color: var(--av-text-muted, #62746f);
   font-size: 12px;
 }
 .toggle-row {
-  border-top: 1px solid #e5ebe8;
+  border-top: 1px solid var(--av-border, #e5ebe8);
   padding: 20px;
   display: flex;
   justify-content: center;

@@ -4,7 +4,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: linear-gradient(120deg, #eff9f3, #fcfdfb);
+  background: linear-gradient(
+    120deg,
+    var(--av-surface-muted, #eff9f3),
+    var(--av-surface-muted, #fcfdfb)
+  );
 }
 .picker-preview h3 {
   margin: 12px 0;
@@ -14,7 +18,7 @@
   margin-bottom: 24px;
 }
 .eyebrow {
-  color: #39806c;
+  color: var(--av-primary, #39806c);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -25,8 +29,8 @@
   flex: 0 0 100px;
   height: 100px;
   border-radius: 24px;
-  background: #deefe5;
-  color: #39806c;
+  background: var(--av-primary-soft, #deefe5);
+  color: var(--av-primary, #39806c);
   font-size: 64px;
   transform: rotate(-8deg);
 }
@@ -36,7 +40,7 @@
   align-items: center;
   margin-top: 16px;
   padding: 20px;
-  border: 1px dashed #cddfd6;
+  border: 1px dashed var(--av-border, #cddfd6);
   border-radius: 12px;
 }
 .selection div {
@@ -45,10 +49,10 @@
   font-size: 13px;
 }
 .selection div > span:last-child {
-  color: #7b8a84;
+  color: var(--av-text-muted, #7b8a84);
 }
 .selection-icon {
-  color: #39806c;
+  color: var(--av-primary, #39806c);
   font-size: 28px;
 }
 .price {
@@ -62,7 +66,7 @@
 }
 .event-status {
   font-size: 12px;
-  color: #6b8075;
+  color: var(--av-text-muted, #6b8075);
 }
 @media (max-width: 560px) {
   .preview-mark {

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvAvatar, AvAvatarGroup } from 'avero-ui';
+import { AvAvatar, AvAvatarGroup } from 'avero-ui/avatar';
 
 @Component({
   selector: 'app-avatar-demo',

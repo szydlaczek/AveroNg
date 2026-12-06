@@ -12,6 +12,6 @@
   padding: 0 20px 24px;
 }
 .error {
-  color: #b91c1c;
+  color: var(--av-danger, #b91c1c);
   font-size: 12px;
 }

@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvDialogService, AvDynamicDialogConfig, AvDynamicDialogRef } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDialogService, AvDynamicDialogConfig, AvDynamicDialogRef } from 'avero-ui/dynamic-dialog';
 
 interface Product {
   name: string;

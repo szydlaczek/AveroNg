@@ -3,7 +3,7 @@
 }
 .intro {
   margin-top: 0;
-  color: #687c72;
+  color: var(--av-text-muted, #687c72);
 }
 .products {
   display: grid;
@@ -14,7 +14,7 @@
   align-items: center;
   gap: 16px;
   padding: 16px 0;
-  border-bottom: 1px solid #e7eee9;
+  border-bottom: 1px solid var(--av-border, #e7eee9);
   flex-wrap: wrap;
 }
 .product-icon {
@@ -23,8 +23,8 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #edf6f0;
-  color: #39806c;
+  background: var(--av-primary-soft, #edf6f0);
+  color: var(--av-primary, #39806c);
   font-size: 28px;
   flex-shrink: 0;
 }
@@ -43,7 +43,7 @@ h3 {
 }
 p {
   font-size: 14px;
-  color: #687c72;
+  color: var(--av-text-muted, #687c72);
   margin: 6px 0;
 }
 strong {

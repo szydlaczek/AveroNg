@@ -22,13 +22,13 @@ button {
   overflow-wrap: anywhere;
 }
 button:hover:not(:disabled) {
-  background: var(--av-accordion-hover, #f4f8f6);
+  background: var(--av-accordion-hover, var(--av-surface-hover, #f4f8f6));
 }
 button[aria-expanded='true'] {
-  color: var(--av-accordion-accent, #0f766e);
+  color: var(--av-accordion-accent, var(--av-primary, #0f766e));
 }
 button:focus-visible {
-  outline: 2px solid var(--av-accordion-accent, #0f766e);
+  outline: 2px solid var(--av-accordion-accent, var(--av-primary, #0f766e));
   outline-offset: -3px;
 }
 button:disabled {

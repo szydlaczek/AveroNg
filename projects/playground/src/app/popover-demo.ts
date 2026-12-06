@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvPopover } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvPopover } from 'avero-ui/popover';
 
 @Component({
   selector: 'app-popover-demo',

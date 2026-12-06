@@ -3,7 +3,7 @@
   justify-content: center;
   padding: 32px;
   margin-top: 18px;
-  background: #fafcfb;
+  background: var(--av-surface-muted, #fafcfb);
 }
 .custom-thumbnail {
   display: block;

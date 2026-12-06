@@ -11,9 +11,9 @@
   padding: var(--av-tooltip-padding, 8px 12px);
   border: 0;
   border-radius: var(--av-tooltip-radius, 7px);
-  background: var(--av-tooltip-background, #183e35);
-  color: var(--av-tooltip-color, #fff);
-  box-shadow: 0 4px 16px #102f2926;
+  background: var(--av-tooltip-background, var(--av-inverse-surface, #183e35));
+  color: var(--av-tooltip-color, var(--av-inverse-text, #fff));
+  box-shadow: 0 4px 16px var(--av-shadow-color, #102f2926);
   font: 13px/1.5 var(--av-font-family, Inter, system-ui, sans-serif);
   overflow-wrap: anywhere;
   z-index: 1100;

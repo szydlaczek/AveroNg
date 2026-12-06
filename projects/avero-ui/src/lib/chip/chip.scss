@@ -8,16 +8,33 @@
   min-height: 34px;
   padding: 5px 12px;
   border-radius: var(--av-chip-radius, 24px);
-  background: var(--av-chip-background, #eef3f1);
-  color: var(--av-chip-color, #334b43);
+  background: var(--av-chip-background, var(--av-surface-muted, #eef3f1));
+  color: var(--av-chip-color, var(--av-text, #334b43));
   font: inherit;
   font-size: 14px;
   line-height: 24px;
 }
-:host.removed { display: none; }
-.label { min-width: 0; overflow-wrap: anywhere; }
-img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-block: -2px; margin-inline-start: -7px; }
-.icon { display: inline-flex; align-items: center; flex-shrink: 0; }
+:host.removed {
+  display: none;
+}
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin-block: -2px;
+  margin-inline-start: -7px;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
 .remove {
   display: inline-grid;
   place-items: center;
@@ -31,7 +48,18 @@ img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shr
   color: inherit;
   background: transparent;
   cursor: pointer;
-  &:hover { background: var(--av-chip-remove-hover-background, #dce7e2); }
-  &:focus-visible { outline: 2px solid var(--av-chip-focus-color, #15805d); outline-offset: 2px; }
-  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  &:hover {
+    background: var(--av-chip-remove-hover-background, var(--av-surface-active, #dce7e2));
+  }
+  &:focus-visible {
+    outline: 2px solid var(--av-chip-focus-color, var(--av-primary, #15805d));
+    outline-offset: 2px;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
 }

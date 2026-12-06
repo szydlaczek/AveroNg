@@ -1,8 +1,8 @@
 :host {
   display: block;
-  border: 1px solid var(--av-accordion-border, #dfe7e4);
+  border: 1px solid var(--av-accordion-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-accordion-radius, 10px);
   overflow: hidden;
-  background: var(--av-accordion-background, white);
-  color: var(--av-accordion-color, #334155);
+  background: var(--av-accordion-background, var(--av-surface, white));
+  color: var(--av-accordion-color, var(--av-text, #334155));
 }

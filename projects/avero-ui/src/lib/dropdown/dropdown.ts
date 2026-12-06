@@ -1,4 +1,4 @@
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import { DOCUMENT } from '@angular/common';
 import {
   afterRenderEffect,

@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvAvatar, AvBadge, AvBadgeSeverity, AvButton, AvOverlayBadge } from 'avero-ui';
+import { AvAvatar } from 'avero-ui/avatar';
+import { AvBadge, AvBadgeSeverity, AvOverlayBadge } from 'avero-ui/badge';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-badge-demo',

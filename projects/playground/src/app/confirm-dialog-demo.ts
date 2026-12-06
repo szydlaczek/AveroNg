@@ -1,11 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvConfirmDialog,
-  AvConfirmationService,
-  AvConfirmDialogPosition,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvConfirmDialog, AvConfirmationService, AvConfirmDialogPosition } from 'avero-ui/confirm-dialog';
 
 @Component({
   selector: 'app-confirm-dialog-demo',

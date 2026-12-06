@@ -4,9 +4,27 @@
   flex-shrink: 0;
   width: var(--av-progress-spinner-size, 100px);
   height: var(--av-progress-spinner-size, 100px);
-  color: var(--av-progress-spinner-color, #15734f);
+  color: var(--av-progress-spinner-color, var(--av-primary, #15734f));
 }
-svg { display: block; width: 100%; height: 100%; animation: rotate 2s linear infinite; }
-circle { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 85 126; stroke-dashoffset: 0; }
-@keyframes rotate { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { svg { animation: none; } }
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: rotate 2s linear infinite;
+}
+circle {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 85 126;
+  stroke-dashoffset: 0;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg {
+    animation: none;
+  }
+}

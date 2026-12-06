@@ -1,12 +1,12 @@
 .workspace-preview {
-  background: linear-gradient(135deg, #f5faf7, #fff);
+  background: linear-gradient(135deg, var(--av-surface-muted, #f5faf7), var(--av-surface, #fff));
 }
 .workspace-heading {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 24px;
-  border-bottom: 1px solid #e7eeea;
+  border-bottom: 1px solid var(--av-border, #e7eeea);
 }
 .project-mark {
   display: inline-flex;
@@ -16,8 +16,8 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #e0f2e9;
-  color: #0f766e;
+  background: var(--av-primary-soft, #e0f2e9);
+  color: var(--av-primary, #0f766e);
   font-size: 26px;
 }
 h3 {
@@ -31,8 +31,8 @@ h3 {
 }
 .draft-tag {
   margin-left: auto;
-  color: #73857f;
-  border: 1px solid #dfe7e4;
+  color: var(--av-text-muted, #73857f);
+  border: 1px solid var(--av-border, #dfe7e4);
   padding: 4px 8px;
   border-radius: 5px;
   font-size: 11px;
@@ -47,7 +47,7 @@ h3 {
 .eyebrow {
   font-size: 10px;
   letter-spacing: 1px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
   font-weight: 600;
 }
 .actions {
@@ -81,7 +81,7 @@ h3 {
   justify-content: flex-end;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 #usage .example-card + .example-card {

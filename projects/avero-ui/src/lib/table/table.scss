@@ -3,11 +3,11 @@
   min-width: 0;
 }
 .shell {
-  background: var(--av-table-background, white);
-  border: 1px solid var(--av-table-border, #dfe7e4);
+  background: var(--av-table-background, var(--av-surface, white));
+  border: 1px solid var(--av-table-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-table-radius, 10px);
   overflow: hidden;
-  color: var(--av-table-color, #334155);
+  color: var(--av-table-color, var(--av-text, #334155));
 }
 .scroll {
   overflow-x: auto;
@@ -27,10 +27,10 @@ caption {
 th,
 td {
   padding: 16px 20px;
-  border-bottom: 1px solid var(--av-table-border, #dfe7e4);
+  border-bottom: 1px solid var(--av-table-border, var(--av-border, #dfe7e4));
 }
 th {
-  background: var(--av-table-header, #f4f7f5);
+  background: var(--av-table-header, var(--av-surface-muted, #f4f7f5));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -42,7 +42,7 @@ th button {
   padding: 4px 0;
 }
 th span {
-  color: var(--av-table-accent, #0f766e);
+  color: var(--av-table-accent, var(--av-primary, #0f766e));
 }
 button {
   background: transparent;
@@ -58,18 +58,18 @@ button:disabled {
 }
 button:focus-visible,
 .scroll:focus-visible {
-  outline: 2px solid var(--av-table-accent, #0f766e);
+  outline: 2px solid var(--av-table-accent, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 .striped tbody tr:nth-child(even) {
-  background: var(--av-table-stripe, #f8faf9);
+  background: var(--av-table-stripe, var(--av-surface-muted, #f8faf9));
 }
 tbody tr:hover {
-  background: var(--av-table-hover, #eef6f2);
+  background: var(--av-table-hover, var(--av-surface-hover, #eef6f2));
 }
 .gridlines th,
 .gridlines td {
-  border-inline-end: 1px solid var(--av-table-border, #dfe7e4);
+  border-inline-end: 1px solid var(--av-table-border, var(--av-border, #dfe7e4));
 }
 table[data-size='sm'] th,
 table[data-size='sm'] td {
@@ -84,7 +84,7 @@ table[data-size='lg'] td {
 .message {
   text-align: center !important;
   padding: 48px 20px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 nav {
   display: flex;
@@ -106,5 +106,5 @@ nav {
   font-size: 18px;
 }
 .pages button:hover:not(:disabled) {
-  background: #e7f3ed;
+  background: var(--av-primary-soft, #e7f3ed);
 }

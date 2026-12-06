@@ -1,10 +1,10 @@
 .demo-notice {
   padding: 16px 20px;
-  border: 1px solid #d8e9de;
-  background: #f0f8f3;
+  border: 1px solid var(--av-border, #d8e9de);
+  background: var(--av-primary-soft, #f0f8f3);
   border-radius: 10px;
   font-size: 13px;
-  color: #42715a;
+  color: var(--av-primary, #42715a);
   line-height: 1.7;
 }
 .upload-preview {
@@ -15,7 +15,7 @@
 }
 .event-status {
   font-size: 12px;
-  color: #6b8075;
+  color: var(--av-text-muted, #6b8075);
 }
 .custom-toolbar {
   display: flex;
@@ -34,11 +34,11 @@
 .custom-empty {
   padding: 28px 12px;
   text-align: center;
-  color: #71877b;
+  color: var(--av-text-muted, #71877b);
 }
 .custom-empty > span {
   font-size: 44px;
-  color: #39806c;
+  color: var(--av-primary, #39806c);
 }
 .custom-empty h3 {
   font-size: 16px;
@@ -51,11 +51,11 @@
   align-items: center;
   gap: 16px;
   padding: 14px 0;
-  border-bottom: 1px solid #e7eee9;
+  border-bottom: 1px solid var(--av-border, #e7eee9);
 }
 .custom-file > span {
   font-size: 26px;
-  color: #39806c;
+  color: var(--av-primary, #39806c);
 }
 .custom-file div {
   flex: 1;
@@ -66,6 +66,6 @@
   font-size: 13px;
 }
 .custom-file div > span {
-  color: #71877b;
+  color: var(--av-text-muted, #71877b);
   font-size: 12px;
 }

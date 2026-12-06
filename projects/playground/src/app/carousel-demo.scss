@@ -5,9 +5,9 @@
 .product {
   height: 100%;
   padding: 14px;
-  border: 1px solid #dfe7e4;
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 9px;
-  background: white;
+  background: var(--av-surface, white);
 }
 .photo {
   position: relative;
@@ -18,7 +18,7 @@
   height: 155px;
   object-fit: cover;
   border-radius: 6px;
-  background: #f1f5f3;
+  background: var(--av-surface-muted, #f1f5f3);
 }
 .stock {
   position: absolute;
@@ -29,16 +29,16 @@
   font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #166534;
-  background: #dcfce7;
+  color: var(--av-success, #166534);
+  background: var(--av-success-soft, #dcfce7);
 }
 .stock.low {
-  color: #854d0e;
-  background: #fef9c3;
+  color: var(--av-warning, #854d0e);
+  background: var(--av-warning-soft, #fef9c3);
 }
 .stock.out {
-  color: #991b1b;
-  background: #fee2e2;
+  color: var(--av-danger, #991b1b);
+  background: var(--av-danger-soft, #fee2e2);
 }
 .product h3 {
   margin: 16px 0 9px;
@@ -47,7 +47,7 @@
 }
 .price {
   font-size: 18px;
-  color: #243e35;
+  color: var(--av-text-strong, #243e35);
 }
 .vertical-demo {
   max-width: 360px;

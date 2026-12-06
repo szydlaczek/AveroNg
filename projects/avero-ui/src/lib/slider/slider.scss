@@ -8,10 +8,10 @@
   gap: 16px;
   margin-bottom: 12px;
   font-size: 14px;
-  color: var(--av-slider-color, #334155);
+  color: var(--av-slider-color, var(--av-text, #334155));
 }
 output {
-  color: var(--av-slider-accent, #0f766e);
+  color: var(--av-slider-accent, var(--av-primary, #0f766e));
   font-variant-numeric: tabular-nums;
 }
 input {
@@ -28,8 +28,8 @@ input {
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    var(--av-slider-accent, #0f766e) var(--av-slider-progress),
-    var(--av-slider-track, #e2e8f0) var(--av-slider-progress)
+    var(--av-slider-accent, var(--av-primary-solid, #0f766e)) var(--av-slider-progress),
+    var(--av-slider-track, var(--av-surface-active, #e2e8f0)) var(--av-slider-progress)
   );
 }
 @mixin thumb {
@@ -37,10 +37,10 @@ input {
   box-sizing: border-box;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--av-slider-accent, #0f766e);
+  border: 2px solid var(--av-slider-accent, var(--av-primary, #0f766e));
   border-radius: 50%;
-  background: var(--av-slider-thumb, #fff);
-  box-shadow: 0 1px 4px #0f172a20;
+  background: var(--av-slider-thumb, var(--av-control-thumb, #fff));
+  box-shadow: 0 1px 4px var(--av-shadow-color, #0f172a20);
 }
 input::-webkit-slider-runnable-track {
   @include track;
@@ -56,7 +56,7 @@ input::-moz-range-thumb {
   @include thumb;
 }
 input:focus-visible {
-  outline: 2px solid var(--av-slider-focus, #0f766e);
+  outline: 2px solid var(--av-slider-focus, var(--av-primary, #0f766e));
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -67,15 +67,15 @@ input:disabled {
 :host-context([dir='rtl']) input::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
-    var(--av-slider-accent, #0f766e) var(--av-slider-progress),
-    var(--av-slider-track, #e2e8f0) var(--av-slider-progress)
+    var(--av-slider-accent, var(--av-primary-solid, #0f766e)) var(--av-slider-progress),
+    var(--av-slider-track, var(--av-surface-active, #e2e8f0)) var(--av-slider-progress)
   );
 }
 :host-context([dir='rtl']) input::-moz-range-track {
   background: linear-gradient(
     to left,
-    var(--av-slider-accent, #0f766e) var(--av-slider-progress),
-    var(--av-slider-track, #e2e8f0) var(--av-slider-progress)
+    var(--av-slider-accent, var(--av-primary-solid, #0f766e)) var(--av-slider-progress),
+    var(--av-slider-track, var(--av-surface-active, #e2e8f0)) var(--av-slider-progress)
   );
 }
 @media (forced-colors: active) {

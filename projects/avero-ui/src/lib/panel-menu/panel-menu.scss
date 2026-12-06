@@ -5,15 +5,15 @@
 .panel-menu {
   display: grid;
   gap: 8px;
-  color: var(--av-panel-menu-color, #24443a);
+  color: var(--av-panel-menu-color, var(--av-text, #24443a));
   font:
     14px/1.5 system-ui,
     sans-serif;
 }
 .panel {
-  border: 1px solid var(--av-panel-menu-border, #94b8aa);
+  border: 1px solid var(--av-panel-menu-border, var(--av-border, #94b8aa));
   border-radius: var(--av-panel-menu-radius, 10px);
-  background: var(--av-panel-menu-background, #fff);
+  background: var(--av-panel-menu-background, var(--av-surface, #fff));
   padding: 5px;
 }
 ul {
@@ -50,13 +50,13 @@ ul {
 }
 .action:hover:not([aria-disabled='true']),
 .header[aria-expanded='true'] {
-  background: var(--av-panel-menu-hover, #edf6f2);
+  background: var(--av-panel-menu-hover, var(--av-surface-hover, #edf6f2));
 }
 .action:focus-visible,
 [role='treeitem']:focus-visible > .action {
-  outline: 2px solid var(--av-panel-menu-focus, #0f766e);
+  outline: 2px solid var(--av-panel-menu-focus, var(--av-primary, #0f766e));
   outline-offset: -2px;
-  background: var(--av-panel-menu-hover, #edf6f2);
+  background: var(--av-panel-menu-hover, var(--av-surface-hover, #edf6f2));
 }
 [role='treeitem']:focus-visible {
   outline: none;
@@ -71,10 +71,10 @@ ul {
 .badge {
   border-radius: 5px;
   padding: 1px 6px;
-  background: #e4f2ed;
+  background: var(--av-primary-soft, #e4f2ed);
 }
 small {
-  color: #52685e;
+  color: var(--av-text, #52685e);
   white-space: nowrap;
 }
 .chevron {
@@ -94,7 +94,7 @@ small {
 .separator {
   height: 1px;
   margin: 5px;
-  background: var(--av-panel-menu-border, #94b8aa);
+  background: var(--av-panel-menu-border, var(--av-surface-active, #94b8aa));
 }
 @media (forced-colors: active) {
   .action[aria-disabled='true'] {

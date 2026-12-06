@@ -232,7 +232,15 @@ describe('Playground', () => {
     const { root, router } = await setup();
     expect(router.url).toBe('/input');
     expect(root.querySelector('h1')?.textContent).toBe('Input');
-    expect(root.querySelectorAll('nav[aria-label="Components"] a').length).toBe(11);
+    const sidebarPaths = Array.from(root.querySelectorAll<HTMLAnchorElement>('.sidebar nav a')).map(
+      (link) => link.getAttribute('href'),
+    );
+    expect(sidebarPaths.sort()).toEqual(
+      routes
+        .filter((route) => route.loadComponent)
+        .map((route) => '/' + route.path)
+        .sort(),
+    );
     expect(
       root.querySelector('nav[aria-label="Components"] a[aria-current="page"]')?.textContent,
     ).toContain('Input');
@@ -335,7 +343,7 @@ describe('Playground', () => {
   it('links to existing sections including floating labels', async () => {
     const { root, router, fixture } = await setup('/input');
     const links = root.querySelectorAll<HTMLAnchorElement>('nav[aria-label="On this page"] a');
-    expect(links.length).toBe(5);
+    expect(links.length).toBe(root.querySelectorAll('article section[id]').length);
     for (const link of links) {
       expect(root.querySelector(link.hash)).not.toBeNull();
       expect(link.getAttribute('href')).toContain('/input#');

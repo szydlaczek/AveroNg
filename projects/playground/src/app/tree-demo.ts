@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvTree, AvTreeNode, AvTreeNodeTemplate, AvButton } from 'avero-ui';
+import { AvTree, AvTreeNode, AvTreeNodeTemplate } from 'avero-ui/tree';
+import { AvButton } from 'avero-ui/button';
 interface FileInfo {
   kind: string;
   size?: string;

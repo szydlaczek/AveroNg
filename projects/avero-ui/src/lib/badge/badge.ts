@@ -55,7 +55,7 @@ export class AvBadge {
       inset-inline-end: 0;
       transform: translate(50%, -50%);
       z-index: 1;
-      box-shadow: 0 0 0 2px var(--av-overlay-badge-border, white);
+      box-shadow: 0 0 0 2px var(--av-overlay-badge-border, var(--av-surface, white));
       pointer-events: none;
     }
     :host-context([dir='rtl']) av-badge {

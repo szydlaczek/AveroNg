@@ -13,7 +13,7 @@ import {
   signal,
   TemplateRef,
 } from '@angular/core';
-import { AvDialog } from '../dialog/dialog';
+import { AvDialog } from 'avero-ui/dialog';
 
 @Component({
   selector: 'av-image',

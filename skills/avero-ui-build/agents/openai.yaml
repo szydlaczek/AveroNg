@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Build with Avero UI'
+  short_description: 'Build Angular screens with real Avero UI APIs'
+  default_prompt: 'Use $avero-ui-build to build the requested Angular screen with Avero UI and verify its main workflow.'

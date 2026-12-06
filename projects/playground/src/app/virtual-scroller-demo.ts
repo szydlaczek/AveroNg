@@ -1,11 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvVirtualScroller,
-  AvVirtualScrollerItem,
-  AvVirtualScrollerRange,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvVirtualScroller, AvVirtualScrollerItem, AvVirtualScrollerRange } from 'avero-ui/virtual-scroller';
 
 @Component({
   selector: 'app-virtual-scroller-demo',

@@ -7,9 +7,9 @@
   height: 20px;
   margin: 0;
   vertical-align: middle;
-  border: 1px solid var(--av-radio-border, #94a3b8);
+  border: 1px solid var(--av-radio-border, var(--av-border-strong, #94a3b8));
   border-radius: 50%;
-  background: var(--av-radio-background, #fff);
+  background: var(--av-radio-background, var(--av-surface, #fff));
   cursor: pointer;
 }
 :host([data-av-size='sm']) {
@@ -21,21 +21,25 @@
   height: 24px;
 }
 :host(:checked) {
-  border-color: var(--av-radio-accent, #0f766e);
+  border-color: var(--av-radio-accent, var(--av-primary, #0f766e));
   background:
-    radial-gradient(circle, var(--av-radio-accent, #0f766e) 0 36%, transparent 40%),
-    var(--av-radio-background, #fff);
+    radial-gradient(
+      circle,
+      var(--av-radio-accent, var(--av-primary-solid, #0f766e)) 0 36%,
+      transparent 40%
+    ),
+    var(--av-radio-background, var(--av-surface, #fff));
 }
 :host(:hover:not(:disabled)) {
-  border-color: var(--av-radio-accent, #0f766e);
+  border-color: var(--av-radio-accent, var(--av-primary, #0f766e));
 }
 :host(:focus-visible) {
-  outline: 2px solid var(--av-radio-focus, #0f766e);
+  outline: 2px solid var(--av-radio-focus, var(--av-primary, #0f766e));
   outline-offset: 3px;
 }
 :host([aria-invalid='true']),
 :host(.ng-invalid.ng-touched) {
-  border-color: var(--av-radio-invalid, #dc2626);
+  border-color: var(--av-radio-invalid, var(--av-danger, #dc2626));
 }
 :host(:disabled) {
   opacity: 0.45;

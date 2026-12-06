@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvBind, AvBindAttributes, AvButton } from 'avero-ui';
+import { AvBind, AvBindAttributes } from 'avero-ui/bind';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-bind-demo',

@@ -1,27 +1,27 @@
 .surface {
   padding: 24px;
-  border: 1px solid #dfe7e4;
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 12px;
-  background: white;
+  background: var(--av-surface, white);
 }
 .surface h3 {
   margin: 0 0 8px;
   font-size: 15px;
-  color: #183b2d;
+  color: var(--av-text-strong, #183b2d);
 }
 .surface p {
   margin: 0;
 }
 .label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 .pill {
   display: inline-block;
   border-radius: 20px;
   padding: 6px 12px;
-  background: #edf4f0;
-  color: #0f766e;
+  background: var(--av-primary-soft, #edf4f0);
+  color: var(--av-primary, #0f766e);
   font-size: 12px;
   text-align: center;
 }
@@ -39,7 +39,7 @@
   margin-top: 20px;
 }
 .themed {
-  background: #f0f7f3;
+  background: var(--av-primary-soft, #f0f7f3);
   --av-divider-color: #74a996;
   --av-divider-width: 2px;
   --av-divider-content-gap: 1.25rem;

@@ -1,4 +1,6 @@
-:host { display: contents; }
+:host {
+  display: contents;
+}
 dialog {
   position: fixed;
   inset: 0;
@@ -11,11 +13,21 @@ dialog {
   padding: 24px;
   border: 0;
   background: var(--av-block-ui-background, rgb(15 23 42 / 55%));
-  color: var(--av-block-ui-color, white);
+  color: var(--av-block-ui-color, var(--av-on-solid, white));
   z-index: var(--av-block-ui-z-index, 1100);
   overscroll-behavior: contain;
-  &[open] { display: grid; place-items: center; }
-  &::backdrop { background: transparent; }
-  &.local { inset: auto; overflow: hidden; }
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+  &::backdrop {
+    background: transparent;
+  }
+  &.local {
+    inset: auto;
+    overflow: hidden;
+  }
 }
-.content { text-align: center; }
+.content {
+  text-align: center;
+}

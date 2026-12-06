@@ -3,11 +3,11 @@
   min-width: 0;
 }
 .shell {
-  border: 1px solid var(--av-tree-border, #dfe7e4);
+  border: 1px solid var(--av-tree-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-tree-radius, 10px);
-  background: var(--av-tree-background, white);
+  background: var(--av-tree-background, var(--av-surface, white));
   padding: 8px;
-  color: var(--av-tree-color, #334155);
+  color: var(--av-tree-color, var(--av-text, #334155));
 }
 [role='tree'] {
   outline: none;
@@ -27,14 +27,14 @@
   box-sizing: border-box;
 }
 [role='treeitem']:hover {
-  background: var(--av-tree-hover, #f3f7f5);
+  background: var(--av-tree-hover, var(--av-surface-hover, #f3f7f5));
 }
 [role='treeitem'].selected {
-  background: var(--av-tree-selection-background, #e2f2eb);
-  color: var(--av-tree-accent, #0f766e);
+  background: var(--av-tree-selection-background, var(--av-primary-soft, #e2f2eb));
+  color: var(--av-tree-accent, var(--av-primary, #0f766e));
 }
 [role='tree']:focus-visible .active {
-  outline: 2px solid var(--av-tree-accent, #0f766e);
+  outline: 2px solid var(--av-tree-accent, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 button,
@@ -54,7 +54,7 @@ button {
   cursor: pointer;
 }
 button:hover:not(:disabled) {
-  background: #dcebe4;
+  background: var(--av-primary-soft, #dcebe4);
 }
 svg {
   width: 12px;
@@ -81,7 +81,7 @@ button:disabled {
 }
 p {
   padding: 12px;
-  color: var(--av-tree-muted, #64748b);
+  color: var(--av-tree-muted, var(--av-text-muted, #64748b));
   font-size: 13px;
   text-align: center;
 }

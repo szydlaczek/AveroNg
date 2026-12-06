@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvDialog, AvDialogPosition, AvInput } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDialog, AvDialogPosition } from 'avero-ui/dialog';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-dialog-demo',

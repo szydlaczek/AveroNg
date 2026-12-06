@@ -14,7 +14,7 @@ import {
   viewChild,
   ElementRef,
 } from '@angular/core';
-import { AvMessage } from '../message/message';
+import { AvMessage } from 'avero-ui/message';
 import { AvToastMessage, AvToastService } from './toast-service';
 
 export type AvToastPosition =

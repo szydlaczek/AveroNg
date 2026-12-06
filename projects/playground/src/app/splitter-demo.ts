@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvSplitter, AvSplitterPanel, AvSplitterResizeEvent, AvButton } from 'avero-ui';
+import { AvSplitter, AvSplitterPanel, AvSplitterResizeEvent } from 'avero-ui/splitter';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-splitter-demo',

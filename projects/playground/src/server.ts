@@ -36,6 +36,12 @@ app.use(
     maxAge: '1h',
     index: false,
     redirect: false,
+    setHeaders: (res, path) => {
+      // Angular fingerprints production bundles, so changed content gets a new URL.
+      if (/-[A-Za-z0-9_-]{8}\.(?:js|css)$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
   }),
 );
 

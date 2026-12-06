@@ -29,7 +29,7 @@ export interface AvStepPanelContext {
 @Component({
   selector: 'av-stepper',
   template: '<ng-content />',
-  styles: ':host { display: block; color: var(--av-stepper-color, #334155); }',
+  styles: ':host { display: block; color: var(--av-stepper-color, var(--av-text, #334155)); }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvStepper {
@@ -182,10 +182,10 @@ export class AvStep {
     :host(.vertical) {
       margin: 8px 0 0 19px;
       padding: 12px 0 8px 28px;
-      border-left: 2px solid var(--av-stepper-border, #dfe7e4);
+      border-left: 2px solid var(--av-stepper-border, var(--av-border, #dfe7e4));
     }
     :host(:focus-visible) {
-      outline: 2px solid var(--av-stepper-accent, #16866b);
+      outline: 2px solid var(--av-stepper-accent, var(--av-primary, #16866b));
       outline-offset: 4px;
     }
   `,

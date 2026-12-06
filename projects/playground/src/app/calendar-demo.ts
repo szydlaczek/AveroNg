@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvCalendar } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvCalendar } from 'avero-ui/calendar';
 
 @Component({
   selector: 'app-calendar-demo',

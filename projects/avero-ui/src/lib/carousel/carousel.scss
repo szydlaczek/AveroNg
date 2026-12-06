@@ -47,11 +47,11 @@ button {
   font: inherit;
   cursor: pointer;
   border: 0;
-  color: var(--av-carousel-color, #0f766e);
+  color: var(--av-carousel-color, var(--av-primary, #0f766e));
 }
 button:focus-visible,
 .viewport:focus-visible {
-  outline: 2px solid var(--av-carousel-color, #0f766e);
+  outline: 2px solid var(--av-carousel-color, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 .navigator {
@@ -59,12 +59,12 @@ button:focus-visible,
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #f1f6f3;
+  background: var(--av-surface-muted, #f1f6f3);
   font-size: 25px;
 }
 .navigator:hover:not(:disabled),
 .playback:hover {
-  background: #e1efe8;
+  background: var(--av-primary-soft, #e1efe8);
 }
 .navigator:disabled {
   opacity: 0.35;
@@ -90,15 +90,15 @@ button:focus-visible,
   width: 22px;
   height: 5px;
   border-radius: 4px;
-  background: #dce7e1;
+  background: var(--av-surface-active, #dce7e1);
 }
 .indicator.active span {
-  background: var(--av-carousel-color, #0f766e);
+  background: var(--av-carousel-color, var(--av-primary-solid, #0f766e));
 }
 .playback {
   display: block;
   margin: 0 0 12px auto;
-  background: #f1f6f3;
+  background: var(--av-surface-muted, #f1f6f3);
   padding: 8px 12px;
   border-radius: 6px;
   font-size: 12px;
@@ -107,7 +107,7 @@ button:focus-visible,
   padding: 24px;
   text-align: center;
   width: 100%;
-  color: #62746f;
+  color: var(--av-text, #62746f);
 }
 .sr-only {
   position: absolute;

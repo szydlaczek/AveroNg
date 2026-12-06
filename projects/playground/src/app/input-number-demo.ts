@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvInputNumber, AvInputNumberChangeEvent } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInputNumber, AvInputNumberChangeEvent } from 'avero-ui/input-number';
 
 @Component({
   selector: 'app-input-number-demo',

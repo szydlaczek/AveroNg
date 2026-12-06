@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvDialog, AvDock, AvDockItem, AvDockPosition } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDialog } from 'avero-ui/dialog';
+import { AvDock, AvDockItem, AvDockPosition } from 'avero-ui/dock';
 
 @Component({
   selector: 'app-dock-demo',

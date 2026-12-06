@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvPaginator, AvPaginatorPageEvent, AvButton } from 'avero-ui';
+import { AvPaginator, AvPaginatorPageEvent } from 'avero-ui/paginator';
+import { AvButton } from 'avero-ui/button';
 @Component({
   selector: 'app-paginator-demo',
   imports: [RouterLink, AvPaginator, AvButton],

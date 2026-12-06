@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvFieldset, AvFieldsetHeader, AvButton, AvInput } from 'avero-ui';
+import { AvFieldset, AvFieldsetHeader } from 'avero-ui/fieldset';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-fieldset-demo',

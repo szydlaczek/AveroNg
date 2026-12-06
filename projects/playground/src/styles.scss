@@ -1,1 +1,16 @@
-body { margin: 0; }
+@use '../../avero-ui/src/styles/theme';
+
+html {
+  background: var(--av-background);
+  color: var(--av-text);
+  scrollbar-color: var(--av-border-strong) var(--av-background);
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: var(--av-primary-soft);
+  color: var(--av-primary);
+}

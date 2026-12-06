@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvImage } from 'avero-ui';
+import { AvImage } from 'avero-ui/image';
 
 @Component({
   selector: 'app-image-demo',

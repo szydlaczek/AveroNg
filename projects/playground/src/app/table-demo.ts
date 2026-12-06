@@ -1,10 +1,12 @@
-import { Component, computed, signal, DestroyRef, inject } from '@angular/core';
+import { afterNextRender, Component, computed, signal, DestroyRef, inject } from '@angular/core';
 import { timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvTable, AvTableCell, AvTableColumn, AvTablePageEvent, AvButton, AvInput } from 'avero-ui';
+import { AvTable, AvTableCell, AvTableColumn, AvTablePageEvent } from 'avero-ui/table';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 interface Product {
   id: number;
   name: string;
@@ -29,7 +31,8 @@ export class TableDemo {
     { field: 'price', header: 'Price', align: 'right' },
   ];
   constructor() {
-    this.loadPage({ page: 0, rows: 3, first: 0 });
+    // The artificial API delay belongs to the interactive demo, not the SSR response.
+    afterNextRender(() => this.loadPage({ page: 0, rows: 3, first: 0 }));
   }
   protected loadPage(event: AvTablePageEvent): void {
     this.apiLoading.set(true);

@@ -15,7 +15,7 @@
 }
 .sample > span {
   font-size: 11px;
-  color: #73857f;
+  color: var(--av-text-muted, #73857f);
 }
 .overlays {
   gap: 48px;
@@ -24,7 +24,7 @@
 .demo-icon {
   font-size: 38px;
   line-height: 1;
-  color: #315c50;
+  color: var(--av-text-strong, #315c50);
 }
 .live-preview {
   padding: 32px;

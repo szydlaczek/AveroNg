@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvSwitch, AvSwitchChangeEvent } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvSwitch, AvSwitchChangeEvent } from 'avero-ui/switch';
 
 @Component({
   selector: 'app-switch-demo',

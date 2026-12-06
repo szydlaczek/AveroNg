@@ -1,5 +1,5 @@
 import { inject as injectFluid } from '@angular/core';
-import { AvFluidControl } from '../fluid/fluid';
+import { AvFluidControl } from 'avero-ui/fluid';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -22,7 +22,7 @@ import {
   ValidationErrors,
   Validator,
 } from '@angular/forms';
-import { AvInput } from '../input/input';
+import { AvInput } from 'avero-ui/input';
 import { accepts, compileMask, formatMask, parseMask } from './mask';
 
 export interface AvInputMaskEvent {

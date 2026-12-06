@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvBreadcrumb, AvBreadcrumbItem } from 'avero-ui';
+import { AvBreadcrumb, AvBreadcrumbItem } from 'avero-ui/breadcrumb';
 
 @Component({
   selector: 'app-breadcrumb-demo',

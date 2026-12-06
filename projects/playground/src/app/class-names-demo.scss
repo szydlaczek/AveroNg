@@ -5,9 +5,9 @@
   min-width: 128px;
   min-height: 80px;
   padding: 16px 24px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #172b29;
+  border: 1px solid var(--av-border, #cbd5e1);
+  background: var(--av-surface-muted, #f8fafc);
+  color: var(--av-text-strong, #172b29);
   font:
     14px system-ui,
     sans-serif;
@@ -22,8 +22,8 @@ button.tile {
   font-weight: 700;
 }
 .teal {
-  background: #0f766e;
-  border-color: #0f766e;
+  background: var(--av-primary-solid, #0f766e);
+  border-color: var(--av-primary, #0f766e);
 }
 .purple {
   background: #7c3aed;
@@ -33,10 +33,10 @@ button.tile {
   color: white;
 }
 .outlined {
-  border: 2px dashed #64748b;
+  border: 2px dashed var(--av-border-strong, #64748b);
 }
 button.tile:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--av-primary, #0f766e);
   outline-offset: 4px;
 }
 .actions {

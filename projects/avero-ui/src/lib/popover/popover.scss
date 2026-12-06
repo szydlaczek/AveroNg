@@ -12,11 +12,11 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--av-popover-padding, 20px);
-  border: 1px solid var(--av-popover-border, #dfe7e4);
+  border: 1px solid var(--av-popover-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-popover-radius, 12px);
-  background: var(--av-popover-background, white);
-  color: var(--av-popover-color, #334155);
-  box-shadow: 0 8px 32px #102f2926;
+  background: var(--av-popover-background, var(--av-surface, white));
+  color: var(--av-popover-color, var(--av-text, #334155));
+  box-shadow: 0 8px 32px var(--av-shadow-color, #102f2926);
   font: inherit;
   line-height: 1.5;
   overflow-wrap: anywhere;

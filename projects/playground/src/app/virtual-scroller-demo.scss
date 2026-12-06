@@ -15,12 +15,12 @@
 }
 .record .number {
   width: 46px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
   font-variant-numeric: tabular-nums;
 }
 .record > span:last-child {
   margin-left: auto;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 .project-card {
   display: flex;
@@ -30,18 +30,18 @@
   height: 100%;
   padding: 16px;
   box-sizing: border-box;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--av-border, #e2e8f0);
 }
 .project-card span {
   font-size: 11px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 .project-card strong {
   font-size: 14px;
 }
 .event-status {
   font-size: 12px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 @media (max-width: 600px) {
   .record {

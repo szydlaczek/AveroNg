@@ -1,4 +1,5 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { AvIdGenerator } from 'avero-ui/core';
 import {
   afterRenderEffect,
   ChangeDetectionStrategy,
@@ -13,9 +14,7 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
-import { AvButton } from '../button/button';
-
-let nextId = 0;
+import { AvButton } from 'avero-ui/button';
 
 /** A non-modal, anchored content panel. Uses the browser top layer when available. */
 @Component({
@@ -61,7 +60,7 @@ let nextId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvPopover {
-  readonly inputId = input(`av-popover-${nextId++}`);
+  readonly inputId = input(inject(AvIdGenerator).next('av-popover'));
   readonly ariaLabel = input('Popover');
   readonly ariaLabelledBy = input<string>();
   readonly width = input('320px');

@@ -7,14 +7,14 @@
 }
 .controls label {
   font-size: 13px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 select {
   padding: 9px 12px;
-  border: 1px solid #dfe7e4;
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 8px;
-  background: white;
-  color: #334155;
+  background: var(--av-surface, white);
+  color: var(--av-text-strong, #334155);
 }
 av-organization-chart {
   --av-organization-chart-node-width: 160px;
@@ -33,27 +33,27 @@ av-organization-chart {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #d9ece4;
-  color: #0f766e;
+  background: var(--av-primary-soft, #d9ece4);
+  color: var(--av-primary, #0f766e);
   font-size: 11px;
   font-weight: 700;
 }
 small {
   font-size: 10px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 .department > span {
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
   font-size: 24px;
 }
 .department small {
   letter-spacing: 1.5px;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 .selection {
   font-size: 12px;
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }

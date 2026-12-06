@@ -19,23 +19,23 @@ path {
   stroke-linecap: round;
 }
 .range {
-  stroke: var(--av-knob-range, #e2e8f0);
+  stroke: var(--av-knob-range, var(--av-border, #e2e8f0));
 }
 .value {
-  stroke: var(--av-knob-value, #0f766e);
+  stroke: var(--av-knob-value, var(--av-primary, #0f766e));
 }
 text {
-  fill: var(--av-knob-text, #172b29);
+  fill: var(--av-knob-text, var(--av-text-strong, #172b29));
   font:
     600 20px system-ui,
     sans-serif;
 }
 .knob:focus-visible {
-  outline: 2px solid var(--av-knob-focus, #0f766e);
+  outline: 2px solid var(--av-knob-focus, var(--av-primary, #0f766e));
   outline-offset: 4px;
 }
 .knob[aria-invalid='true'] {
-  outline: 1px solid var(--av-knob-invalid, #b91c1c);
+  outline: 1px solid var(--av-knob-invalid, var(--av-danger, #b91c1c));
   outline-offset: 3px;
 }
 .knob[aria-invalid='true']:focus-visible {

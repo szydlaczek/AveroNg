@@ -1,15 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvTabs,
-  AvTabList,
-  AvTab,
-  AvTabPanels,
-  AvTabPanel,
-  AvTabValue,
-  AvButton,
-  AvInput,
-} from 'avero-ui';
+import { AvTabs, AvTabList, AvTab, AvTabPanels, AvTabPanel, AvTabValue } from 'avero-ui/tabs';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-tabs-demo',

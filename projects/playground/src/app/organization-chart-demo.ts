@@ -1,13 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvOrganizationChart,
-  AvOrganizationChartNode,
-  AvOrganizationChartNodeTemplate,
-  AvOrganizationChartSelection,
-  AvOrganizationChartSelectionMode,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvOrganizationChart, AvOrganizationChartNode, AvOrganizationChartNodeTemplate, AvOrganizationChartSelection, AvOrganizationChartSelectionMode } from 'avero-ui/organization-chart';
 
 interface Person {
   title: string;
@@ -26,7 +20,7 @@ export class OrganizationChartDemo {
       label: 'Alex Morgan',
       type: 'person',
       data: { title: 'Chief Executive Officer', initials: 'AM' },
-      style: { '--av-organization-chart-node-background': '#ecf6f2' },
+      style: { '--av-organization-chart-node-background': 'var(--av-primary-soft, #ecf6f2)' },
       children: [
         {
           key: 'product',
@@ -37,12 +31,16 @@ export class OrganizationChartDemo {
             {
               key: 'design',
               label: 'Design',
-              style: { '--av-organization-chart-node-background': '#f1edfb' },
+              style: {
+                '--av-organization-chart-node-background': 'var(--av-surface-hover, #f1edfb)',
+              },
             },
             {
               key: 'research',
               label: 'Research',
-              style: { '--av-organization-chart-node-background': '#f1edfb' },
+              style: {
+                '--av-organization-chart-node-background': 'var(--av-surface-hover, #f1edfb)',
+              },
             },
           ],
         },
@@ -55,12 +53,12 @@ export class OrganizationChartDemo {
             {
               key: 'platform',
               label: 'Platform',
-              style: { '--av-organization-chart-node-background': '#edf4fc' },
+              style: { '--av-organization-chart-node-background': 'var(--av-info-soft, #edf4fc)' },
             },
             {
               key: 'applications',
               label: 'Applications',
-              style: { '--av-organization-chart-node-background': '#edf4fc' },
+              style: { '--av-organization-chart-node-background': 'var(--av-info-soft, #edf4fc)' },
             },
           ],
         },

@@ -9,11 +9,11 @@ dialog {
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
-  border: 1px solid var(--av-dialog-border, #dfe7e4);
+  border: 1px solid var(--av-dialog-border, var(--av-border, #dfe7e4));
   border-radius: var(--av-dialog-radius, 16px);
-  background: var(--av-dialog-background, white);
-  color: var(--av-dialog-color, #334155);
-  box-shadow: 0 24px 80px #102f2933;
+  background: var(--av-dialog-background, var(--av-surface, white));
+  color: var(--av-dialog-color, var(--av-text, #334155));
+  box-shadow: 0 24px 80px var(--av-shadow-strong, #102f2933);
   font: inherit;
   overflow: hidden;
   z-index: 1000;
@@ -22,7 +22,7 @@ dialog {
     flex-direction: column;
   }
   &::backdrop {
-    background: var(--av-dialog-mask, #132c2866);
+    background: var(--av-dialog-mask, var(--av-mask, #132c2866));
   }
   &[data-position='left'] {
     margin-left: 16px;
@@ -102,5 +102,5 @@ footer {
   justify-content: flex-end;
   gap: 10px;
   padding: 16px var(--av-dialog-padding, 24px);
-  border-top: 1px solid var(--av-dialog-border, #dfe7e4);
+  border-top: 1px solid var(--av-dialog-border, var(--av-border, #dfe7e4));
 }

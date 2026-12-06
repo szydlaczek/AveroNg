@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvOrderList, AvOrderListItem, AvOrderListReorderEvent } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvOrderList, AvOrderListItem, AvOrderListReorderEvent } from 'avero-ui/order-list';
 interface Task {
   id: number;
   name: string;

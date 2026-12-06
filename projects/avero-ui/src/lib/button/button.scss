@@ -1,9 +1,9 @@
 :host {
-  --_background: var(--av-button-primary-background, #0f766e);
-  --_color: var(--av-button-primary-color, #fff);
-  --_border: var(--av-button-primary-border, #0f766e);
-  --_hover: var(--av-button-primary-hover, #115e59);
-  --_active: var(--av-button-primary-active, #134e4a);
+  --_background: var(--av-button-primary-background, var(--av-primary-solid, #0f766e));
+  --_color: var(--av-button-primary-color, var(--av-on-solid, #fff));
+  --_border: var(--av-button-primary-border, var(--av-primary-solid, #0f766e));
+  --_hover: var(--av-button-primary-hover, var(--av-primary-hover, #115e59));
+  --_active: var(--av-button-primary-active, var(--av-primary-active, #134e4a));
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -28,27 +28,27 @@
 }
 
 :host([data-av-variant='secondary']) {
-  --_background: var(--av-button-secondary-background, #fff);
-  --_color: var(--av-button-secondary-color, #0f766e);
-  --_border: var(--av-button-secondary-border, #b8d5cd);
-  --_hover: var(--av-button-secondary-hover, #edf6f2);
-  --_active: var(--av-button-secondary-active, #dceee6);
+  --_background: var(--av-button-secondary-background, var(--av-surface, #fff));
+  --_color: var(--av-button-secondary-color, var(--av-primary, #0f766e));
+  --_border: var(--av-button-secondary-border, var(--av-border, #b8d5cd));
+  --_hover: var(--av-button-secondary-hover, var(--av-surface-hover, #edf6f2));
+  --_active: var(--av-button-secondary-active, var(--av-primary-soft, #dceee6));
 }
 
 :host([data-av-variant='ghost']) {
   --_background: var(--av-button-ghost-background, transparent);
-  --_color: var(--av-button-ghost-color, #0f766e);
+  --_color: var(--av-button-ghost-color, var(--av-primary, #0f766e));
   --_border: var(--av-button-ghost-border, transparent);
-  --_hover: var(--av-button-ghost-hover, #edf6f2);
-  --_active: var(--av-button-ghost-active, #dceee6);
+  --_hover: var(--av-button-ghost-hover, var(--av-surface-hover, #edf6f2));
+  --_active: var(--av-button-ghost-active, var(--av-primary-soft, #dceee6));
 }
 
 :host([data-av-variant='danger']) {
-  --_background: var(--av-button-danger-background, #b91c1c);
-  --_color: var(--av-button-danger-color, #fff);
-  --_border: var(--av-button-danger-border, #b91c1c);
-  --_hover: var(--av-button-danger-hover, #991b1b);
-  --_active: var(--av-button-danger-active, #7f1d1d);
+  --_background: var(--av-button-danger-background, var(--av-danger-solid, #b91c1c));
+  --_color: var(--av-button-danger-color, var(--av-on-solid, #fff));
+  --_border: var(--av-button-danger-border, var(--av-danger-solid, #b91c1c));
+  --_hover: var(--av-button-danger-hover, var(--av-danger-hover, #991b1b));
+  --_active: var(--av-button-danger-active, var(--av-danger-active, #7f1d1d));
 }
 
 :host([data-av-size='sm']) {
@@ -68,7 +68,7 @@
   background: var(--_active);
 }
 :host(:focus-visible) {
-  outline: 2px solid var(--av-button-focus, #0f766e);
+  outline: 2px solid var(--av-button-focus, var(--av-primary, #0f766e));
   outline-offset: 3px;
 }
 :host(:disabled) {

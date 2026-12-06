@@ -8,9 +8,9 @@
   list-style: none;
   padding: 0;
   margin: 0 0 16px;
-  border: 1px solid #dfe7e4;
+  border: 1px solid var(--av-border, #dfe7e4);
   border-radius: 10px;
-  background: white;
+  background: var(--av-surface, white);
   overflow: hidden;
 }
 .records li {
@@ -19,15 +19,15 @@
   gap: 16px;
   padding: 16px 20px;
   font-size: 13px;
-  border-bottom: 1px solid #edf1ef;
+  border-bottom: 1px solid var(--av-border, #edf1ef);
 }
 .records li:last-child {
   border: 0;
 }
 .records span {
-  color: #64748b;
+  color: var(--av-text-muted, #64748b);
 }
 .event-status {
   font-size: 12px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }

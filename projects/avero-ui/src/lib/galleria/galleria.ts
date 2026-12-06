@@ -15,7 +15,7 @@ import {
   signal,
   TemplateRef,
 } from '@angular/core';
-import { AvDialog } from '../dialog/dialog';
+import { AvDialog } from 'avero-ui/dialog';
 
 export type AvGalleriaPosition = 'top' | 'bottom' | 'left' | 'right';
 export interface AvGalleriaResponsiveOptions {

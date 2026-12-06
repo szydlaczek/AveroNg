@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvAnimateOnScroll, AvButton } from 'avero-ui';
+import { AvAnimateOnScroll } from 'avero-ui/animate-on-scroll';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-animate-on-scroll-demo',

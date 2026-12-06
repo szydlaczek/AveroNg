@@ -12,26 +12,26 @@ button {
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--av-tabs-muted, #64748b);
+  color: var(--av-tabs-muted, var(--av-text-muted, #64748b));
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 button:hover:not(:disabled) {
-  background: var(--av-tabs-hover, #f1f8f5);
-  color: var(--av-tabs-color, #334155);
+  background: var(--av-tabs-hover, var(--av-surface-hover, #f1f8f5));
+  color: var(--av-tabs-color, var(--av-text, #334155));
 }
 button[aria-selected='true'] {
-  border-bottom-color: var(--av-tabs-accent, #16866b);
-  color: var(--av-tabs-accent, #16866b);
+  border-bottom-color: var(--av-tabs-accent, var(--av-primary, #16866b));
+  color: var(--av-tabs-accent, var(--av-primary, #16866b));
 }
 button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 button:focus-visible {
-  outline: 2px solid var(--av-tabs-accent, #16866b);
+  outline: 2px solid var(--av-tabs-accent, var(--av-primary, #16866b));
   outline-offset: -4px;
   border-radius: 4px;
 }

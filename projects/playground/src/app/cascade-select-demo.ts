@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvCascadeSelect } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvCascadeSelect } from 'avero-ui/cascade-select';
 
 @Component({
   selector: 'app-cascade-select-demo',

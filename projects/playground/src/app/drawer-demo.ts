@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvDrawer, AvDrawerPosition } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvDrawer, AvDrawerPosition } from 'avero-ui/drawer';
 
 @Component({
   selector: 'app-drawer-demo',

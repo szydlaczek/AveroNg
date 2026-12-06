@@ -8,12 +8,12 @@ av-accordion-content p {
   margin: 0;
 }
 av-accordion-content a {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   display: inline-block;
   margin-top: 12px;
 }
 .event-status {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 13px;
 }
 .status-badge {
@@ -21,7 +21,7 @@ av-accordion-content a {
   font-weight: 500;
   margin-left: 10px;
   padding: 4px 8px;
-  background: #eef2f0;
+  background: var(--av-surface-muted, #eef2f0);
   border-radius: 4px;
 }
 .custom-header {
@@ -35,20 +35,20 @@ av-accordion-content a {
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background: #e7f4ef;
-  color: #0f766e;
+  background: var(--av-primary-soft, #e7f4ef);
+  color: var(--av-primary, #0f766e);
   font-size: 11px;
 }
 .header-note {
   margin-left: auto;
-  color: #94a3b8;
+  color: var(--av-text-muted, #94a3b8);
   font-size: 9px;
   letter-spacing: 1px;
 }
 .field-label {
   display: block;
   margin-bottom: 8px;
-  color: #334155;
+  color: var(--av-text-strong, #334155);
 }
 input {
   width: 100%;

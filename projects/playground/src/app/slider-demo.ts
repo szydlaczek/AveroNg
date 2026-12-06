@@ -2,7 +2,9 @@ import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AvButton, AvInputNumber, AvSlider, AvSliderChangeEvent } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInputNumber } from 'avero-ui/input-number';
+import { AvSlider, AvSliderChangeEvent } from 'avero-ui/slider';
 @Component({
   selector: 'app-slider-demo',
   imports: [AvSlider, AvInputNumber, AvButton, FormsModule, ReactiveFormsModule, RouterLink],

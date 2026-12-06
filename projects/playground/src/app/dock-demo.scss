@@ -1,19 +1,23 @@
 .desktop {
-  background: linear-gradient(135deg, #edf8f1, #e3eeeb);
+  background: linear-gradient(
+    135deg,
+    var(--av-primary-soft, #edf8f1),
+    var(--av-surface-hover, #e3eeeb)
+  );
 }
 .desktop av-dock {
   min-height: 420px;
 }
 .app-icon {
   font-size: 28px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 fieldset {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 20px;
-  border: 1px solid #94b8aa;
+  border: 1px solid var(--av-border, #94b8aa);
   border-radius: 8px;
 }
 label {
@@ -23,14 +27,14 @@ label {
   gap: 6px;
 }
 input {
-  accent-color: #0f766e;
+  accent-color: var(--av-primary, #0f766e);
 }
 input:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--av-primary, #0f766e);
   outline-offset: 3px;
 }
 .sample-note {
-  color: #52685e;
+  color: var(--av-text-muted, #52685e);
   font-size: 13px;
 }
 .application-list {
@@ -47,7 +51,7 @@ input:focus-visible {
 .file-preview {
   margin-top: 20px;
   padding: 16px;
-  background: #edf6f2;
+  background: var(--av-primary-soft, #edf6f2);
   border-radius: 8px;
   overflow-wrap: anywhere;
 }
@@ -56,7 +60,7 @@ input:focus-visible {
 }
 .message-list details {
   padding: 16px 0;
-  border-bottom: 1px solid #94b8aa;
+  border-bottom: 1px solid var(--av-border, #94b8aa);
 }
 .message-list summary {
   cursor: pointer;
@@ -65,17 +69,17 @@ input:focus-visible {
   font-weight: 600;
 }
 .message-list summary:focus-visible {
-  outline: 3px solid #0f766e;
+  outline: 3px solid var(--av-primary, #0f766e);
   outline-offset: 3px;
 }
 .agenda li {
   display: grid;
   gap: 6px;
   padding: 16px;
-  border: 1px solid #94b8aa;
+  border: 1px solid var(--av-border, #94b8aa);
   border-radius: 8px;
 }
 .agenda time {
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
   font-size: 14px;
 }

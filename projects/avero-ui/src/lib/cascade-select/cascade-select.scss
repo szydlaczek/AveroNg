@@ -8,7 +8,7 @@ label {
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 8px;
-  color: var(--av-input-color, #0f172a);
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
 }
 .dropdown {
   position: relative;
@@ -21,10 +21,10 @@ label {
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, var(--av-border, #cbd5e1));
   border-radius: var(--av-input-radius, 8px);
-  background: var(--av-input-background, #fff);
-  color: var(--av-input-color, #0f172a);
+  background: var(--av-input-background, var(--av-surface, #fff));
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
   font: inherit;
   font-size: 14px;
   text-align: start;
@@ -48,7 +48,7 @@ label {
   text-overflow: ellipsis;
 }
 .placeholder {
-  color: var(--av-input-placeholder, #64748b);
+  color: var(--av-input-placeholder, var(--av-text-muted, #64748b));
 }
 .chevron {
   flex: none;
@@ -57,19 +57,19 @@ label {
   padding-inline-end: 24px;
 }
 .trigger:hover:not(:disabled) {
-  border-color: var(--av-input-hover-border, #94a3b8);
+  border-color: var(--av-input-hover-border, var(--av-border-strong, #94a3b8));
 }
 .trigger:focus-visible,
 .is-open .trigger {
-  outline: 2px solid var(--av-input-focus, #0f766e);
+  outline: 2px solid var(--av-input-focus, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 .trigger[aria-invalid='true'] {
-  border-color: var(--av-cascade-select-invalid, #b91c1c);
+  border-color: var(--av-cascade-select-invalid, var(--av-danger, #b91c1c));
 }
 .trigger:disabled {
-  background: var(--av-input-disabled-background, #f1f5f9);
-  color: var(--av-input-disabled-color, #64748b);
+  background: var(--av-input-disabled-background, var(--av-surface-muted, #f1f5f9));
+  color: var(--av-input-disabled-color, var(--av-text-muted, #64748b));
   cursor: not-allowed;
 }
 .clear {
@@ -82,12 +82,12 @@ label {
   height: 24px;
   border-radius: 4px;
   background: transparent;
-  color: var(--av-input-placeholder, #64748b);
+  color: var(--av-input-placeholder, var(--av-text-muted, #64748b));
   cursor: pointer;
   font: 20px/1 system-ui;
 }
 .clear:focus-visible {
-  outline: 2px solid var(--av-input-focus, #0f766e);
+  outline: 2px solid var(--av-input-focus, var(--av-primary, #0f766e));
 }
 .clear:disabled {
   cursor: not-allowed;
@@ -101,10 +101,10 @@ label {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  border: 1px solid var(--av-input-border, #cbd5e1);
+  border: 1px solid var(--av-input-border, var(--av-border, #cbd5e1));
   border-radius: var(--av-input-radius, 8px);
-  background: var(--av-input-background, #fff);
-  box-shadow: 0 8px 24px #0f172a1a;
+  background: var(--av-input-background, var(--av-surface, #fff));
+  box-shadow: 0 8px 24px var(--av-shadow-color, #0f172a1a);
   overflow: hidden;
 }
 .panel.above {
@@ -122,18 +122,18 @@ label {
   gap: 12px;
   padding: 9px 10px;
   border-radius: 4px;
-  color: var(--av-input-color, #0f172a);
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
   font-size: 14px;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 .option:hover:not([aria-disabled='true']),
 .option.active {
-  background: var(--av-cascade-select-option-hover, #edf6f2);
+  background: var(--av-cascade-select-option-hover, var(--av-surface-hover, #edf6f2));
 }
 .option[aria-selected='true'] {
-  background: var(--av-cascade-select-option-selected, #dceee6);
-  color: var(--av-cascade-select-accent, #0f766e);
+  background: var(--av-cascade-select-option-selected, var(--av-primary-soft, #dceee6));
+  color: var(--av-cascade-select-accent, var(--av-primary, #0f766e));
   font-weight: 600;
 }
 .option[aria-disabled='true'] {
@@ -144,7 +144,7 @@ label {
   margin: 0;
   padding: 16px;
   font-size: 13px;
-  color: var(--av-input-placeholder, #64748b);
+  color: var(--av-input-placeholder, var(--av-text-muted, #64748b));
 }
 :host {
   width: 16rem;
@@ -171,12 +171,12 @@ label {
   min-height: 20px;
 }
 .filled .trigger {
-  background: var(--av-cascade-select-filled-background, #f1f5f9);
+  background: var(--av-cascade-select-filled-background, var(--av-surface-muted, #f1f5f9));
 }
 .slot {
   padding: 12px;
   font-size: 13px;
-  color: var(--av-input-color, #0f172a);
+  color: var(--av-input-color, var(--av-text-strong, #0f172a));
 }
 .spinner {
   display: inline-block;

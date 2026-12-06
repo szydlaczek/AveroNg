@@ -3,6 +3,10 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "paths": {
+      "avero-ui": ["./src/public-api.ts"],
+      "avero-ui/*": ["./src/lib/*/public-api.ts"]
+    },
     "outDir": "../../out-tsc/spec",
     "types": ["vitest/globals"]
   },

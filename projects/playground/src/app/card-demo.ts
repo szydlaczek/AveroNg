@@ -1,13 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvCard,
-  AvCardHeader,
-  AvCardTitle,
-  AvCardSubtitle,
-  AvCardFooter,
-  AvButton,
-} from 'avero-ui';
+import { AvCard, AvCardHeader, AvCardTitle, AvCardSubtitle, AvCardFooter } from 'avero-ui/card';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-card-demo',

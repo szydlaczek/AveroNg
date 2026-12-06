@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvFileUpload, AvFileUploadRequest } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFileUpload, AvFileUploadRequest } from 'avero-ui/file-upload';
 
 @Component({
   selector: 'app-file-upload-demo',

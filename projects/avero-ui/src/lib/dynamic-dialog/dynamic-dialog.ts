@@ -1,3 +1,4 @@
+import { AvIdGenerator } from 'avero-ui/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +9,7 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
-import { AvDialog } from '../dialog/dialog';
+import { AvDialog } from 'avero-ui/dialog';
 import { AvDynamicDialogConfig } from './dynamic-dialog-config';
 import { AvDynamicDialogRef } from './dynamic-dialog-ref';
 
@@ -20,7 +21,11 @@ export const AV_DYNAMIC_DIALOG_CONTENT = new InjectionToken<Type<unknown>>(
 @Component({
   selector: 'av-dynamic-dialog',
   imports: [AvDialog],
-  styles: `:host { font-family: var(--av-font-family, 'Inter', 'Segoe UI', sans-serif); }`,
+  styles: `
+    :host {
+      font-family: var(--av-font-family, 'Inter', 'Segoe UI', sans-serif);
+    }
+  `,
   template: `
     <av-dialog
       [visible]="true"
@@ -42,8 +47,7 @@ export const AV_DYNAMIC_DIALOG_CONTENT = new InjectionToken<Type<unknown>>(
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvDynamicDialog implements OnInit {
-  private static nextId = 0;
-  protected readonly defaultId = `av-dynamic-dialog-${AvDynamicDialog.nextId++}`;
+  protected readonly defaultId = inject(AvIdGenerator).next('av-dynamic-dialog');
   protected readonly emptyBreakpoints = {};
   protected readonly config = inject(AvDynamicDialogConfig);
   protected readonly ref = inject(AvDynamicDialogRef);

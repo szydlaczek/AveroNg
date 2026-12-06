@@ -27,7 +27,7 @@ av-icon-field > av-input-icon {
   height: var(--av-icon-field-size);
   font-size: var(--av-icon-field-size);
   line-height: 1;
-  color: var(--av-icon-field-color, var(--av-input-placeholder, #64748b));
+  color: var(--av-icon-field-color, var(--av-input-placeholder, var(--av-text-muted, #64748b)));
   pointer-events: none;
   z-index: 1;
 }
@@ -57,7 +57,7 @@ av-icon-field[data-icon-position='right']:has(> av-input-icon) > input.av-input 
   );
 }
 av-icon-field:has(> input:disabled) > av-input-icon {
-  color: var(--av-input-disabled-color, #64748b);
+  color: var(--av-input-disabled-color, var(--av-text-muted, #64748b));
   opacity: 0.65;
 }
 @media (forced-colors: active) {

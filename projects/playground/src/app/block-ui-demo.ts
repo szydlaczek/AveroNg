@@ -1,6 +1,8 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvBlockUI, AvButton, AvInput } from 'avero-ui';
+import { AvBlockUI } from 'avero-ui/block-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-block-ui-demo',

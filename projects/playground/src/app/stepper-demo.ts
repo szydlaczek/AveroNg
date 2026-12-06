@@ -1,16 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvButton,
-  AvInput,
-  AvStepper,
-  AvStepList,
-  AvStep,
-  AvStepPanels,
-  AvStepPanel,
-  AvStepItem,
-  AvStepValue,
-} from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
+import { AvStepper, AvStepList, AvStep, AvStepPanels, AvStepPanel, AvStepItem, AvStepValue } from 'avero-ui/stepper';
 
 @Component({
   selector: 'app-stepper-demo',

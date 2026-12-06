@@ -7,11 +7,11 @@
 }
 .value {
   margin: 12px 0 0;
-  color: #60756b;
+  color: var(--av-text-muted, #60756b);
   font-size: 12px;
 }
 .error {
-  color: #b52d38;
+  color: var(--av-danger, #b52d38);
   font-size: 12px;
 }
 .controls {

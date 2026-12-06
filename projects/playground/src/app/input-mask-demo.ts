@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvInputMask } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvInputMask } from 'avero-ui/input-mask';
 @Component({
   selector: 'app-input-mask-demo',
   imports: [AvInputMask, AvButton, FormsModule, ReactiveFormsModule, RouterLink],

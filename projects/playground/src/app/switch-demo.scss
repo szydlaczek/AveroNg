@@ -17,7 +17,7 @@
   font-size: 12px;
 }
 .error {
-  color: #b91c1c;
+  color: var(--av-danger, #b91c1c);
   font-size: 12px;
   margin: 0;
 }

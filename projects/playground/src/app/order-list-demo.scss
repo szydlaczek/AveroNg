@@ -10,8 +10,8 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #edf3f0;
-  color: #0f766e;
+  background: var(--av-primary-soft, #edf3f0);
+  color: var(--av-primary, #0f766e);
   font-size: 18px;
 }
 .task strong {
@@ -21,7 +21,7 @@
 }
 .task div span {
   display: block;
-  color: #718078;
+  color: var(--av-text-muted, #718078);
   font-size: 12px;
   margin-top: 6px;
 }
@@ -32,7 +32,7 @@
 }
 .event-status {
   font-size: 13px;
-  color: #0f766e;
+  color: var(--av-primary, #0f766e);
 }
 .order-preview {
   font-size: 12px;

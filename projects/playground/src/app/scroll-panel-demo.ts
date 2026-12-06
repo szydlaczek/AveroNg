@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvScrollPanel, AvButton } from 'avero-ui';
+import { AvScrollPanel } from 'avero-ui/scroll-panel';
+import { AvButton } from 'avero-ui/button';
 
 @Component({
   selector: 'app-scroll-panel-demo',

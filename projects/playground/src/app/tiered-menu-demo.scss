@@ -5,8 +5,8 @@
 }
 .status {
   padding: 16px;
-  border-left: 3px solid #0f766e;
-  background: #edf6f2;
+  border-left: 3px solid var(--av-primary, #0f766e);
+  background: var(--av-primary-soft, #edf6f2);
 }
 .custom-label {
   flex: 1;
@@ -17,7 +17,7 @@
 .count {
   border-radius: 12px;
   padding: 2px 8px;
-  background: #e4f2ed;
+  background: var(--av-primary-soft, #e4f2ed);
 }
 @media (max-width: 480px) {
   .example-card {

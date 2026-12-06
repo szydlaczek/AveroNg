@@ -1,13 +1,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  AvToolbar,
-  AvToolbarStart,
-  AvToolbarCenter,
-  AvToolbarEnd,
-  AvButton,
-  AvInput,
-} from 'avero-ui';
+import { AvToolbar, AvToolbarStart, AvToolbarCenter, AvToolbarEnd } from 'avero-ui/toolbar';
+import { AvButton } from 'avero-ui/button';
+import { AvInput } from 'avero-ui/input';
 
 @Component({
   selector: 'app-toolbar-demo',

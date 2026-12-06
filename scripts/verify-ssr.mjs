@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
 import { JSDOM } from 'jsdom';
 
 const port = 4317;
@@ -27,7 +29,34 @@ try {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/avero-ui\.org(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
-  assert.equal(paths.length, 67);
+  const routeSource = ts.createSourceFile(
+    'app.routes.ts',
+    await readFile('projects/playground/src/app/app.routes.ts', 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const expectedPaths = [];
+  function visit(node) {
+    if (ts.isObjectLiteralExpression(node)) {
+      const properties = node.properties.filter(ts.isPropertyAssignment);
+      const path = properties.find((property) => property.name.getText(routeSource) === 'path');
+      if (
+        path &&
+        ts.isStringLiteral(path.initializer) &&
+        properties.some((property) => property.name.getText(routeSource) === 'loadComponent')
+      ) {
+        expectedPaths.push('/' + path.initializer.text);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(routeSource);
+  assert.ok(expectedPaths.length > 0, 'Discover documentation routes');
+  assert.deepEqual(
+    [...paths].sort(),
+    expectedPaths.sort(),
+    'Sitemap must cover every documentation route exactly once',
+  );
   assert.ok(paths.includes('/input-otp'));
   assert.ok(paths.includes('/input-mask'));
   assert.ok(paths.includes('/input-group'));
@@ -112,13 +141,29 @@ try {
     await fetch(`${origin}/robots.txt`).then((r) => r.text()),
     /Sitemap: https:\/\/avero-ui.org\/sitemap.xml/,
   );
-  const html = await fetch(`${origin}/accordion?source=test`).then((r) => r.text());
+  const pageResponse = await fetch(`${origin}/accordion?source=test`);
+  assert.equal(pageResponse.headers.get('cache-control'), 'no-cache');
+  const html = await pageResponse.text();
   assert.match(html, /href="https:\/\/avero-ui.org\/accordion"/);
-  const script = new JSDOM(html).window.document.querySelector('script[src]')?.getAttribute('src');
+  const assetDom = new JSDOM(html);
+  const script = assetDom.window.document.querySelector('script[src]')?.getAttribute('src');
+  const stylesheet = assetDom.window.document
+    .querySelector('link[rel="stylesheet"]')
+    ?.getAttribute('href');
+  assetDom.window.close();
   assert.ok(script);
   const asset = await fetch(`${origin}/${script}`);
   assert.equal(asset.status, 200);
   assert.match(asset.headers.get('content-type'), /javascript/);
+  assert.equal(asset.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  assert.ok(stylesheet);
+  const css = await fetch(`${origin}/${stylesheet}`);
+  assert.equal(css.status, 200);
+  assert.match(css.headers.get('content-type'), /text\/css/);
+  assert.equal(css.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  const favicon = await fetch(`${origin}/favicon.ico`);
+  assert.equal(favicon.status, 200);
+  assert.equal(favicon.headers.get('cache-control'), 'public, max-age=3600');
   assert.equal(errors, '', `SSR errors: ${errors}`);
   console.log(
     `SSR verified: ${paths.length} pages, metadata, hydration data, redirects, 404, assets and sitemap.`,

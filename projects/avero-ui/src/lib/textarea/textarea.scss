@@ -4,10 +4,10 @@
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid var(--av-textarea-border, #cbd5e1);
+  border: 1px solid var(--av-textarea-border, var(--av-border, #cbd5e1));
   border-radius: var(--av-textarea-radius, 8px);
-  background: var(--av-textarea-background, #fff);
-  color: var(--av-textarea-color, #0f172a);
+  background: var(--av-textarea-background, var(--av-surface, #fff));
+  color: var(--av-textarea-color, var(--av-text-strong, #0f172a));
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
@@ -26,27 +26,27 @@
   overflow-y: auto;
 }
 :host([data-variant='filled']) {
-  background: var(--av-textarea-filled-background, #f1f5f9);
+  background: var(--av-textarea-filled-background, var(--av-surface-muted, #f1f5f9));
 }
 :host::placeholder {
-  color: var(--av-textarea-placeholder, #64748b);
+  color: var(--av-textarea-placeholder, var(--av-text-muted, #64748b));
   opacity: 1;
 }
 :host(:hover:not(:disabled)) {
-  border-color: var(--av-textarea-hover-border, #94a3b8);
+  border-color: var(--av-textarea-hover-border, var(--av-border-strong, #94a3b8));
 }
 :host(:focus-visible) {
-  border-color: var(--av-textarea-focus, #0f766e);
-  outline: 2px solid var(--av-textarea-focus, #0f766e);
+  border-color: var(--av-textarea-focus, var(--av-primary, #0f766e));
+  outline: 2px solid var(--av-textarea-focus, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 :host([aria-invalid='true']),
 :host(.ng-invalid.ng-touched) {
-  border-color: var(--av-textarea-invalid, #dc2626);
+  border-color: var(--av-textarea-invalid, var(--av-danger, #dc2626));
 }
 :host(:disabled) {
-  background: var(--av-textarea-disabled-background, #f1f5f9);
-  color: var(--av-textarea-disabled-color, #64748b);
-  border-color: #e2e8f0;
+  background: var(--av-textarea-disabled-background, var(--av-surface-muted, #f1f5f9));
+  color: var(--av-textarea-disabled-color, var(--av-text-muted, #64748b));
+  border-color: var(--av-border, #e2e8f0);
   cursor: not-allowed;
 }

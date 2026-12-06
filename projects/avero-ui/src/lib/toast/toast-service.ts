@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
-import { AvMessageSeverity } from '../message/message';
+import type { AvMessageSeverity } from 'avero-ui/message';
 
 export interface AvToastMessage {
   key?: string;

@@ -1,4 +1,5 @@
 import { DOCUMENT, isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
+import { AvIdGenerator } from 'avero-ui/core';
 import {
   ApplicationRef,
   ChangeDetectionStrategy,
@@ -47,8 +48,6 @@ export class AvTooltipPanel {
   );
 }
 
-let nextId = 0;
-
 /** Advisory text or non-interactive template content, shown without moving focus. */
 @Directive({
   selector: '[avTooltip]',
@@ -84,7 +83,7 @@ export class AvTooltip {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly app = inject(ApplicationRef);
   private readonly environment = inject(EnvironmentInjector);
-  private readonly id = `av-tooltip-${nextId++}`;
+  private readonly id = inject(AvIdGenerator).next('av-tooltip');
   private panel?: ComponentRef<AvTooltipPanel>;
   private showTimer?: ReturnType<typeof setTimeout>;
   private hideTimer?: ReturnType<typeof setTimeout>;

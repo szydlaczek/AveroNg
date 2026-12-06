@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvPanelMenu, AvPanelMenuItem } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvPanelMenu, AvPanelMenuItem } from 'avero-ui/panel-menu';
 
 @Component({
   selector: 'app-panel-menu-demo',

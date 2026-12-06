@@ -43,7 +43,7 @@
 .card {
   position: relative;
   border-radius: 8px;
-  box-shadow: 0 4px 14px #172b2926;
+  box-shadow: 0 4px 14px var(--av-shadow-color, #172b2926);
   animation: enter 160ms ease-out;
 }
 av-message {
@@ -63,15 +63,15 @@ p {
   height: 30px;
   display: grid;
   place-items: center;
-  border: 1px solid #64748b;
+  border: 1px solid var(--av-border-strong, #64748b);
   border-radius: 5px;
-  background: #fff;
-  color: #172b29;
+  background: var(--av-surface, #fff);
+  color: var(--av-text-strong, #172b29);
   font-size: 20px;
   cursor: pointer;
 }
 .close:focus-visible {
-  outline: 2px solid #0f766e;
+  outline: 2px solid var(--av-primary, #0f766e);
   outline-offset: 2px;
 }
 @keyframes enter {

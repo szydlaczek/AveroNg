@@ -1,9 +1,47 @@
-.controls { display: flex; gap: 12px; margin-bottom: 24px; }
-.sample-panel { border: 1px solid #dfe7e4; border-radius: 12px; padding: 24px; display: grid; gap: 16px; }
-.sample-panel h3, .sample-panel p { margin: 0; }
-.sample-panel button { justify-self: start; }
-.lock { display: block; font-size: 36px; margin-bottom: 12px; }
-.loading { display: grid; justify-items: center; gap: 16px; }
-.spinner { width: 36px; height: 36px; border: 3px solid #ffffff55; border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.sample-panel {
+  border: 1px solid var(--av-border, #dfe7e4);
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+.sample-panel h3,
+.sample-panel p {
+  margin: 0;
+}
+.sample-panel button {
+  justify-self: start;
+}
+.lock {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+.loading {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

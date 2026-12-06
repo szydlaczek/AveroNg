@@ -10,10 +10,10 @@ dialog {
   max-height: 100dvh;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--av-drawer-border, #dfe7e4);
-  background: var(--av-drawer-background, white);
-  color: var(--av-drawer-color, #334155);
-  box-shadow: 0 24px 80px #102f2933;
+  border: 1px solid var(--av-drawer-border, var(--av-border, #dfe7e4));
+  background: var(--av-drawer-background, var(--av-surface, white));
+  color: var(--av-drawer-color, var(--av-text, #334155));
+  box-shadow: 0 24px 80px var(--av-shadow-strong, #102f2933);
   font: inherit;
   overflow: hidden;
   z-index: 1000;
@@ -23,7 +23,7 @@ dialog {
     animation: drawer-enter 180ms ease-out;
   }
   &::backdrop {
-    background: var(--av-drawer-mask, #132c2866);
+    background: var(--av-drawer-mask, var(--av-mask, #132c2866));
   }
   &[data-position='left'],
   &[data-position='right'] {
@@ -113,5 +113,5 @@ footer {
   justify-content: flex-end;
   gap: 10px;
   padding: 16px var(--av-drawer-padding, 24px);
-  border-top: 1px solid var(--av-drawer-border, #dfe7e4);
+  border-top: 1px solid var(--av-drawer-border, var(--av-border, #dfe7e4));
 }

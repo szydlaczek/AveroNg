@@ -1,7 +1,7 @@
 :host {
   display: block;
   min-width: 0;
-  color: var(--av-timeline-color, #334155);
+  color: var(--av-timeline-color, var(--av-text, #334155));
 }
 ol {
   list-style: none;
@@ -23,7 +23,7 @@ li {
 .opposite {
   grid-column: 1;
   text-align: right;
-  color: var(--av-timeline-muted, #64748b);
+  color: var(--av-timeline-muted, var(--av-text-muted, #64748b));
 }
 .content {
   grid-column: 3;
@@ -45,15 +45,15 @@ li {
   display: block;
   width: var(--av-timeline-marker-size, 14px);
   height: var(--av-timeline-marker-size, 14px);
-  border: 2px solid var(--av-timeline-accent, #0f766e);
-  background: var(--av-timeline-marker-background, white);
+  border: 2px solid var(--av-timeline-accent, var(--av-primary, #0f766e));
+  background: var(--av-timeline-marker-background, var(--av-surface, white));
   border-radius: 50%;
   box-sizing: border-box;
 }
 .connector {
   flex: 1;
   width: var(--av-timeline-line-width, 2px);
-  background: var(--av-timeline-line-color, #dce7e2);
+  background: var(--av-timeline-line-color, var(--av-surface-active, #dce7e2));
 }
 .flipped .content {
   grid-column: 1;
@@ -70,7 +70,7 @@ li:last-child {
   overflow-x: auto;
 }
 .viewport:focus-visible {
-  outline: 2px solid var(--av-timeline-accent, #0f766e);
+  outline: 2px solid var(--av-timeline-accent, var(--av-primary, #0f766e));
   outline-offset: -2px;
 }
 ol.horizontal {
@@ -121,7 +121,7 @@ ol.horizontal {
 .empty {
   padding: 24px;
   text-align: center;
-  color: var(--av-timeline-muted, #64748b);
+  color: var(--av-timeline-muted, var(--av-text-muted, #64748b));
 }
 @media (max-width: 600px) {
   ol:not(.horizontal) li {

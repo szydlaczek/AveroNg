@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvFloatLabel, AvTextarea } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvFloatLabel } from 'avero-ui/input';
+import { AvTextarea } from 'avero-ui/textarea';
 
 @Component({
   selector: 'app-textarea-demo',

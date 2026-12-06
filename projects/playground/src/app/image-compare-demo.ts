@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvButton, AvImageCompare } from 'avero-ui';
+import { AvButton } from 'avero-ui/button';
+import { AvImageCompare } from 'avero-ui/image-compare';
 
 @Component({
   selector: 'app-image-compare-demo',

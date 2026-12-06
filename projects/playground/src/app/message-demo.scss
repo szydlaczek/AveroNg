@@ -13,7 +13,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  background: #166534;
+  background: var(--av-success-solid, #166534);
   color: white;
   border-radius: 50%;
   font-weight: 700;
