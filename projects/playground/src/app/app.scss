@@ -200,6 +200,23 @@ main {
   min-width: 0;
   padding: 44px 40px 80px;
 }
+.site-footer {
+  grid-column: 2;
+  margin-inline: 40px;
+  padding-block: 22px 28px;
+  border-top: 1px solid var(--av-border);
+  color: var(--av-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.site-footer a {
+  color: var(--av-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-footer a:hover {
+  text-decoration-thickness: 2px;
+}
 .skip-link {
   position: fixed;
   top: -100px;
@@ -248,5 +265,9 @@ a:focus-visible,
   }
   main {
     padding: 28px 20px 48px;
+  }
+  .site-footer {
+    grid-column: 1;
+    margin-inline: 20px;
   }
 }
