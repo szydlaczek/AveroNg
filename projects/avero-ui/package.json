@@ -16,7 +16,9 @@
     "@angular/core": "^22.3.0"
   },
   "peerDependenciesMeta": {
-    "chart.js": { "optional": true }
+    "chart.js": {
+      "optional": true
+    }
   },
   "dependencies": {
     "tslib": "^2.3.0"

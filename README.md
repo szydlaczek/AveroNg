@@ -1,73 +1,88 @@
-# Averong
+# Avero UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Standalone Angular components with typed forms, data tables, overlays, media and
+light/dark themes. `projects/avero-ui` is the reusable package; `projects/playground`
+is its documentation app with SSR and hydration.
 
-The playground uses Angular SSR with hydration. Each documentation route includes
-its own title, description and canonical URL for `https://avero-ui.org`.
-The Node server also serves `/robots.txt` and `/sitemap.xml`.
+## Local development
 
-```bash
-npx ng build playground --configuration production
-npm run test:ssr
+Use a Node version supported by `package.json` (22.22.3+, 24.15+ or 26+) and npm.
+
+```powershell
+npm ci
+npm run build:lib
+npm start
+```
+
+Open http://localhost:4200. Playground development resolves component sources;
+its tests resolve the built package, so rebuild the library after changing it
+before running playground tests.
+
+## Build and verification
+
+```powershell
+npm run check
+```
+
+This builds the library and production playground, runs library and playground
+tests, checks rendered routes/metadata/cache over HTTP, and verifies the built
+package's public entrypoints and shared class identities.
+
+For focused work, use `npm run test:lib`, `npm run test:playground`, or
+`npx ng test avero-ui --watch=false --include=<component-test-path>`.
+`npm run test:ssr` and `npm run test:package` require current build output.
+
+```powershell
+npm run build
 npm run serve:ssr:playground
 ```
 
-Open `http://localhost:4000`. Production requires the server output as well as
-browser assets. See [VPS deployment](deploy/vps/README.md) or
+Open http://localhost:4000. Deploy both `dist/playground/browser` and
+`dist/playground/server`. See [VPS deployment](deploy/vps/README.md) or
 [Docker deployment](deploy/docker/README.md).
 
-## Development server
+## Use the component package
 
-To start a local development server, run:
+The package name in this checkout is `avero-ui`. Build a local tarball to try it
+in another application:
 
-```bash
-ng serve
+```powershell
+npm run build:lib
+npm pack ./dist/avero-ui --pack-destination ./dist
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Install the generated `.tgz` in the consuming app, then use public component
+paths to keep lazy screens small:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```typescript
+import { AvInput } from 'avero-ui/input';
+import { AvButton } from 'avero-ui/button';
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The aggregate `avero-ui` import remains supported. Angular peers must match the
+ranges in the package manifest. Chart.js is an optional peer: install it only
+when using `AvChart`. Import `avero-ui/styles/theme` in global SCSS for the shared
+palette and set `data-theme="dark"` on `<html>` for dark mode.
 
-```bash
-ng generate --help
+See the [component documentation](projects/avero-ui/README.md) and playground
+examples for actual inputs, outputs and typed templates. A public release still
+requires the maintainer to choose package metadata, licensing and publication.
+
+## Agent skill
+
+[avero-ui-build](skills/avero-ui-build/SKILL.md) helps an agent build application
+screens with the real library API. It includes a compilable starter with a typed
+form, searchable table, dialog and notifications, plus focused API references.
+Install it in the current user's Codex skills directory:
+
+```powershell
+npm run agents:install
 ```
 
-## Building
+It respects `CODEX_HOME`. To choose another skills directory, pass
+`-- --destination <directory>`. Other agents can read `SKILL.md` directly. The
+built npm package also includes the skill and installer:
+`node node_modules/avero-ui/scripts/install-agent-skills.mjs`.
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Example prompt: `$avero-ui-build Zbuduj panel klientów z wyszukiwaniem, tabelą i formularzem w dialogu`.
+Repository maintenance guidance is in [AGENTS.md](AGENTS.md).

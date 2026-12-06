@@ -29,4 +29,6 @@ assert.equal(manifest.peerDependenciesMeta?.['chart.js']?.optional, true);
 await readFile(resolve(directory, manifest.exports['./styles/theme'].default), 'utf8');
 await readFile(resolve(directory, 'skills/avero-ui-build/SKILL.md'), 'utf8');
 await readFile(resolve(directory, 'scripts/install-agent-skills.mjs'), 'utf8');
-console.log(`Built package verified: ${entries} entrypoints, ${symbols} shared runtime exports, theme and agent skill.`);
+console.log(
+  `Built package verified: ${entries} entrypoints, ${symbols} shared runtime exports, theme and agent skill.`,
+);

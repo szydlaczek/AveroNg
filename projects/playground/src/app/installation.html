@@ -16,7 +16,7 @@
       <p>
         The current package requires <code>&#64;angular/core</code>,
         <code>&#64;angular/common</code> and <code>&#64;angular/forms</code> matching
-        <code>^22.1.0</code> (Angular 22.1 or later within version 22). Use an existing Angular
+        <code>^22.3.0</code> (Angular 22.3 or later within version 22). Use an existing Angular
         application with compatible dependencies.
       </p>
     </section>
@@ -39,16 +39,16 @@
         <pre><code>{{ install }}</code></pre>
       </div>
       <div class="tip">
-        <strong>Public release pending.</strong> The intended npm package is
-        <code>&#64;gszydlo/avero-ui</code>. Installation will be available after its first public
-        release.
+        <strong>Local package.</strong> This repository builds <code>avero-ui</code>. Replace the
+        tarball placeholder with the path printed by <code>npm pack</code>. Use a registry release
+        only after verifying that it is the intended published package.
       </div>
     </section>
     <section id="usage">
       <h2>Use a component</h2>
       <p>
-        Import components from <code>&#64;gszydlo/avero-ui</code> and add them to the consuming
-        component's <code>imports</code>. Use <code>FormsModule</code> for ngModel or
+        Import components from public paths such as <code>avero-ui/input</code> and add them to the
+        consuming component's <code>imports</code>. Use <code>FormsModule</code> for ngModel or
         <code>ReactiveFormsModule</code> for reactive forms.
       </p>
       <div class="example-card">

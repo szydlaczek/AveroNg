@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== '--destination')) {
-  throw new Error('Usage: node scripts/install-agent-skills.mjs [--destination <skills-directory>]');
+  throw new Error(
+    'Usage: node scripts/install-agent-skills.mjs [--destination <skills-directory>]',
+  );
 }
 const source = resolve(dirname(fileURLToPath(import.meta.url)), '../skills');
 const destination = args.length

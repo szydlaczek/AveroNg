@@ -1,11 +1,7 @@
 {
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/avero-ui",
-  "assets": [
-    { "glob": "**/*.scss", "input": "src/styles", "output": "styles" },
-    { "glob": "avero-ui-build/**/*", "input": "../../skills", "output": "skills" },
-    { "glob": "install-agent-skills.mjs", "input": "../../scripts", "output": "scripts" }
-  ],
+  "assets": [{ "glob": "**/*.scss", "input": "src/styles", "output": "styles" }],
   "lib": {
     "entryFile": "src/public-api.ts"
   }

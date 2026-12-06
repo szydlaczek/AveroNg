@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "npm run build:lib && npm run build:playground",
-    "build:lib": "ng build avero-ui --configuration production",
+    "build:lib": "node scripts/build-library.mjs",
     "build:playground": "ng build playground --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "npm run test:lib && npm run test:playground",

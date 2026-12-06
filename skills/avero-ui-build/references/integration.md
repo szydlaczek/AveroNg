@@ -5,7 +5,7 @@
 In this checkout, `projects/avero-ui/package.json` describes the library, `ng-package.json` describes its build, and the root/test TypeScript configuration resolves `avero-ui` and its public subpaths to `dist/avero-ui`. The app configuration can override these with source aliases. Build the library before the complete playground checks:
 
 ```powershell
-npx ng build avero-ui
+npm run build:lib
 npx ng build playground --configuration production
 npx ng test avero-ui --watch=false
 npx ng test playground --watch=false
@@ -56,6 +56,9 @@ Keep initial markup and IDs deterministic across server and client. For repeated
 Put DOM measurement, observers, canvas work, and native `showModal()`/popover calls in browser render callbacks such as `afterNextRender`, not module initialization or the first server render. Existing Avero overlays manage their native browser lifecycle; control them through their public API. Clean up application observers, listeners, and subscriptions when their view is destroyed.
 
 ## Keep optional features lazy
+
+Chart.js is an optional peer dependency. Install `chart.js` in a consuming app
+when it uses `AvChart`; an application using only the other components does not need it.
 
 Use `loadComponent` for substantial routes when that fits the app's routing. Keep chart screens separate from a simple form or CRUD screen. Import only the standalone classes the screen uses from their public per-component paths; verify the production output before claiming separate download chunks, because the aggregate flat entrypoint can still produce a shared chunk.
 
